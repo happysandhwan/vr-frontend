@@ -94,8 +94,8 @@ export function CategoryCard({ category }: { category: Category }) {
       <div className="category-card-content">
         <h3 className="category-card-title">{category.name}</h3>
 
-        {category.description ? (
-          <p className="category-card-description">{category.description}</p>
+        {category.shortDescription ? (
+          <p className="category-card-description" >{category.shortDescription}</p>
         ) : null}
 
         <span className="category-card-cta">

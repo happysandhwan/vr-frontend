@@ -25,10 +25,6 @@ type ArrowProps = {
   onClick?: () => void;
 };
 
-function normalizeEffect(effect?: string | null): HeroBannerEffect {
-  return effect === "slide" ? "slide" : "fade";
-}
-
 function PrevArrow({ onClick }: ArrowProps) {
   return (
     <button

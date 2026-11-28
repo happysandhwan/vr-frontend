@@ -6,6 +6,7 @@ export interface Category {
     id: number;
     name: string;
     slug: string;
+    shortDescription?: string;
     description?: string;
     image?: string;
     mobileImage?: string;
