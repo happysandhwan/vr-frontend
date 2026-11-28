@@ -31,7 +31,7 @@ export function HeaderCategoryNav({ categories }: HeaderCategoryNavProps) {
             return (
               <Link
                 key={item.id || "all"}
-                href={item.slug}
+                href={item.slug  === "/products" ? "/products" : `/category/${item.slug}`}
                 className={`header-categories__link${active ? " is-active" : ""}`}
               >
                 {item.name}
