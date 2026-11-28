@@ -17,8 +17,8 @@ import {
 } from "@/components/shop/StoreFiltersSidebar";
 import {
   StoreProductCard,
-  type StoreListProduct,
 } from "@/components/shop/StoreProductCard";
+
 import { StoreSortBar } from "@/components/shop/StoreSortBar";
 import { StoreMobileTools } from "@/components/shop/StoreMobileTools";
 import {
@@ -27,6 +27,7 @@ import {
   parseShopSearchParams,
 } from "@/utils/shopFilterUrl";
 import { categorySlugsToExpandedIds } from "@/utils/categoryFilterHelpers";
+import { Product } from "@/services/productService";
 
 const STORE_GRID_STYLES = `
 .store-catalog__grid {
@@ -63,7 +64,7 @@ type StoreProductsApiResponse = {
   success: boolean;
   message: string;
   data?: {
-    rows: StoreListProduct[];
+    rows: Product[];
     count: number;
     pageNumber: number;
     pageSize: number;
@@ -133,7 +134,7 @@ export function AllProducts({
   const isCategoryPage = Boolean(slug?.trim());
   const pathCategorySlug = slug?.trim().toLowerCase() || "";
 
-  const [products, setProducts] = useState<StoreListProduct[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
@@ -358,7 +359,7 @@ export function AllProducts({
         }
 
         const response = (await getData(
-          `${API_ENDPOINTS.CUSTOMER.STORE_PRODUCTS}?${query.toString()}`,
+          `${API_ENDPOINTS.CUSTOMER.ALL_PRODUCTS}?${query.toString()}`,
           undefined,
           { auth: false }
         )) as StoreProductsApiResponse;

@@ -1,5 +1,6 @@
-import { ArrowRight, Flower2, Leaf, Truck } from "lucide-react";
-import { CategoryCard, type Category } from "@/components/cards/CategoryCard";
+import { ArrowRight } from "lucide-react";
+import { CategoryCard } from "@/components/cards/CategoryCard";
+import type { Category } from "@/services/categoryService";
 import {
   SectionHeading,
   type SectionHeadingProps,

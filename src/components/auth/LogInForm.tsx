@@ -15,7 +15,6 @@ import { setJson, STORAGE_KEYS, tokenStorage } from "@/services/api/storage";
 import { useDispatch } from "react-redux";
 import { setUserCredentials } from "@/services/redux/slices/userAuthSlice";
 import { setAuthModalOpen } from "@/services/redux/slices/modalSlice";
-import type { User } from "../../types/user";
 import { Button } from "@/components/auth/buttons";
 import {
   PhoneInput,
@@ -24,6 +23,22 @@ import {
 } from "@/components/auth/inputes";
 import { ShieldCheck, Lock, Send } from "lucide-react";
 import Link from "next/link";
+
+
+
+export interface User {
+    id: string;
+    email: string;
+    name: string;
+    phone?: string;
+    avatar?: string;
+}
+
+export interface AsyncState {
+    isLoading: boolean;
+    error: string | null;
+}
+
 
 type LogInFormProps = {
   /** modal = auth dialog chrome; inline = checkout accordion (tid LogInSection) */

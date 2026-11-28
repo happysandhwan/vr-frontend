@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { HeaderParentCategory } from "@/components/categories/categoriesApi";
+import type { HeaderParentCategory } from "@/services/categoryService";
 
 type HeaderCategoryNavProps = {
   categories: HeaderParentCategory[];
@@ -14,7 +14,7 @@ export function HeaderCategoryNav({ categories }: HeaderCategoryNavProps) {
   if (!categories.length) return null;
 
   const items = [
-    { id: 0, name: "All Products", href: "/products", slug: "" },
+    { id: 0, name: "All Products", slug: "/products" },
     ...categories,
   ];
 
@@ -24,14 +24,14 @@ export function HeaderCategoryNav({ categories }: HeaderCategoryNavProps) {
         <div className="header-categories__row">
           {items.map((item) => {
             const active =
-              item.href === "/products"
+              item.slug === "/products"
                 ? pathname === "/products"
-                : pathname === item.href ||
-                  pathname.startsWith(`${item.href}/`);
+                : pathname === item.slug ||
+                  pathname.startsWith(`${item.slug}/`);
             return (
               <Link
                 key={item.id || "all"}
-                href={item.href}
+                href={item.slug}
                 className={`header-categories__link${active ? " is-active" : ""}`}
               >
                 {item.name}

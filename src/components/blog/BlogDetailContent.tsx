@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Accordion } from "@/components/shared/Accordion";
 import { ScrollToTopOnMount } from "@/components/shared/ScrollToTopOnMount";
-import type { BlogDetail, BlogListCard } from "@/components/blog/blogApi";
+import type { BlogDetail, BlogListCard } from "@/services/blogService";
 
 function RelatedCard({ post }: { post: BlogListCard }) {
   return (

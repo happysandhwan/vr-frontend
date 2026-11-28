@@ -1,5 +1,9 @@
 import { JsonLd } from "@/components/seo/JsonLd";
-import type { Category } from "@/components/cards/CategoryCard";
+import { fetchAllCategories } from "@/services/categoryService";
+import { fetchBanners } from "@/services/bannerService";
+import { fetchBlogs } from "@/services/blogService";
+import { fetchReviews } from "@/services/reviewService";
+import { fetchAllProducts } from "@/services/productService";
 import { HeroBannerSection } from "@/components/sections/HeroBannerSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { CategorySection } from "@/components/sections/CategorySection";
@@ -10,11 +14,7 @@ import { QualityPromiseSection } from "@/components/sections/QualityPromiseSecti
 import { OurStorySection } from "@/components/sections/OurStorySection";
 import { BlogSection } from "@/components/sections/BlogSection";
 import type { SectionHeadingProps } from "@/components/shared/SectionHeading";
-import type { StoreListProduct } from "@/types/storeProduct";
-import type { HomepageBanner } from "@/types/homepage";
 import { mapStoreListProduct } from "@/services/shopProductMapper";
-import { getData } from "@/services/api/apiService";
-import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
 import { getWebSiteSchema } from "@/lib/schema";
 
 const HOME_SECTION_HEADINGS: Record<string, SectionHeadingProps> = {
@@ -75,133 +75,22 @@ const HOME_SECTION_HEADINGS: Record<string, SectionHeadingProps> = {
   },
 };
 
-type CategoryApiRow = {
-  id: number;
-  name: string;
-  slug: string | null;
-  description?: string;
-  shortDescription?: string;
-  image?: string | null;
-  mobileImage?: string | null;
-  productCount?: number;
-};
 
-type ApiResponse<T> = {
-  success: boolean;
-  message?: string;
-  data?: T;
-};
-
-type BlogApiRow = {
-  id?: number | string;
-  title?: string;
-  slug?: string;
-  excerpt?: string;
-  image?: string;
-  category?: string;
-  date?: string;
-  href?: string;
-};
-
-type BlogPost = {
-  id: number;
-  category: string;
-  date: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  href: string;
-};
-
-type HomepageReviewRow = {
-  id: number;
-  rating: number | string;
-  comment: string;
-  userName: string;
-  productName: string;
-  createdAt: string;
-};
 
 export default async function HomePageContent() {
-  const [
-    bannersResult,
-    categoriesResult,
-    newArrivalsResult,
-    bestSellersResult,
-    bestDealsResult,
-    blogsResult,
-    reviewsResult,
-  ] = await Promise.allSettled([
-    getData(
-      API_ENDPOINTS.CUSTOMER.HOMEPAGE_BANNERS,
-      undefined,
-      { auth: false }
-    ),
-    getData(
-      API_ENDPOINTS.CUSTOMER.CATEGORIES,
-      undefined,
-      { auth: false }
-    ),
-    getData(
-      API_ENDPOINTS.CUSTOMER.STORE_PRODUCTS,
-      { pageNumber: 1, pageSize: 10, sortBy: "newest", newArrivals: true },
-      { auth: false }
-    ),
-    getData(
-      API_ENDPOINTS.CUSTOMER.STORE_PRODUCTS,
-      { pageNumber: 1, pageSize: 10, sortBy: "newest", bestSeller: true },
-      { auth: false }
-    ),
-    getData(
-      API_ENDPOINTS.CUSTOMER.STORE_PRODUCTS,
-      {
-        pageNumber: 1,
-        pageSize: 10,
-        sortBy: "discount_desc",
-        bestDeals: true,
-      },
-      { auth: false }
-    ),
-    getData(
-      API_ENDPOINTS.CUSTOMER.BLOGS,
-      { pageNumber: 1, pageSize: 3 },
-      { auth: false }
-    ),
-    getData(API_ENDPOINTS.CUSTOMER.REVIEWS, undefined, { auth: false }),
-  ]);
-
-  const banners =
-    getPromiseData<HomepageBanner[]>(
-      bannersResult,
-      "homepage banners"
-    ) || [];
-  const categories = getPromiseRows<CategoryApiRow>(
-    categoriesResult,
-    "homepage categories"
-  ).map(mapCategory);
-  const newArrivalProducts = getPromiseRows<StoreListProduct>(
-    newArrivalsResult,
-    "new-arrival products"
-  );
-  const bestSellerProducts = getPromiseRows<StoreListProduct>(
-    bestSellersResult,
-    "best-seller products"
-  );
-  const bestDealProducts = getPromiseRows<StoreListProduct>(
-    bestDealsResult,
-    "special-offer products"
-  );
-  const blogs = getPromiseRows<BlogApiRow>(
-    blogsResult,
-    "homepage blog posts"
-  ).map(mapBlogPost);
-  const reviews = getPromiseRows<HomepageReviewRow>(
-    reviewsResult,
-    "homepage reviews"
-  ).map(mapHomepageReview)
-
-
-  console.log("banners", reviews);
+  const banners = await fetchBanners();
+  const categoriesData = await fetchAllCategories({ pageNumber: 1, pageSize: 8 });
+  const blogsData = await fetchBlogs({ pageNumber: 1, pageSize: 10 });
+  const reviewsData = await fetchReviews({ pageNumber: 1, pageSize: 10 });
+  const newArrivalsProductsData = await fetchAllProducts({ pageNumber: 1, pageSize: 10, sortBy: "newest", newArrivals: true });
+  const bestSellersProductsData = await fetchAllProducts({ pageNumber: 1, pageSize: 10, sortBy: "newest", bestSellers: true });
+  const bestDealsProductsData = await fetchAllProducts({ pageNumber: 1, pageSize: 10, sortBy: "discount_desc", bestDeals: true });
+  const newArrivalProducts = newArrivalsProductsData.rows;
+  const bestSellerProducts = bestSellersProductsData.rows;
+  const bestDealProducts = bestDealsProductsData.rows;
+  const reviews = reviewsData.rows
+  const blogs = blogsData.rows;
+  const categories = categoriesData.rows
 
   return (
     <>
@@ -212,23 +101,26 @@ export default async function HomePageContent() {
         heading={HOME_SECTION_HEADINGS.categories}
         categories={categories.slice(0, 8)}
       />
-      <HomeProductSection
-        title="View All Best Sellers"
+      <ProductSection
         heading={HOME_SECTION_HEADINGS.bestSellers}
-        products={bestSellerProducts}
+        products={bestSellerProducts.map(mapStoreListProduct)}
+        viewAllLink="/products"
+        viewAllLabel="View All Best Sellers"
       />
       <QualityPromiseSection />
-      <HomeProductSection
-        title="View All New Arrivals"
+      <ProductSection
         heading={HOME_SECTION_HEADINGS.newArrivals}
-        products={newArrivalProducts}
-      />
-      <HomeProductSection
-        title="View All Special Offers"
+        products={newArrivalProducts.map(mapStoreListProduct)}
+        viewAllLink="/products"
+        viewAllLabel="View All New Arrivals"
+      />   
+      <ProductSection
         heading={HOME_SECTION_HEADINGS.bestDeals}
-        products={bestDealProducts}
+        products={bestDealProducts.map(mapStoreListProduct)}
+        viewAllLink="/products"
+        viewAllLabel="View All Special Offers"
       />
-      <OurStorySection/>
+      <OurStorySection />
       <ProductReviewsShowcase
         heading={HOME_SECTION_HEADINGS.reviews}
         reviews={reviews}
@@ -240,100 +132,5 @@ export default async function HomePageContent() {
       />
       <RecentlyViewedSection heading={HOME_SECTION_HEADINGS.recentlyViewed} />
     </>
-  );
-}
-
-function getPromiseData<T>(
-  result: PromiseSettledResult<ApiResponse<T>>,
-  label: string
-): T | undefined {
-  if (result.status === "rejected") {
-    console.error(`Failed to load ${label}:`, result.reason);
-    return undefined;
-  }
-
-  if (!result.value.success) {
-    console.error(
-      `Failed to load ${label}:`,
-      result.value.message || "The API returned an unsuccessful response."
-    );
-    return undefined;
-  }
-
-  return result.value.data;
-}
-
-function getPromiseRows<T>(
-  result: PromiseSettledResult<ApiResponse<{ rows?: T[] }>>,
-  label: string
-): T[] {
-  const data = getPromiseData(result, label);
-  if (!data) return [];
-
-  const rows = data.rows;
-  if (Array.isArray(rows)) return rows;
-
-  console.error(`Invalid ${label} response: expected a rows array.`);
-  return [];
-}
-
-function mapCategory(row: CategoryApiRow): Category {
-  return {
-    id: row.id,
-    name: row.name,
-    slug: row.slug || undefined,
-    description: row.shortDescription || row.description || "",
-    image: row.image || "",
-    mobileImage: row.mobileImage || "",
-    productCount: Number(row.productCount) || 0,
-    href: row.slug ? `/category/${encodeURIComponent(row.slug)}` : "/products",
-  };
-}
-
-function mapBlogPost(row: BlogApiRow): BlogPost {
-  const slug = String(row.slug || "");
-  return {
-    id: Number(row.id) || 0,
-    title: String(row.title || ""),
-    excerpt: String(row.excerpt || ""),
-    image: String(row.image || ""),
-    category: String(row.category || "Blog"),
-    date: String(row.date || ""),
-    href: String(row.href || (slug ? `/blog/${slug}` : "/blogs")),
-  };
-}
-
-function mapHomepageReview(row: HomepageReviewRow) {
-  const rating = Number(row.rating);
-  return {
-    id: Number(row.id) || 0,
-    comment: String(row.comment || ""),
-    productName: String(row.productName || ""),
-    userName: String(row.userName || "Customer"),
-    rating: Number.isFinite(rating)
-      ? Math.min(5, Math.max(0, Math.round(rating)))
-      : 0,
-    createdAt: String(row.createdAt || ""),
-  };
-}
-
-function HomeProductSection({
-  title,
-  heading,
-  products,
-}: {
-  title: string;
-  heading: SectionHeadingProps;
-  products: StoreListProduct[];
-}) {
-  if (!Array.isArray(products) || products.length === 0) return null;
-
-  return (
-    <ProductSection
-      heading={heading}
-      products={products.map(mapStoreListProduct)}
-      viewAllLink="/products"
-      viewAllLabel={title}
-    />
   );
 }

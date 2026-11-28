@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import type { FooterLinkItem, FooterSection } from "@/types/footer";
-import { STATIC_FOOTER_SOCIAL } from "@/types/footer";
 import { NewsletterSignupForm } from "@/components/footer/NewsletterSignupForm";
 import razorpayLogo from "../../../public/social-icons/Razorpay.svg";
 import facebookIcon from "../../../public/social-icons/facebook.svg";
@@ -10,6 +8,30 @@ import instagramIcon from "../../../public/social-icons/instagram.svg";
 import xIcon from "../../../public/social-icons/twitter-x.svg";
 import pinterestIcon from "../../../public/social-icons/pinterest.svg";
 import youtubeIcon from "../../../public/social-icons/youtube.svg";
+
+
+export interface FooterLinkItem {
+  id: number;
+  label: string;
+  url: string;
+  position: number;
+}
+
+export const STATIC_FOOTER_SOCIAL = [
+  { id: "facebook", label: "Facebook", url: "https://www.facebook.com/" },
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/" },
+  { id: "x", label: "X", url: "https://x.com/" },
+  { id: "pinterest", label: "Pinterest", url: "https://www.pinterest.com/" },
+  { id: "youtube", label: "YouTube", url: "https://www.youtube.com/" },
+] as const;
+
+export interface FooterSection {
+  id: number;
+  title: string;
+  position: number;
+  items: FooterLinkItem[];
+}
+
 
 type WebsiteFooterViewProps = {
   sections: FooterSection[];

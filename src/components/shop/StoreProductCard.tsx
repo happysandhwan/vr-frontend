@@ -2,12 +2,10 @@
 
 import { ProductCard } from "@/components/cards/ProductCard";
 import { mapStoreListProduct } from "@/services/shopProductMapper";
-import type { StoreListProduct } from "@/types/storeProduct";
-
-export type { StoreListProduct } from "@/types/storeProduct";
+import type { Product } from "@/services/productService";
 
 type StoreProductCardProps = {
-  product: StoreListProduct;
+  product: Product;
 };
 
 /** Thin adapter — always renders the shared ProductCard. */

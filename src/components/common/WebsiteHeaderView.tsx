@@ -1,5 +1,5 @@
 import { WebsiteHeaderBar } from "@/components/header/WebsiteHeaderBar";
-import type { HeaderParentCategory } from "@/components/categories/categoriesApi";
+import type { HeaderParentCategory } from "@/services/categoryService";
 
 type WebsiteHeaderViewProps = {
   categories: HeaderParentCategory[];

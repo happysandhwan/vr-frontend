@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import { CategoriesPageContent } from "@/components/categories/CategoriesPageContent";
-import { fetchAllCategories } from "@/components/categories/categoriesApi";
+import { fetchAllCategories } from "@/services/categoryService";
+import { fetchBanners } from "@/services/bannerService";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getBreadcrumbSchema,
   getCollectionPageSchema,
 } from "@/lib/schema";
 import { SEO_PAGES, getStaticPageMetadata } from "@/lib/seo";
+import { HeroBannerSection } from "@/components/sections/HeroBannerSection";
 
 export const metadata: Metadata = getStaticPageMetadata("categories");
 
 export default async function CategoriesPage() {
-  const categories = await fetchAllCategories();
+  const categoriesData = await fetchAllCategories({
+    pageNumber: 1,
+    pageSize: 50,
+  });
+  const banners = await fetchBanners();
   const page = SEO_PAGES.categories;
 
   return (
@@ -31,7 +37,13 @@ export default async function CategoriesPage() {
           ]),
         ]}
       />
-      <CategoriesPageContent categories={categories} />
+      <HeroBannerSection banners={banners} />
+      <CategoriesPageContent categories={categoriesData.rows} />
     </>
   );
 }
+
+
+
+
+

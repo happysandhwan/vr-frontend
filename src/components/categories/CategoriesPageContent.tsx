@@ -1,10 +1,13 @@
-import { CategoryCard, type Category } from "@/components/cards/CategoryCard";
+import { CategoryCard } from "@/components/cards/CategoryCard";
+import type { Category } from "@/services/categoryService";
 
 type CategoriesPageContentProps = {
   categories: Category[];
 };
 
-export function CategoriesPageContent({ categories }: CategoriesPageContentProps) {
+export function CategoriesPageContent({
+  categories,
+}: CategoriesPageContentProps) {
   return (
     <section className="categories-page">
       <div className="container categories-page__inner">

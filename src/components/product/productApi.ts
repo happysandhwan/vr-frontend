@@ -152,7 +152,7 @@ export async function fetchSameCategoryProducts(options: {
     });
 
     const response = await getData(
-      `${API_ENDPOINTS.CUSTOMER.STORE_PRODUCTS}?${query.toString()}`,
+      `${API_ENDPOINTS.CUSTOMER.ALL_PRODUCTS}?${query.toString()}`,
       undefined,
       { auth: false },
     );

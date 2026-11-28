@@ -1,8 +1,8 @@
 import type { WebsiteProductCardData } from "@/components/cards/ProductCard";
-import type { StoreListProduct } from "@/types/storeProduct";
+import { Product } from "./productService";
 
 export function mapStoreListProduct(
-  product: StoreListProduct
+  product: Product
 ): WebsiteProductCardData {
   const finalPrice = Number(product.finalPrice || 0);
   const originalPrice = Number(product.originalPrice || 0);

@@ -108,10 +108,10 @@ export async function fetchBlogs(params: {
   pageSize?: number;
   search?: string;
   categorySlug?: string;
-}): Promise<{ rows: BlogListCard[]; count: number; pageNumber: number; pageSize: number }> {
+}): Promise<{ rows: BlogListCard[]; count: number }> {
   const query = new URLSearchParams({
     pageNumber: String(params.pageNumber || 1),
-    pageSize: String(params.pageSize || 12),
+    pageSize: String(params.pageSize || 10),
   });
   if (params.search?.trim()) query.set("search", params.search.trim());
   if (params.categorySlug?.trim()) query.set("categorySlug", params.categorySlug.trim());
@@ -123,14 +123,12 @@ export async function fetchBlogs(params: {
   )) as ListResponse;
 
   if (!response?.success || !response.data) {
-    return { rows: [], count: 0, pageNumber: 1, pageSize: params.pageSize || 12 };
+    return { rows: [], count: 0 };
   }
 
   return {
     rows: (response.data.rows || []).map(mapListCard),
     count: response.data.count || 0,
-    pageNumber: response.data.pageNumber || 1,
-    pageSize: response.data.pageSize || 12,
   };
 }
 

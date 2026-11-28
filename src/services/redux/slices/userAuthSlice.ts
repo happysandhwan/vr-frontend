@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { User } from "../../../types/user";
+import { User } from "@/services/useUserAuth";
 
 export interface UserData {
   id: number | null;

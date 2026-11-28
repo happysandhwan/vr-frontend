@@ -7,7 +7,7 @@ import { HeaderLogo } from "@/components/header/HeaderLogo";
 import { HeaderSearch } from "@/components/header/HeaderSearch";
 import { HeaderStaticActions } from "@/components/header/HeaderStaticActions";
 import { MobileNavigation } from "@/components/header/MobileNavigation";
-import type { HeaderParentCategory } from "@/components/categories/categoriesApi";
+import type { HeaderParentCategory } from "@/services/categoryService";
 type WebsiteHeaderBarProps = {
   categories: HeaderParentCategory[];
 };
@@ -17,7 +17,7 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
   const menu = categories.map((category) => ({
     id: category.id,
     label: category.name,
-    url: category.href,
+    url: `/category/${category.slug}`,
     children: [],
   }));
 

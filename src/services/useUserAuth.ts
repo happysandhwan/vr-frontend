@@ -13,7 +13,22 @@ import {
 } from "@/services/redux/slices/userAuthSlice";
 import { useAppDispatch, useAppSelector } from "@/services/redux/hooks";
 import { selectUserAuth } from "@/services/redux/selectors";
-import type { User } from "../types/user";
+
+
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  phone?: string;
+  avatar?: string;
+}
+
+export interface AsyncState {
+  isLoading: boolean;
+  error: string | null;
+}
+
 
 export function useUserAuth() {
   const dispatch = useAppDispatch();

@@ -10,7 +10,7 @@ import {
   fetchBlogs,
   type BlogCategoryOption,
   type BlogListCard,
-} from "@/components/blog/blogApi";
+} from "@/services/blogService";
 
 function BlogCard({ post }: { post: BlogListCard }) {
   return (

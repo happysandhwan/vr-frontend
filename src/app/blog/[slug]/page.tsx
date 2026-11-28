@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogDetailContent } from "@/components/blog/BlogDetailContent";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { fetchBlogBySlug } from "@/components/blog/blogApi";
+import { fetchBlogBySlug } from "@/services/blogService";
 import {
   getBlogPostingSchema,
   getBreadcrumbSchema,

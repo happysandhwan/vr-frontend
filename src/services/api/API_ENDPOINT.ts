@@ -37,15 +37,12 @@ export const API_ENDPOINTS = {
   CUSTOMER: {
     HOMEPAGE_BANNERS: "customer/banners",
     SITEMAP: "customer/sitemap",
-    STORE_PRODUCTS: "customer/all-products",
+    ALL_PRODUCTS: "customer/all-products",
     PRODUCT_DETAILS: (slug: string) => `customer/product/${slug}`,
     STORE_FILTERS: "customer/store-filters",
     SEARCH: "customer/search",
     CATEGORIES: "customer/categories",
     CATEGORY_BY_SLUG: (slug: string) =>`customer/category/${encodeURIComponent(slug)}`,
-    BLOGS: "customer/blogs",
-    BLOG_FILTERS: "customer/blog-filters",
-    BLOG_DETAILS: (slug: string) => `customer/blog/${slug}`,
     ADD_CART: "customer/add-cart-item",
     GET_CART: "customer/get-cart-items",
     UPDATE_CART: "customer/update-cart-item",
@@ -69,6 +66,9 @@ export const API_ENDPOINTS = {
     WISHLIST_BY_VARIATION: (variationId: number | string) => `customer/wishlist/by-variation/${variationId}`,
     RECENTLY_VIEWED: "customer/recently-viewed",
     REVIEWS: "customer/reviews",
+    BLOGS: "customer/blogs",
+    BLOG_FILTERS: "customer/blog-filters",
+    BLOG_DETAILS: (slug: string) => `customer/blog/${slug}`,
   },
 } as const;
 

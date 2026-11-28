@@ -17,17 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { ShopSeedLink } from "@/components/shop/ShopSeedLink";
-
-export interface Category {
-  id: number;
-  name?: string;
-  slug?: string;
-  description?: string;
-  image?: string;
-  mobileImage?: string;
-  productCount?: number;
-  href?: string;
-}
+import type { Category } from "@/services/categoryService";
 
 function resolveCategoryIcon(name?: string): LucideIcon {
   const key = (name || "").toLowerCase();
@@ -50,9 +40,6 @@ export function CategoryCard({ category }: { category: Category }) {
   const Icon = resolveCategoryIcon(category.name);
   const slug = category.slug?.trim();
   const seed = slug ? { categorySlugs: [slug] } : undefined;
-  const href =
-    category.href ||
-    (slug ? `/category/${encodeURIComponent(slug)}` : "/products");
   const desktopSrc = category.image || category.mobileImage || "";
   const mobileSrc = category.mobileImage || category.image || "";
   const hasDistinctMobile = Boolean(
@@ -60,7 +47,7 @@ export function CategoryCard({ category }: { category: Category }) {
   );
 
   return (
-    <ShopSeedLink href={href} seed={seed} className="category-card">
+    <ShopSeedLink href={`category/${slug}`} seed={seed} className="category-card">
       <div className="category-card-media">
         <div className="category-card-media-frame">
           {desktopSrc ? (

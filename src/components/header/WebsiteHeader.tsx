@@ -1,4 +1,4 @@
-import { fetchParentCategories } from "@/components/categories/categoriesApi";
+import { fetchParentCategories } from "@/services/categoryService";
 import { WebsiteHeaderView } from "@/components/common/WebsiteHeaderView";
 
 export async function WebsiteHeader() {

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Settings } from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { HomepageBanner } from "@/types/homepage";
+import type { Banner } from "@/services/bannerService";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -18,7 +18,7 @@ const Slider = dynamic(() => import("react-slick"), {
 export type HeroBannerEffect = "fade" | "slide";
 
 type HeroBannerSectionProps = {
-  banners: HomepageBanner[];
+  banners: Banner[];
 };
 
 type ArrowProps = {
@@ -141,7 +141,7 @@ export function HeroBannerSection({banners}: HeroBannerSectionProps) {
   );
 }
 
-function HeroSlide({ banner }: { banner: HomepageBanner }) {
+function HeroSlide({ banner }: { banner: Banner }) {
   const desktopSrc =
     banner.desktopImage || banner.tabletImage || banner.mobileImage || "";
   const tabletSrc =
