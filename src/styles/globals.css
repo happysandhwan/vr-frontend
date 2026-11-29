@@ -34,7 +34,7 @@ body {
 }
 
 .container {
-  max-width: var(--container-max, 1920px);
+  max-width: var(--container-max, 1920px) !important;
   margin: 0 auto;
   padding: 0 var(--container-padding-x, 3rem);
   width: 100%;

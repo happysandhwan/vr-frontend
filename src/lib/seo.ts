@@ -33,7 +33,7 @@ type SeoEntry = {
   path: string;
 };
 
-/** Static page SEO from the Vrindavan Rasa metadata brief. */
+/** Static page SEO metadata, keyed by route. */
 export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
   home: {
     title: "Vrindavan Rasa | Premium Grocery, Puja Items & Daily Essentials",
@@ -56,9 +56,11 @@ export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
     path: "/categories",
   },
   about: {
-    title: "About Vrindavan Rasa | Trusted Grocery & Spiritual Store",
+    title: "About Us – Vrindavan Tattva | Quality Indian Food",
     description:
-      "Learn about Vrindavan Rasa, your trusted destination for premium groceries, pooja essentials, sweets, spices, and daily essentials.",
+      "Discover Vrindavan Tattva, an Indian food brand offering carefully selected spices, grains, pulses, dry fruits, ghee, oils and traditional food essentials.",
+    keywords:
+      "Vrindavan Tattva, Indian food brand, quality food products, traditional Indian food, premium grocery brand, Indian spices and groceries",
     path: "/about-us",
   },
   contact: {
