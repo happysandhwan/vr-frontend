@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Leaf, PackageCheck, Sparkles } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -53,10 +52,11 @@ export function OurStorySection() {
               src="https://videotourl.com/videos/1795802633638-337e9696-816c-4a78-a9bf-6419b4f5615d.mp4"
               poster={STORY_VIDEO_POSTER}
               autoPlay
-              controls
               loop
               muted
               playsInline
+              disablePictureInPicture
+              disableRemotePlayback
               aria-label="Vrindavan Rasa story video"
             />
           </div>
