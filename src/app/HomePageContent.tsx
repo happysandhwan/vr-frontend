@@ -16,6 +16,7 @@ import { BlogSection } from "@/components/sections/BlogSection";
 import type { SectionHeadingProps } from "@/components/shared/SectionHeading";
 import { mapStoreListProduct } from "@/services/shopProductMapper";
 import { getWebSiteSchema } from "@/lib/schema";
+import styles from "./HomePageContent.module.css";
 
 const HOME_SECTION_HEADINGS: Record<string, SectionHeadingProps> = {
   whyChoose: {
@@ -75,25 +76,41 @@ const HOME_SECTION_HEADINGS: Record<string, SectionHeadingProps> = {
   },
 };
 
-
-
 export default async function HomePageContent() {
   const banners = await fetchBanners();
-  const categoriesData = await fetchAllCategories({ pageNumber: 1, pageSize: 8 });
+  const categoriesData = await fetchAllCategories({
+    pageNumber: 1,
+    pageSize: 8,
+  });
   const blogsData = await fetchBlogs({ pageNumber: 1, pageSize: 10 });
   const reviewsData = await fetchReviews({ pageNumber: 1, pageSize: 10 });
-  const newArrivalsProductsData = await fetchAllProducts({ pageNumber: 1, pageSize: 10, sortBy: "newest", newArrivals: true });
-  const bestSellersProductsData = await fetchAllProducts({ pageNumber: 1, pageSize: 10, sortBy: "newest", bestSellers: true });
-  const bestDealsProductsData = await fetchAllProducts({ pageNumber: 1, pageSize: 10, sortBy: "discount_desc", bestDeals: true });
+  const newArrivalsProductsData = await fetchAllProducts({
+    pageNumber: 1,
+    pageSize: 10,
+    sortBy: "newest",
+    newArrivals: true,
+  });
+  const bestSellersProductsData = await fetchAllProducts({
+    pageNumber: 1,
+    pageSize: 10,
+    sortBy: "newest",
+    bestSellers: true,
+  });
+  const bestDealsProductsData = await fetchAllProducts({
+    pageNumber: 1,
+    pageSize: 10,
+    sortBy: "discount_desc",
+    bestDeals: true,
+  });
   const newArrivalProducts = newArrivalsProductsData.rows;
   const bestSellerProducts = bestSellersProductsData.rows;
   const bestDealProducts = bestDealsProductsData.rows;
-  const reviews = reviewsData.rows
+  const reviews = reviewsData.rows;
   const blogs = blogsData.rows;
-  const categories = categoriesData.rows
+  const categories = categoriesData.rows;
 
   return (
-    <>
+    <div className={styles.homePage}>
       <JsonLd data={getWebSiteSchema()} />
       <HeroBannerSection banners={banners} />
       <WhyChooseSection heading={HOME_SECTION_HEADINGS.whyChoose} />
@@ -113,7 +130,7 @@ export default async function HomePageContent() {
         products={newArrivalProducts.map(mapStoreListProduct)}
         viewAllLink="/products"
         viewAllLabel="View All New Arrivals"
-      />   
+      />
       <ProductSection
         heading={HOME_SECTION_HEADINGS.bestDeals}
         products={bestDealProducts.map(mapStoreListProduct)}
@@ -131,6 +148,6 @@ export default async function HomePageContent() {
         viewAllLabel="View All Blogs"
       />
       <RecentlyViewedSection heading={HOME_SECTION_HEADINGS.recentlyViewed} />
-    </>
+    </div>
   );
 }

@@ -13,7 +13,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
+  height: 35px;
 }
 
 .announcement-bar-message {
@@ -238,7 +238,7 @@
 .logo-image--desktop,
 .logo-fallback--desktop {
   display: block;
-  max-height: 52px;
+  max-height: 40px;
   max-width: min(280px, 46vw);
 }
 
