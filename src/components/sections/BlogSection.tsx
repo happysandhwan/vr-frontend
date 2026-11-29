@@ -4,6 +4,7 @@ import {
   SectionHeading,
   type SectionHeadingProps,
 } from "@/components/shared/SectionHeading";
+import { HomeSectionSlider } from "@/components/shared/HomeSectionSlider";
 import { BlogCard } from "@/components/cards/BlogCard";
 
 
@@ -33,11 +34,14 @@ export function BlogSection({
     <section className="section home-section blog-section">
       <div className="container">
         <SectionHeading {...heading} />
-        <div className="blog-grid">
+        <HomeSectionSlider
+          label="Latest articles"
+          className="home-section-slider--blogs"
+        >
           {posts.map((post) => (
             <BlogCard key={post.id} post={post} />
           ))}
-        </div>
+        </HomeSectionSlider>
         {viewAllLink ? (
           <div className="home-section__actions">
             <Link href={viewAllLink} className="home-section__view-all">

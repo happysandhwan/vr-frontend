@@ -3,6 +3,7 @@ import {
   SectionHeading,
   type SectionHeadingProps,
 } from "@/components/shared/SectionHeading";
+import { HomeSectionSlider } from "@/components/shared/HomeSectionSlider";
 
 type ReviewItem = {
   id: number;
@@ -25,7 +26,10 @@ export function ProductReviewsShowcase({
     <section className="section home-section product-reviews-showcase">
       <div className="container">
         <SectionHeading {...heading} />
-        <div className="product-reviews-grid">
+        <HomeSectionSlider
+          label="Customer reviews"
+          className="home-section-slider--reviews"
+        >
           {reviews.map((review) => (
             <article key={review.id} className="product-review-card">
               <div className="product-review-quote-mark" aria-hidden>
@@ -61,7 +65,7 @@ export function ProductReviewsShowcase({
               </div>
             </article>
           ))}
-        </div>
+        </HomeSectionSlider>
       </div>
     </section>
   );
