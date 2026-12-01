@@ -833,6 +833,11 @@ body {
   box-shadow: none;
 }
 
+.category-card-icon-image {
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
 .category-card-content {
   position: relative;
   z-index: 1;

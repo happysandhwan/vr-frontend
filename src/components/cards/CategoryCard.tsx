@@ -87,7 +87,17 @@ export function CategoryCard({ category }: { category: Category }) {
         </div>
 
         <span className="category-card-icon" aria-hidden>
-          <Icon size={16} strokeWidth={1.65} />
+          {category.categoryIcon ? (
+            <Image
+              src={category.categoryIcon}
+              alt=""
+              fill
+              sizes="40px"
+              className="category-card-icon-image"
+            />
+          ) : (
+            <Icon size={16} strokeWidth={1.65} />
+          )}
         </span>
       </div>
 

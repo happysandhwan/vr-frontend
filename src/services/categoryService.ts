@@ -9,6 +9,7 @@ export interface Category {
     shortDescription?: string;
     description?: string;
     image?: string;
+    categoryIcon?: string | null;
     mobileImage?: string;
     productCount?: number;
     parentId?: number | null;

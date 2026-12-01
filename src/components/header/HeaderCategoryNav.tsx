@@ -10,7 +10,7 @@ type HeaderCategoryNavProps = {
 
 export function HeaderCategoryNav({ categories }: HeaderCategoryNavProps) {
   const pathname = usePathname();
-
+  console.log("HeaderCategoryNav categories:", categories,pathname);
   if (!categories.length) return null;
 
   const items = [
@@ -27,7 +27,7 @@ export function HeaderCategoryNav({ categories }: HeaderCategoryNavProps) {
               item.slug === "/products"
                 ? pathname === "/products"
                 : pathname === item.slug ||
-                  pathname.startsWith(`${item.slug}/`);
+                  pathname.startsWith(`/category/${item.slug}`);
             return (
               <Link
                 key={item.id || "all"}

@@ -6,9 +6,10 @@ import {
   useRef,
   useState,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowRight, Grid2X2, Leaf, ShoppingBag, Sparkles } from "lucide-react";
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
 import { getData } from "@/services/api/apiService";
 import {
@@ -83,10 +84,35 @@ type CategoryApiResponse = {
     description?: string | null;
     shortDescription?: string | null;
     image?: string | null;
+    categoryIcon?: string | null;
     desktopImage?: string | null;
     bannerImage?: string | null;
     parentId?: number | null;
     parent?: { id?: number | null } | null;
+  };
+};
+
+type StoreCategoryIconOption = {
+  id: number;
+  name?: string | null;
+  slug?: string | null;
+  categoryIcon?: string | null;
+  parentId?: number | null;
+  parent?: { id?: number | null } | null;
+};
+
+type StoreCategoryNavItem = {
+  id: number;
+  name: string;
+  slug: string;
+  categoryIcon?: string | null;
+};
+
+type CategoryListApiResponse = {
+  success?: boolean;
+  message?: string;
+  data?: {
+    rows?: StoreCategoryIconOption[];
   };
 };
 
@@ -146,6 +172,8 @@ export function AllProducts({
   const [categories, setCategories] = useState<StoreCategoryOption[]>(
     []
   );
+  const [topCategories, setTopCategories] = useState<StoreCategoryNavItem[]>([]);
+  const [categoryNavError, setCategoryNavError] = useState("");
   const sortOptions = DEFAULT_SORT_OPTIONS;
   const priceBounds = DEFAULT_PRICE_BOUNDS;
   const [filters, setFilters] = useState<StoreFilterState>(() =>
@@ -255,6 +283,54 @@ export function AllProducts({
       cancelled = true;
     };
   }, [pathCategorySlug]);
+
+  useEffect(() => {
+    if (isCategoryPage) return;
+    let cancelled = false;
+
+    async function loadTopCategories() {
+      try {
+        const query = new URLSearchParams({
+          pageNumber: "1",
+          pageSize: "50",
+        });
+        const response = (await getData(
+          `${API_ENDPOINTS.CUSTOMER.CATEGORIES}?${query.toString()}`,
+          undefined,
+          { auth: false }
+        )) as CategoryListApiResponse;
+
+        if (!response?.success || !response.data) {
+          throw new Error(response?.message || "Unable to load categories.");
+        }
+
+        if (cancelled) return;
+        const rootCategories = (response.data.rows || [])
+          .filter(
+            (category) =>
+              category.parentId == null && category.parent?.id == null
+          )
+          .filter((category) => Boolean(category.slug?.trim()))
+          .map((category) => ({
+            ...category,
+            name: category.name?.trim() || "Category",
+            slug: category.slug?.trim() || "",
+          }));
+        setTopCategories(rootCategories);
+        setCategoryNavError("");
+      } catch (err: unknown) {
+        if (cancelled) return;
+        setCategoryNavError(
+          err instanceof Error ? err.message : "Unable to load categories."
+        );
+      }
+    }
+
+    void loadTopCategories();
+    return () => {
+      cancelled = true;
+    };
+  }, [isCategoryPage]);
 
   // Browser back/forward (and external URL changes)
   const skipFirstUrlSyncRef = useRef(true);
@@ -459,6 +535,61 @@ export function AllProducts({
 
       <div className="store-catalog__layout">
         <div className="store-catalog__main">
+          {!isCategoryPage && (
+            <div className="store-category-icon-nav-wrap">
+              {categoryNavError ? (
+                <p className="store-category-icon-nav__error" role="alert">
+                  {categoryNavError}
+                </p>
+              ) : (
+                <nav
+                  className="store-category-icon-nav"
+                  aria-label="Browse product categories"
+                >
+                  <Link
+                    href="/products"
+                    className={`store-category-icon-nav__item${filters.categoryIds.length === 0 ? " is-active" : ""}`}
+                    aria-current={filters.categoryIds.length === 0 ? "page" : undefined}
+                  >
+                    <span className="store-category-icon-nav__icon">
+                      <Grid2X2 size={21} strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+                    <span className="store-category-icon-nav__label">
+                      All Products
+                    </span>
+                  </Link>
+                  {topCategories.map((category) => (
+                    <Link
+                      key={category.id}
+                      href={`/category/${encodeURIComponent(category.slug)}`}
+                      className="store-category-icon-nav__item"
+                    >
+                      <span className="store-category-icon-nav__icon">
+                        {category.categoryIcon ? (
+                          <Image
+                            src={category.categoryIcon}
+                            alt=""
+                            fill
+                            sizes="48px"
+                          />
+                        ) : (
+                          <Leaf
+                            size={21}
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
+                        )}
+                      </span>
+                      <span className="store-category-icon-nav__label">
+                        {category.name}
+                      </span>
+                    </Link>
+                  ))}
+                </nav>
+              )}
+            </div>
+          )}
+
           <StoreMobileTools
             sortOptions={sortOptions}
             sortBy={filters.sortBy || "newest"}
