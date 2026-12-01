@@ -138,8 +138,9 @@ body {
 .cms-hero-banner {
   position: relative;
   width: 100%;
+  margin-top: 22px;
   overflow: hidden;
-  background: var(--vr-cream-dark);
+  background: var(--storefront-section-background);
   line-height: 0;
 }
 
@@ -214,7 +215,7 @@ body {
   width: 100%;
   margin: 0;
   padding: 0;
-  background: var(--vr-cream-dark);
+  background: var(--storefront-section-background);
   line-height: 0;
 }
 

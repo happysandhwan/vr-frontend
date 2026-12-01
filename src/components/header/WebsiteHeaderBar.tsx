@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { HeaderCategoryNav } from "@/components/header/HeaderCategoryNav";
 import { HeaderLogo } from "@/components/header/HeaderLogo";
 import { HeaderSearch } from "@/components/header/HeaderSearch";
 import { HeaderStaticActions } from "@/components/header/HeaderStaticActions";
@@ -14,6 +13,7 @@ type WebsiteHeaderBarProps = {
 
 export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const menu = categories.map((category) => ({
     id: category.id,
     label: category.name,
@@ -72,11 +72,11 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
         </div>
       </div>
       <div className="container">
-        <div className="header-content">
+        <div className={`header-content${searchOpen ? " is-search-open" : ""}`}>
           <HeaderLogo/>
 
-          <div className="header-tools">
-            <HeaderSearch />
+          <div className={`header-tools${searchOpen ? " is-search-open" : ""}`}>
+            <HeaderSearch onOpenChange={setSearchOpen} />
 
             <div className="header-actions">
               <HeaderStaticActions />
@@ -96,8 +96,6 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
           </div>
         </div>
       </div>
-
-      <HeaderCategoryNav categories={categories} />
 
       {menu.length > 0 ? (
         <div

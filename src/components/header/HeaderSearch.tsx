@@ -118,39 +118,50 @@ function SearchResultsPanel({
   );
 }
 
-export function HeaderSearch() {
+type HeaderSearchProps = {
+  onOpenChange?: (open: boolean) => void;
+};
+
+export function HeaderSearch({ onOpenChange }: HeaderSearchProps) {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
   const desktopInputRef = useRef<HTMLInputElement>(null);
-  const mobileInputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<StoreSearchResult | null>(null);
 
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
+  const updateSearchOpen = useCallback(
+    (open: boolean) => {
+      setSearchOpen(open);
+      onOpenChange?.(open);
+    },
+    [onOpenChange]
+  );
+
+  const closeSearch = useCallback(() => {
+    updateSearchOpen(false);
     setPanelOpen(false);
-  }, []);
+  }, [updateSearchOpen]);
 
   const closeAfterNavigate = useCallback(() => {
-    setMobileOpen(false);
+    updateSearchOpen(false);
     setPanelOpen(false);
     setQuery("");
     setResult(null);
-  }, []);
+  }, [updateSearchOpen]);
 
   const submitSearch = useCallback(
     (raw = query) => {
       const q = raw.trim();
       if (!q) return;
-      closeMobile();
+      closeSearch();
       setQuery("");
       setResult(null);
       router.push(`/products?search=${encodeURIComponent(q)}`);
     },
-    [closeMobile, query, router]
+    [closeSearch, query, router]
   );
 
   useEffect(() => {
@@ -184,42 +195,21 @@ export function HeaderSearch() {
   }, [query]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const frame = window.requestAnimationFrame(() => {
-      mobileInputRef.current?.focus();
-    });
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMobile();
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [mobileOpen, closeMobile]);
-
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 1024) closeMobile();
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [closeMobile]);
+    if (searchOpen) desktopInputRef.current?.focus();
+  }, [searchOpen]);
 
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) {
         setPanelOpen(false);
+        updateSearchOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPanelOpen(false);
+      if (event.key === "Escape") {
+        setPanelOpen(false);
+        updateSearchOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -227,7 +217,7 @@ export function HeaderSearch() {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [updateSearchOpen]);
 
   const showResults = panelOpen && query.trim().length > 0;
 
@@ -275,9 +265,6 @@ export function HeaderSearch() {
           <X size={14} aria-hidden />
         </button>
       ) : null}
-      <button type="submit" className="header-search__submit">
-        Search
-      </button>
     </form>
   );
 
@@ -292,48 +279,29 @@ export function HeaderSearch() {
   );
 
   return (
-    <div ref={rootRef} className={`header-search${mobileOpen ? " is-open" : ""}`}>
+    <div ref={rootRef} className={`header-search${searchOpen ? " is-open" : ""}`}>
       <button
         type="button"
         className="header-search__toggle"
-        aria-label="Search"
-        aria-expanded={mobileOpen}
-        onClick={() => setMobileOpen(true)}
+        aria-label={searchOpen ? "Close search" : "Search"}
+        aria-expanded={searchOpen}
+        onClick={() => {
+          if (searchOpen) {
+            closeSearch();
+          } else {
+            updateSearchOpen(true);
+          }
+        }}
       >
-        <Search size={20} />
+        {searchOpen ? <X size={20} /> : <Search size={20} />}
       </button>
 
       <div className="header-search__desktop">
-        {searchForm(desktopInputRef, "header-search-desktop")}
-        {showResults && !mobileOpen ? results : null}
-      </div>
-
-      {mobileOpen ? (
-        <div className="header-search__overlay">
-          <button
-            type="button"
-            className="header-search__backdrop"
-            aria-label="Close search"
-            onClick={closeMobile}
-          />
-          <div className="header-search__sheet">
-            <div className="header-search__sheet-bar">
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Close search"
-                onClick={closeMobile}
-              >
-                <X size={20} />
-              </button>
-              {searchForm(mobileInputRef, "header-search-mobile")}
-            </div>
-            {showResults ? (
-              <div className="header-search__sheet-results">{results}</div>
-            ) : null}
-          </div>
+        <div className="header-search__field">
+          {searchForm(desktopInputRef, "header-search-desktop")}
         </div>
-      ) : null}
+        {showResults ? results : null}
+      </div>
     </div>
   );
 }

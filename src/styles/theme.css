@@ -13,24 +13,24 @@
   --vr-gold-dark: #a67c3d;
   --vr-gold-muted: rgba(197, 157, 95, 0.14);
 
-  --vr-forest: #0a2a1b;
-  --vr-forest-light: #123d28;
-  --vr-forest-dark: #051a10;
+  --vr-forest: #024224;
+  --vr-forest-light: #0b5b35;
+  --vr-forest-dark: #012c18;
 
   --vr-text: #2d2926;
   --vr-text-muted: #666666;
   --vr-text-light: #8a8278;
   --vr-terracotta: #c45c26;
-  --vr-leaf: #4f772d;
+  --vr-leaf: #024224;
 
   /* Semantic tokens */
   --primary-background: var(--vr-forest);
-  --header-bg: var(--vr-cream);
+  --header-bg: #fff;
   --header-text: var(--vr-text);
   --header-accent: var(--vr-gold);
   --header-border: rgba(197, 157, 95, 0.22);
 
-  --announcement-bg: var(--vr-gold-dark);
+  --announcement-bg: var(--primary-background);
   --announcement-text: var(--vr-cream);
 
   --cream-background: var(--vr-cream);

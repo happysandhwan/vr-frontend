@@ -105,18 +105,12 @@ export function HeroBannerSection({banners}: HeroBannerSectionProps) {
   }
 
   // Avoid slick until client mount so slide widths calculate correctly
-  if (!mounted) {
+  if (!mounted || count === 1) {
     return (
       <section className="cms-hero-banner" aria-label="Featured banner">
-        <HeroSlide banner={slides[0]} />
-      </section>
-    );
-  }
-
-  if (count === 1) {
-    return (
-      <section className="cms-hero-banner" aria-label="Featured banner">
-        <HeroSlide banner={slides[0]} />
+        <div className="container">
+          <HeroSlide banner={slides[0]} />
+        </div>
       </section>
     );
   }
@@ -126,13 +120,15 @@ export function HeroBannerSection({banners}: HeroBannerSectionProps) {
       className="cms-hero-banner cms-hero-banner--slick"
       aria-label="Featured banner"
     >
-      <Slider key={`hero-slick-${count}`} {...settings}>
-        {slides.map((banner, index) => (
-          <div key={`${banner.id}-${index}`}>
-            <HeroSlide banner={banner} />
-          </div>
-        ))}
-      </Slider>
+      <div className="container">
+        <Slider key={`hero-slick-${count}`} {...settings}>
+          {slides.map((banner, index) => (
+            <div key={`${banner.id}-${index}`}>
+              <HeroSlide banner={banner} />
+            </div>
+          ))}
+        </Slider>
+      </div>
     </section>
   );
 }

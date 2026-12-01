@@ -1,8 +1,18 @@
 .homePage {
+  --home-background: #FAF7EF;
   --home-heading-eyebrow: var(--vr-leaf, #4f772d);
   --home-heading-title: var(--vr-forest);
   --home-heading-accent: var(--vr-terracotta, #c45c26);
   --home-heading-copy: var(--vr-text);
+  background: var(--home-background);
+}
+
+.homePage :global(section) {
+  background: var(--home-background);
+}
+
+.homePage :global(.cms-hero-banner__media) {
+  background: var(--home-background);
 }
 
 .homePage :global(.section-header) {
