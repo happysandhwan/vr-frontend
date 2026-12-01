@@ -4,7 +4,6 @@ import {
   AccountOrderDetailSkeleton,
   AccountOrdersSkeleton,
   AccountProfileSkeleton,
-  AccountWishlistSkeleton,
 } from "@/components/account/AccountSkeletons";
 
 export function getAccountMeta(pathname: string | null): {
@@ -24,10 +23,6 @@ export function getAccountMeta(pathname: string | null): {
     return { title: "My orders", skeleton: <AccountOrdersSkeleton /> };
   }
 
-  if (pathname === "/wishlist" || pathname.startsWith("/wishlist?")) {
-    return { title: "Wishlist", skeleton: <AccountWishlistSkeleton /> };
-  }
-
   if (pathname === "/addresses" || pathname.startsWith("/addresses?")) {
     return { title: "Addresses", skeleton: <AccountAddressesSkeleton /> };
   }
@@ -42,9 +37,6 @@ export function getAccountMeta(pathname: string | null): {
   }
   if (pathname.startsWith("/account/orders")) {
     return { title: "My orders", skeleton: <AccountOrdersSkeleton /> };
-  }
-  if (pathname.startsWith("/account/wishlist")) {
-    return { title: "Wishlist", skeleton: <AccountWishlistSkeleton /> };
   }
   if (pathname.startsWith("/account/addresses")) {
     return { title: "Addresses", skeleton: <AccountAddressesSkeleton /> };

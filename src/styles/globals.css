@@ -3539,40 +3539,6 @@ body {
   border-radius: 0;
 }
 
-.product-gallery__top-right {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-}
-
-.product-gallery__wishlist {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 0;
-  border: 1px solid rgba(10, 42, 27, 0.1);
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--vr-gold-dark);
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(10, 42, 27, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-  border-radius: 50%;
-}
-
-.product-gallery__wishlist:hover {
-  transform: scale(1.05);
-  color: var(--vr-terracotta);
-  box-shadow: 0 14px 28px rgba(197, 157, 95, 0.22);
-}
-
-.product-gallery__wishlist.is-wished {
-  color: var(--vr-terracotta);
-  border-color: rgba(197, 157, 95, 0.35);
-}
-
 .product-gallery__zoom-hint {
   position: absolute;
   left: 14px;

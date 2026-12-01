@@ -130,50 +130,6 @@
   -webkit-backdrop-filter: none;
 }
 
-.product-card .quick-actions {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-xs);
-  z-index: 2;
-}
-
-.product-card .action-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(197, 157, 95, 0.25);
-  background: var(--vr-white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.product-card .action-btn:hover {
-  background: var(--vr-cream-dark);
-  transform: scale(1.05);
-}
-
-.product-card .action-btn:focus-visible {
-  outline: 2px solid var(--vr-gold);
-  outline-offset: 2px;
-}
-
-.product-card .action-btn svg {
-  width: 16px;
-  height: 16px;
-  color: var(--vr-gold-dark);
-}
-
-.product-card .action-btn.is-wished,
-.product-card .action-btn.is-wished svg {
-  color: var(--vr-terracotta);
-}
-
 .product-card .add-to-cart-container {
   position: absolute;
   left: 12px;
@@ -387,26 +343,6 @@
   .product-card .badge--sale,
   .product-card .badge.sale {
     padding: 0.3rem 0.52rem 0.3rem 0.48rem;
-  }
-
-  .product-card .quick-actions {
-    top: 8px;
-    right: 8px;
-    gap: 4px;
-  }
-
-  /* Wishlist only on mobile — quick-view removed */
-
-  .product-card .action-btn {
-    width: 30px;
-    height: 30px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 2px 8px rgba(10, 42, 27, 0.1);
-  }
-
-  .product-card .action-btn svg {
-    width: 14px;
-    height: 14px;
   }
 
   .product-card .add-to-cart-container {

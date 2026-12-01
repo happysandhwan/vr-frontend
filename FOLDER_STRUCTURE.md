@@ -47,4 +47,4 @@ src/
 └── utils/                     # Storefront helpers
 ```
 
-The frontend retains customer sign-in, account, catalog, cart, checkout, orders, wishlist, and contact flows. It does not contain admin routes, admin state, admin API endpoints, or admin styling.
+The frontend retains customer sign-in, account, catalog, cart, checkout, orders, and contact flows. It does not contain admin routes, admin state, admin API endpoints, or admin styling.

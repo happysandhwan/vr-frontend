@@ -3,7 +3,6 @@ import userAuthReducer from "@/services/redux/slices/userAuthSlice";
 import websiteCartReducer from "@/services/redux/slices/cartSlice";
 import cartReducer from "@/services/redux/slices/cartSlice";
 import modalReducer from "@/services/redux/slices/modalSlice";
-import wishlistReducer from "@/services/redux/slices/wishlistSlice";
 
 export function makeStore() {
   return configureStore({
@@ -12,7 +11,6 @@ export function makeStore() {
       websiteCart: websiteCartReducer,
       cart: cartReducer,
       modal: modalReducer,
-      wishlist: wishlistReducer,
     },
   });
 }

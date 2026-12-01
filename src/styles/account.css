@@ -639,7 +639,6 @@
 }
 
 .account-address-card.is-skeleton,
-.account-wishlist-item.is-skeleton,
 .account-profile-hero.is-skeleton,
 .account-profile-card.is-skeleton,
 .account-profile-link.is-skeleton,
@@ -768,12 +767,6 @@
   align-items: center;
 }
 
-.account-wishlist-item.is-skeleton .account-wishlist-media {
-  background: transparent;
-  min-height: 5.5rem;
-  aspect-ratio: 1;
-}
-
 .account-back {
   display: inline-flex;
   align-items: center;
@@ -889,117 +882,6 @@
   text-decoration: underline;
 }
 
-.account-wishlist-toolbar {
-  margin-bottom: 1.15rem;
-}
-
-.account-wishlist-toolbar .commerce-muted {
-  margin: 0;
-}
-
-.account-wishlist-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-s);
-}
-
-.account-wishlist-item {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr) auto;
-  gap: var(--gap-m);
-  align-items: center;
-  padding: 1rem 1.15rem;
-  border: 1px solid rgba(10, 42, 27, 0.08);
-  background: rgba(255, 255, 255, 0.72);
-}
-
-.account-wishlist-media {
-  position: relative;
-  width: 88px;
-  height: 88px;
-  overflow: hidden;
-  background: rgba(10, 42, 27, 0.04);
-  flex-shrink: 0;
-}
-
-.account-wishlist-media a {
-  display: block;
-  position: absolute;
-  inset: 0;
-}
-
-.account-wishlist-media img,
-.account-wishlist-thumb {
-  object-fit: cover;
-}
-
-.account-wishlist-body {
-  min-width: 0;
-}
-
-.account-wishlist-title {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  color: var(--vr-forest);
-  line-height: 1.35;
-}
-
-.account-wishlist-title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.account-wishlist-title a:hover {
-  color: var(--vr-gold-dark);
-}
-
-.account-wishlist-price {
-  display: flex;
-  align-items: baseline;
-  gap: var(--gap-xs);
-  color: var(--vr-forest);
-  font-weight: 700;
-}
-
-.account-wishlist-mrp {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--vr-text-muted);
-  text-decoration: line-through;
-}
-
-.account-wishlist-stock {
-  margin: 0.35rem 0 0;
-  font-size: 0.86rem;
-}
-
-.account-wishlist-stock.is-in {
-  color: #166534;
-}
-
-.account-wishlist-stock.is-out {
-  color: #9f1239;
-}
-
-.account-wishlist-actions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-xs);
-  flex-shrink: 0;
-}
-
-.account-wishlist-actions .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--gap-xs);
-  white-space: nowrap;
-}
-
 @media (max-width: 800px) {
   .thankyou-grid,
   .account-layout {
@@ -1021,21 +903,6 @@
 
   .account-address-actions button {
     text-align: left;
-  }
-
-  .account-wishlist-item {
-    grid-template-columns: 72px minmax(0, 1fr);
-  }
-
-  .account-wishlist-media {
-    width: 72px;
-    height: 72px;
-  }
-
-  .account-wishlist-actions {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
   }
 
   .account-nav {

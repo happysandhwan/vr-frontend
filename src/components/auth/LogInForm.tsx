@@ -340,7 +340,7 @@ const LogInForm = ({
       ? "Add your name and email to continue."
       : step === "email_otp"
         ? `Enter the OTP sent to ${savedEmail || "your email"}.`
-        : "Get access to your Orders, Wishlist and Recommendations.";
+        : "Get access to your Orders and Recommendations.";
 
   const formBody = (
     <div className={isInline ? "checkout-login-form-body" : "auth-form-body"}>

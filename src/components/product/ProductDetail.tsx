@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import {
-  Heart,
   MapPin,
   RefreshCw,
   Repeat2,
@@ -31,7 +30,6 @@ import {
 import { fetchWebsiteCart } from "@/services/redux/slices/cartSlice";
 import { addOrUpdateCartItem } from "@/services/cartService";
 import { trackRecentlyViewedProduct } from "@/services/recentlyViewedService";
-import { useWishlist } from "@/components/wishlist/useWishlist";
 import { useRouter } from "next/navigation";
 import { getData } from "@/services/api/apiService";
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
@@ -98,8 +96,6 @@ export default function ProductDetail({
 }: Props) {
   const router = useRouter();
   const dispatch = useDispatch();
-  const { isWished, toggle } = useWishlist();
-  const [wishBusy, setWishBusy] = useState(false);
 
   const attributeGroups = useMemo(
     () => buildAttributeGroups(product.variants),
@@ -348,16 +344,6 @@ export default function ProductDetail({
     return () => window.clearTimeout(timer);
   }, [product.id]);
 
-  const handleWishlist = async () => {
-    if (!selectedVariant || wishBusy) return;
-    setWishBusy(true);
-    try {
-      await toggle(selectedVariant.id);
-    } finally {
-      setWishBusy(false);
-    }
-  };
-
   const handleAddToCart = async () => {
     if (!selectedVariant || isAdding) return;
 
@@ -478,28 +464,12 @@ export default function ProductDetail({
     .replace(/\s+/g, " ")
     .trim() || "";
 
-  const wished = isWished(selectedVariant?.id);
-
-  const wishlistButton = (
-    <button
-      type="button"
-      className={`product-gallery__wishlist${wished ? " is-wished" : ""}`}
-      onClick={() => void handleWishlist()}
-      aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
-      aria-pressed={wished}
-      disabled={wishBusy || !selectedVariant}
-    >
-      <Heart size={18} fill={wished ? "currentColor" : "none"} />
-    </button>
-  );
-
   return (
     <div className="product-detail-grid">
       <div className="product-detail-image">
         <ProductImageGallery
           images={displayImages}
           alt={displayTitle}
-          topRightSlot={wishlistButton}
         />
       </div>
 

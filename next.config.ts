@@ -52,7 +52,6 @@ const nextConfig: NextConfig = {
         destination: "/orders/:id",
         permanent: false,
       },
-      { source: "/account/wishlist", destination: "/wishlist", permanent: false },
       {
         source: "/account/addresses",
         destination: "/addresses",

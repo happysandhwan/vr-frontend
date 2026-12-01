@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
@@ -10,10 +10,9 @@ type ProductImage = string;
 type Props = {
   images: ProductImage[];
   alt: string;
-  topRightSlot?: ReactNode;
 };
 
-export default function ProductImageGallery({ images, alt, topRightSlot }: Props) {
+export default function ProductImageGallery({ images, alt }: Props) {
   const [current, setCurrent] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const [fadeKey, setFadeKey] = useState(0);
@@ -158,10 +157,6 @@ export default function ProductImageGallery({ images, alt, topRightSlot }: Props
       {lightbox}
 
       <div className="product-gallery__main">
-        {topRightSlot && (
-          <div className="product-gallery__top-right">{topRightSlot}</div>
-        )}
-
         <button
           type="button"
           className="product-gallery__zoom-hint"

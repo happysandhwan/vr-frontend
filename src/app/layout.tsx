@@ -9,7 +9,6 @@ import AuthModals from "@/components/auth/AuthModals";
 import { WebsiteFooter } from "@/components/footer/WebsiteFooter";
 import { WebsiteHeader } from "@/components/header/WebsiteHeader";
 import { CartHydrator } from "@/components/cart/CartHydrator";
-import { WishlistHydrator } from "@/components/wishlist/useWishlist";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "@/styles/index.css";
@@ -86,7 +85,6 @@ export default function RootLayout({
         <StoreProvider>
           <WebsiteProgressBar />
           <CartHydrator />
-          <WishlistHydrator />
           <AuthModals />
           <Suspense fallback={null}>
             <WebsiteHeader />

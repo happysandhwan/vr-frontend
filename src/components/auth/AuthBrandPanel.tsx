@@ -1,18 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { ShoppingBag, Heart, Gift } from "lucide-react";
+import { ShoppingBag, Gift } from "lucide-react";
 
 const FEATURES = [
   {
     icon: ShoppingBag,
     title: "Quick & Easy Shopping",
     desc: "Save time and shop faster",
-  },
-  {
-    icon: Heart,
-    title: "Wishlist & Favorites",
-    desc: "Keep track of what you love",
   },
   {
     icon: Gift,

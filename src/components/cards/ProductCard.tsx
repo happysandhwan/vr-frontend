@@ -3,14 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Heart, ShoppingCart, Star } from "lucide-react";
+import { ShoppingCart, Star } from "lucide-react";
 import { buildProductVariantUrl } from "@/components/product/productVariantUtils";
 import { useAppDispatch } from "@/services/redux/hooks";
 import {
   addWebsiteCartItem,
   fetchWebsiteCart,
 } from "@/services/redux/slices/cartSlice";
-import { useWishlist } from "@/components/wishlist/useWishlist";
 
 export interface WebsiteProductCardData {
   id: string;
@@ -74,9 +73,7 @@ export function ProductCard({
   href,
 }: ProductCardProps) {
   const dispatch = useAppDispatch();
-  const { isWished, toggle } = useWishlist();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-  const [wishBusy, setWishBusy] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
   const normalizedProduct: WebsiteProductCardData = product
@@ -105,7 +102,6 @@ export function ProductCard({
       };
 
   const variationId = Number(normalizedProduct.id);
-  const wished = isWished(variationId);
   const productHref =
     href ??
     (normalizedProduct.slug
@@ -156,16 +152,6 @@ export function ProductCard({
     }
   };
 
-  const handleWishlist = async () => {
-    if (wishBusy) return;
-    setWishBusy(true);
-    try {
-      await toggle(variationId);
-    } finally {
-      setWishBusy(false);
-    }
-  };
-
   const imageElement = normalizedProduct.image ? (
     <Image
       src={imageFailed ? "/next.svg" : normalizedProduct.image}
@@ -197,19 +183,6 @@ export function ProductCard({
               <span className="badge__label">OFF</span>
             </span>
           ) : null}
-        </div>
-
-        <div className="quick-actions">
-          <button
-            type="button"
-            className={`action-btn ${wished ? "is-wished" : ""}`}
-            onClick={() => void handleWishlist()}
-            aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
-            aria-pressed={wished}
-            disabled={wishBusy}
-          >
-            <Heart fill={wished ? "currentColor" : "none"} />
-          </button>
         </div>
 
         <div className="add-to-cart-container">

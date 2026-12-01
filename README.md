@@ -20,4 +20,4 @@ npm run build
 npm run start
 ```
 
-Set `NEXT_PUBLIC_API_URL` in the environment to the backend API base URL. The storefront includes customer authentication, catalog, cart, checkout, order, wishlist, and contact flows.
+Set `NEXT_PUBLIC_API_URL` in the environment to the backend API base URL. The storefront includes customer authentication, catalog, cart, checkout, order, and contact flows.

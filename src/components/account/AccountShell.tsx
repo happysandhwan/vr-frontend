@@ -10,7 +10,6 @@ import { getAccountMeta } from "@/components/account/accountMeta";
 const NAV = [
   { href: "/profile", label: "Profile" },
   { href: "/orders", label: "My orders" },
-  { href: "/wishlist", label: "Wishlist" },
   { href: "/addresses", label: "Addresses" },
 ] as const;
 

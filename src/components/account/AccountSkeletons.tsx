@@ -4,7 +4,7 @@ type SkeletonProps = {
   count?: number;
 };
 
-const NAV_SLOTS = 4;
+const NAV_SLOTS = 3;
 
 function SkeletonLines({
   widths = ["sk-w-70", "sk-w-40", "sk-w-30"],
@@ -129,33 +129,6 @@ export function AccountAddressesSkeleton({ count = 3 }: SkeletonProps) {
               <div className="skeleton-line sk-w-30" />
               <div className="skeleton-line sk-w-40" />
               <div className="skeleton-line sk-w-30" />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export function AccountWishlistSkeleton({ count = 3 }: SkeletonProps) {
-  return (
-    <div className="account-wishlist" aria-busy="true" aria-live="polite">
-      <div className="account-wishlist-toolbar">
-        <div className="skeleton-line sk-w-30" />
-      </div>
-      <ul className="account-wishlist-list">
-        {Array.from({ length: count }, (_, index) => (
-          <li
-            key={`wishlist-skel-${index}`}
-            className="account-wishlist-item is-skeleton"
-          >
-            <div className="account-wishlist-media skeleton-block" />
-            <div className="account-wishlist-body">
-              <SkeletonLines widths={["sk-w-70", "sk-w-30", "sk-w-40"]} />
-            </div>
-            <div className="account-wishlist-actions account-skeleton-actions">
-              <div className="skeleton-block account-skeleton-btn" />
-              <div className="skeleton-block account-skeleton-btn" />
             </div>
           </li>
         ))}

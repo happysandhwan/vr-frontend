@@ -698,6 +698,17 @@
 
 }
 
+@media (max-width: 767px) {
+  .header-search.is-open {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .header-search.is-open .header-search__desktop {
+    max-width: calc(100% - 2.25rem);
+  }
+}
+
 .icon-button {
   appearance: none;
   -webkit-appearance: none;

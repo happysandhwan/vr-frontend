@@ -26,7 +26,7 @@ const ADVANTAGES = [
   {
     icon: Star,
     title: "Personalized experience",
-    desc: "Saved addresses and wishlist on your account",
+    desc: "Saved addresses and personalized recommendations",
   },
   {
     icon: Bell,
