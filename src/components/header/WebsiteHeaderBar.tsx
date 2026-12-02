@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { HeaderLogo } from "@/components/header/HeaderLogo";
 import { HeaderSearch } from "@/components/header/HeaderSearch";
@@ -14,6 +16,7 @@ type WebsiteHeaderBarProps = {
 export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const pathname = usePathname();
   const menu = categories.map((category) => ({
     id: category.id,
     label: category.name,
@@ -73,7 +76,35 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
       </div>
       <div className="container">
         <div className={`header-content${searchOpen ? " is-search-open" : ""}`}>
-          <HeaderLogo/>
+          <HeaderLogo />
+
+          <nav
+            className="header-inline-categories"
+            aria-label="Product categories"
+          >
+            <Link
+              href="/products"
+              className={`header-inline-category${pathname === "/products" ? " is-active" : ""}`}
+              aria-current={pathname === "/products" ? "page" : undefined}
+            >
+              All Products
+            </Link>
+            {menu.map((item) => {
+              const active =
+                pathname === item.url ||
+                pathname?.startsWith(`${item.url}/`);
+              return (
+                <Link
+                  key={item.id}
+                  href={item.url}
+                  className={`header-inline-category${active ? " is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           <div className={`header-tools${searchOpen ? " is-search-open" : ""}`}>
             <HeaderSearch onOpenChange={setSearchOpen} />
