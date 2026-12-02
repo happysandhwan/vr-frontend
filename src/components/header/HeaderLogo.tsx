@@ -6,18 +6,18 @@ export function HeaderLogo() {
   return (
     <Link href="/" className="logo">
       <Image
-        src="/logo/logo11.svg"
+        src="/logo/vrindavan.svg"
         alt="Vrindavan Rasa"
-        width={650}
-        height={106}
+        width={481}
+        height={107}
         className="logo-image logo-image--desktop"
         priority
       />
       <Image
-        src="/logo/logo11.svg"
+        src="/logo/vrindavan.svg"
         alt="Vrindavan Rasa"
-        width={650}
-        height={106}
+        width={481}
+        height={107}
         className="logo-image logo-image--mobile"
         priority
       />
