@@ -6627,11 +6627,14 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+ .cms-hero-banner {
+    margin-top: 1rem;
+  }
 
   .container,
   .account-container,
   .commerce-container {
-    padding: 0 0.5rem;
+    padding: 0 1rem;
   }
 
   .top-header-left,
