@@ -23,6 +23,10 @@
   --vr-terracotta: #c45c26;
   --vr-leaf: #024224;
 
+  --vr-radius-card: 16px;
+  --vr-radius-banner: 20px;
+  --vr-radius-control: 8px;
+
   /* Semantic tokens */
   --primary-background: var(--vr-forest);
   --header-bg: #fff;

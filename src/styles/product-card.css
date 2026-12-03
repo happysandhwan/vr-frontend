@@ -5,7 +5,7 @@
   flex-direction: column;
   height: 100%;
   background: var(--vr-white);
-  border-radius: 0;
+  border-radius: var(--vr-radius-card, 16px);
   overflow: hidden;
   border: 1px solid rgba(197, 157, 95, 0.2);
   box-shadow: 0 8px 20px rgba(10, 42, 27, 0.08);
@@ -151,7 +151,7 @@
   height: 36px;
   min-height: 36px;
   border: none;
-  border-radius: 0;
+  border-radius: var(--vr-radius-control, 8px);
   padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
@@ -292,7 +292,7 @@
 
 @media (max-width: 768px) {
   .product-card {
-    border-radius: 0;
+    border-radius: var(--vr-radius-card, 16px);
     box-shadow: 0 4px 14px rgba(10, 42, 27, 0.07);
   }
 
@@ -361,7 +361,7 @@
     padding: 0;
     font-size: 0;
     font-weight: 700;
-    border-radius: 0;
+    border-radius: var(--vr-radius-control, 8px);
     gap: 0;
     box-shadow: 0 4px 12px rgba(10, 42, 27, 0.18);
   }
