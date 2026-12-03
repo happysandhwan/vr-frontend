@@ -695,6 +695,10 @@
 }
 
 @media (max-width: 767px) {
+  .header-inline-categories {
+    display: none;
+  }
+
   .logo {
     width: min(28vw, 105px);
     max-width: min(28vw, 105px);
