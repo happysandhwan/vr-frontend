@@ -699,6 +699,15 @@
     display: none;
   }
 
+  .header-content.is-search-open {
+    gap: 0;
+  }
+
+  .header-tools.is-search-open {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .logo {
     width: min(28vw, 105px);
     max-width: min(28vw, 105px);
