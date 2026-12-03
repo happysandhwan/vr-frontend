@@ -8,36 +8,45 @@ export function HomePageSkeleton() {
       </span>
 
       <div className="home-skeleton__visuals" aria-hidden="true">
-        <div className="home-skeleton__hero store-skeleton-shimmer" />
-
-        <section className="section home-section">
+        <section className="cms-hero-banner" aria-hidden="true">
           <div className="container">
-            <SectionHeadingSkeleton />
-            <div className="why-choose-grid home-skeleton__feature-grid">
+            <div className="cms-hero-banner__skeleton store-skeleton-shimmer" />
+          </div>
+        </section>
+
+        <section className="why-choose-section">
+          <div className="container why-choose-inner">
+            <SectionHeadingSkeleton className="home-skeleton__heading--why" />
+            <div className="why-choose-grid">
               {Array.from({ length: 6 }, (_, index) => (
-                <div
+                <article
                   key={`home-feature-${index}`}
-                  className="home-skeleton__feature-card"
+                  className="why-choose-card home-skeleton__feature-card"
                 >
                   <span className="why-choose-icon-wrap">
                     <span className="home-skeleton__feature-icon store-skeleton-shimmer" />
                   </span>
-                  <span className="home-skeleton__feature-title store-skeleton-shimmer" />
-                  <span className="home-skeleton__feature-copy">
+                  <span className="why-choose-card-title home-skeleton__feature-title">
                     <span className="store-skeleton-line store-skeleton-shimmer" />
                     <span className="store-skeleton-line store-skeleton-shimmer medium" />
                   </span>
-                </div>
+                  <span className="home-skeleton__feature-copy">
+                    <span className="store-skeleton-line store-skeleton-shimmer" />
+                    <span className="store-skeleton-line store-skeleton-shimmer" />
+                    <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                  </span>
+                </article>
               ))}
             </div>
-            <ul className="why-choose-trust-bar">
+            <ul className="why-choose-trust-bar" aria-hidden="true">
               {Array.from({ length: 5 }, (_, index) => (
-                <li
-                  key={`home-trust-${index}`}
-                  className="why-choose-trust-item"
-                >
-                  <span className="home-skeleton__trust-icon store-skeleton-shimmer" />
-                  <span className="home-skeleton__trust-label store-skeleton-shimmer" />
+                <li key={`home-trust-${index}`} className="why-choose-trust-item">
+                  <span className="why-choose-trust-icon">
+                    <span className="home-skeleton__trust-icon store-skeleton-shimmer" />
+                  </span>
+                  <span className="why-choose-trust-label">
+                    <span className="home-skeleton__trust-label store-skeleton-shimmer" />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -88,7 +97,10 @@ export function HomePageSkeleton() {
                   <span className="quality-promise-icon">
                     <span className="home-skeleton__quality-icon store-skeleton-shimmer" />
                   </span>
-                  <span className="home-skeleton__quality-title store-skeleton-shimmer" />
+                  <span className="home-skeleton__quality-title">
+                    <span className="store-skeleton-line store-skeleton-shimmer" />
+                    <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                  </span>
                   <span className="home-skeleton__quality-copy">
                     <span className="store-skeleton-line store-skeleton-shimmer" />
                     <span className="store-skeleton-line store-skeleton-shimmer medium" />
@@ -110,10 +122,17 @@ export function HomePageSkeleton() {
                 <div className="home-skeleton__story-video store-skeleton-shimmer" />
               </div>
               <div className="home-story-content">
-                <div className="home-skeleton__story-copy">
-                  <span className="store-skeleton-line store-skeleton-shimmer short" />
-                  <span className="store-skeleton-line store-skeleton-shimmer" />
-                  <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                <div className="home-story-copy home-skeleton__story-copy">
+                  <span className="home-story-kicker home-skeleton__story-kicker store-skeleton-shimmer" />
+                  <span className="home-skeleton__story-title">
+                    <span className="store-skeleton-line store-skeleton-shimmer" />
+                    <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                  </span>
+                  <span className="home-story-description home-skeleton__story-description">
+                    <span className="store-skeleton-line store-skeleton-shimmer" />
+                    <span className="store-skeleton-line store-skeleton-shimmer" />
+                    <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                  </span>
                 </div>
                 <div className="home-story-highlights">
                   {Array.from({ length: 3 }, (_, index) => (
@@ -121,7 +140,9 @@ export function HomePageSkeleton() {
                       key={`home-story-${index}`}
                       className="home-story-highlight"
                     >
-                      <span className="home-skeleton__story-icon store-skeleton-shimmer" />
+                      <span className="home-story-highlight-icon">
+                        <span className="home-skeleton__story-icon store-skeleton-shimmer" />
+                      </span>
                       <span className="home-skeleton__story-lines">
                         <span className="store-skeleton-line store-skeleton-shimmer medium" />
                         <span className="store-skeleton-line store-skeleton-shimmer" />
@@ -129,7 +150,10 @@ export function HomePageSkeleton() {
                     </div>
                   ))}
                 </div>
-                <span className="home-skeleton__story-action store-skeleton-shimmer" />
+                <span
+                  className="home-story-cta home-skeleton__story-action store-skeleton-shimmer"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>
@@ -138,32 +162,42 @@ export function HomePageSkeleton() {
         <section className="section home-section product-reviews-showcase">
           <div className="container">
             <SectionHeadingSkeleton />
-            <div className="product-reviews-grid">
-              {Array.from({ length: 3 }, (_, index) => (
-                <article
-                  key={`home-review-${index}`}
-                  className="product-review-card home-skeleton__review-card"
-                >
-                  <span className="home-skeleton__review-quote store-skeleton-shimmer" />
-                  <span className="home-skeleton__review-stars">
-                    {Array.from({ length: 5 }, (_, starIndex) => (
-                      <span
-                        key={`home-review-${index}-star-${starIndex}`}
-                        className="store-skeleton-shimmer"
-                      />
-                    ))}
-                  </span>
-                  <span className="home-skeleton__review-copy">
-                    <span className="store-skeleton-line store-skeleton-shimmer" />
-                    <span className="store-skeleton-line store-skeleton-shimmer" />
-                    <span className="store-skeleton-line store-skeleton-shimmer medium" />
-                  </span>
-                  <span className="home-skeleton__review-author">
-                    <span className="store-skeleton-line store-skeleton-shimmer medium" />
-                    <span className="store-skeleton-line store-skeleton-shimmer short" />
-                  </span>
-                </article>
-              ))}
+            <div className="home-section-slider home-section-slider--reviews">
+              <div className="home-section-slider__controls" aria-hidden="true">
+                <span className="home-skeleton__slider-control store-skeleton-shimmer" />
+                <span className="home-skeleton__slider-control store-skeleton-shimmer" />
+              </div>
+              <div className="home-section-slider__track">
+                {Array.from({ length: 3 }, (_, index) => (
+                  <div
+                    className="home-section-slider__slide"
+                    key={`home-review-${index}`}
+                  >
+                    <article className="product-review-card home-skeleton__review-card">
+                      <span className="home-skeleton__review-quote store-skeleton-shimmer" />
+                      <span className="product-review-stars home-skeleton__review-stars">
+                        {Array.from({ length: 5 }, (_, starIndex) => (
+                          <span
+                            key={`home-review-${index}-star-${starIndex}`}
+                            className="store-skeleton-shimmer"
+                          />
+                        ))}
+                      </span>
+                      <span className="product-review-quote home-skeleton__review-copy">
+                        <span className="store-skeleton-line store-skeleton-shimmer" />
+                        <span className="store-skeleton-line store-skeleton-shimmer" />
+                        <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                      </span>
+                      <span className="product-review-author home-skeleton__review-author">
+                        <span className="product-review-author-copy home-skeleton__review-author-copy">
+                          <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                          <span className="store-skeleton-line store-skeleton-shimmer short" />
+                        </span>
+                      </span>
+                    </article>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -171,28 +205,36 @@ export function HomePageSkeleton() {
         <section className="section home-section blog-section">
           <div className="container">
             <SectionHeadingSkeleton />
-            <div className="blog-grid">
-              {Array.from({ length: 3 }, (_, index) => (
-                <article
-                  key={`home-blog-${index}`}
-                  className="blog-card home-skeleton__blog-card"
-                >
-                  <div className="blog-card-media store-skeleton-shimmer" />
-                  <div className="blog-card-content">
-                    <div className="home-skeleton__blog-meta">
-                      <span className="store-skeleton-line store-skeleton-shimmer short" />
-                      <span className="store-skeleton-line store-skeleton-shimmer short" />
-                    </div>
-                    <span className="home-skeleton__blog-title store-skeleton-shimmer" />
-                    <span className="home-skeleton__blog-copy">
-                      <span className="store-skeleton-line store-skeleton-shimmer" />
-                      <span className="store-skeleton-line store-skeleton-shimmer" />
-                      <span className="store-skeleton-line store-skeleton-shimmer medium" />
-                    </span>
-                    <span className="home-skeleton__blog-link store-skeleton-shimmer" />
+            <div className="home-section-slider home-section-slider--blogs">
+              <div className="home-section-slider__controls" aria-hidden="true">
+                <span className="home-skeleton__slider-control store-skeleton-shimmer" />
+                <span className="home-skeleton__slider-control store-skeleton-shimmer" />
+              </div>
+              <div className="home-section-slider__track">
+                {Array.from({ length: 3 }, (_, index) => (
+                  <div
+                    className="home-section-slider__slide"
+                    key={`home-blog-${index}`}
+                  >
+                    <article className="blog-card home-skeleton__blog-card">
+                      <div className="blog-card-media store-skeleton-shimmer" />
+                      <div className="blog-card-content">
+                        <div className="blog-card-meta home-skeleton__blog-meta">
+                          <span className="store-skeleton-line store-skeleton-shimmer short" />
+                          <span className="store-skeleton-line store-skeleton-shimmer short" />
+                        </div>
+                        <span className="blog-card-title home-skeleton__blog-title store-skeleton-shimmer" />
+                        <span className="blog-card-excerpt home-skeleton__blog-copy">
+                          <span className="store-skeleton-line store-skeleton-shimmer" />
+                          <span className="store-skeleton-line store-skeleton-shimmer" />
+                          <span className="store-skeleton-line store-skeleton-shimmer medium" />
+                        </span>
+                        <span className="home-skeleton__blog-link store-skeleton-shimmer" />
+                      </div>
+                    </article>
                   </div>
-                </article>
-              ))}
+                ))}
+              </div>
             </div>
             <SkeletonAction />
           </div>
@@ -202,9 +244,13 @@ export function HomePageSkeleton() {
   );
 }
 
-function SectionHeadingSkeleton() {
+function SectionHeadingSkeleton({
+  className = "",
+}: {
+  className?: string;
+}) {
   return (
-    <div className="home-skeleton__heading">
+    <div className={`home-skeleton__heading ${className}`.trim()}>
       <span className="home-skeleton__eyebrow">
         <span />
         <span className="home-skeleton__eyebrow-text store-skeleton-shimmer" />

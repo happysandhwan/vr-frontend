@@ -1,5 +1,5 @@
 .homePage {
-  --home-background: #FAF7EF;
+  --home-background: var(--vr-home-background, #FAF7EF);
   --home-heading-eyebrow: var(--vr-leaf, #4f772d);
   --home-heading-title: var(--vr-forest);
   --home-heading-accent: var(--vr-terracotta, #c45c26);
