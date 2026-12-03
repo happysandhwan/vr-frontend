@@ -65,15 +65,6 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
 
   return (
     <>
-      <div className="announcement-bar" role="region" aria-label="Announcement">
-        <div className="container">
-          <div className="announcement-bar-content">
-            <p className="announcement-bar-message">
-              Everyday essentials, rooted in tradition.
-            </p>
-          </div>
-        </div>
-      </div>
       <div className="container">
         <div className={`header-content${searchOpen ? " is-search-open" : ""}`}>
           <HeaderLogo />
