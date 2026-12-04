@@ -8,7 +8,7 @@
   border-radius: var(--vr-radius-card, 16px);
   overflow: hidden;
   border: 1px solid rgba(197, 157, 95, 0.2);
-  box-shadow: 0 8px 20px rgba(10, 42, 27, 0.08);
+  box-shadow: 0 1px 1px rgba(10, 42, 27, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -121,7 +121,7 @@
 .product-card .badge.sale {
   gap: 0.25rem;
   padding: 0.35rem 0.55rem;
-  background: #3b8300;
+  background: var(--primary-background, #024224);
   color: #fff;
   border: 0;
   border-radius: 4px;
