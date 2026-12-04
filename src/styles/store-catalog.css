@@ -20,15 +20,18 @@
 
 .store-category-icon-nav-wrap {
   margin-bottom: var(--gap-m);
+  overflow-x: auto;
+  scrollbar-color: rgba(11, 91, 70, 0.3) transparent;
+  scrollbar-width: thin;
 }
 
 .store-category-icon-nav {
   display: flex;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
   gap: 0.75rem;
-  overflow-x: auto;
   padding: 0.2rem 0 0.6rem;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(11, 91, 70, 0.3) transparent;
 }
 
 .store-category-icon-nav__item {
@@ -49,6 +52,7 @@
   height: 3.25rem;
   place-items: center;
   overflow: hidden;
+  border-radius: var(--vr-radius-card, 16px);
   border: 1px solid rgba(11, 91, 70, 0.18);
   background: var(--vr-white);
   color: var(--vr-forest);

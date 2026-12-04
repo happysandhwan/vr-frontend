@@ -60,9 +60,9 @@ export default async function CategoryShopPage({
       <JsonLd data={schemas} />
       <section className="store-catalog">
         <div className="container store-catalog__inner">
-          <div className="store-catalog__category-head">
+          {/* <div className="store-catalog__category-head">
             <h1 className="store-catalog__title">{category.name}</h1>
-          </div>
+          </div> */}
           <Suspense fallback={<div className="store-catalog__layout" aria-busy="true" />}>
             <AllProducts
               key={category.slug}
