@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AllProducts } from "@/components/shop/AllProducts";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HeroBannerRegistration } from "@/components/layout/StoreCatalogLayout";
 import {
   getBreadcrumbSchema,
   getCollectionPageSchema,
@@ -14,7 +15,6 @@ import {
 } from "@/lib/seo";
 import { getData } from "@/services/api/apiService";
 import API_ENDPOINTS from "@/services/api/API_ENDPOINT";
-import { HeroBannerSection } from "@/components/sections/HeroBannerSection";
 import Link from "next/link";
 
 type PageProps = {
@@ -49,6 +49,7 @@ export default async function ShopPage() {
 
   return (
     <>
+      <HeroBannerRegistration banners={banners.data} />
       <JsonLd
         data={[
           getCollectionPageSchema({
@@ -62,7 +63,6 @@ export default async function ShopPage() {
           ]),
         ]}
       />
-      <HeroBannerSection banners={banners.data} />
       <section className="store-catalog">
         <div className="container store-catalog__inner">
           <div className="store-catalog__category-head">

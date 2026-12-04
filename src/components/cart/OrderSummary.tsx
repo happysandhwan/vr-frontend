@@ -265,7 +265,7 @@ export function OrderSummary() {
               </Link>
               <ShopSeedLink
                 href="/products"
-                seed={{ sortBy: "discount_desc" }}
+                seed={{ minDiscount: 10 }}
                 className="cart-btn cart-btn-secondary"
               >
                 Best Deals

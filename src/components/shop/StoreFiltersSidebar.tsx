@@ -38,7 +38,6 @@ export type StoreProductSectionOption = {
 export type StoreFilterState = {
   minPrice: number;
   maxPrice: number;
-  sortBy: string;
   categoryIds: number[];
   sectionSlugs: string[];
   minRating: number | null;

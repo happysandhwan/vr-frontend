@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -20,8 +21,6 @@ import {
   StoreProductCard,
 } from "@/components/shop/StoreProductCard";
 
-import { StoreSortBar } from "@/components/shop/StoreSortBar";
-import { StoreMobileTools } from "@/components/shop/StoreMobileTools";
 import {
   buildShopQueryString,
   normalizeQueryString,
@@ -72,26 +71,6 @@ type StoreProductsApiResponse = {
   };
 };
 
-type CategoryApiResponse = {
-  success?: boolean;
-  message?: string;
-  data?: {
-    id: number;
-    name?: string | null;
-    categoryName?: string | null;
-    slug?: string | null;
-    categorySlug?: string | null;
-    description?: string | null;
-    shortDescription?: string | null;
-    image?: string | null;
-    categoryIcon?: string | null;
-    desktopImage?: string | null;
-    bannerImage?: string | null;
-    parentId?: number | null;
-    parent?: { id?: number | null } | null;
-  };
-};
-
 type StoreCategoryIconOption = {
   id: number;
   name?: string | null;
@@ -116,13 +95,45 @@ type CategoryListApiResponse = {
   };
 };
 
-const DEFAULT_SORT_OPTIONS = [
-  { value: "newest", label: "Newest" },
-  { value: "price_asc", label: "Price: Low to High" },
-  { value: "price_desc", label: "Price: High to Low" },
-  { value: "name_asc", label: "Name: A to Z" },
-  { value: "discount_desc", label: "Best Discount" },
-];
+let topCategoriesRequest: Promise<StoreCategoryNavItem[]> | null = null;
+
+function getTopCategories(): Promise<StoreCategoryNavItem[]> {
+  if (!topCategoriesRequest) {
+    const query = new URLSearchParams({
+      pageNumber: "1",
+      pageSize: "50",
+    });
+
+    topCategoriesRequest = (async () => {
+      const response = (await getData(
+        `${API_ENDPOINTS.CUSTOMER.CATEGORIES}?${query.toString()}`,
+        undefined,
+        { auth: false }
+      )) as CategoryListApiResponse;
+
+      if (!response?.success || !response.data) {
+        throw new Error(response?.message || "Unable to load categories.");
+      }
+
+      return (response.data.rows || [])
+        .filter(
+          (category) =>
+            category.parentId == null && category.parent?.id == null
+        )
+        .filter((category) => Boolean(category.slug?.trim()))
+        .map((category) => ({
+          ...category,
+          name: category.name?.trim() || "Category",
+          slug: category.slug?.trim() || "",
+        }));
+    })().catch((error: unknown) => {
+      topCategoriesRequest = null;
+      throw error;
+    });
+  }
+
+  return topCategoriesRequest;
+}
 
 const DEFAULT_PRICE_BOUNDS = { min: 0, max: 100000 };
 
@@ -133,7 +144,6 @@ function buildDefaultFilters(
   return {
     minPrice: bounds.min,
     maxPrice: bounds.max,
-    sortBy: "newest",
     categoryIds: [],
     sectionSlugs: [],
     minRating: null,
@@ -144,10 +154,12 @@ function buildDefaultFilters(
 
 type ShopPageContentProps = {
   slug?: string;
+  initialCategory?: StoreCategoryOption;
 };
 
 export function AllProducts({
   slug,
+  initialCategory,
 }: ShopPageContentProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -169,21 +181,25 @@ export function AllProducts({
   const pageSize = 48;
   const [count, setCount] = useState(0);
 
-  const [categories, setCategories] = useState<StoreCategoryOption[]>(
-    []
+  const categories = useMemo(
+    () => (initialCategory ? [initialCategory] : []),
+    [initialCategory]
   );
   const [topCategories, setTopCategories] = useState<StoreCategoryNavItem[]>([]);
   const [categoryNavError, setCategoryNavError] = useState("");
-  const sortOptions = DEFAULT_SORT_OPTIONS;
   const priceBounds = DEFAULT_PRICE_BOUNDS;
   const [filters, setFilters] = useState<StoreFilterState>(() =>
     buildDefaultFilters(priceBounds, {
       ...initialUrlState.filters,
+      categoryIds: initialCategory
+        ? [initialCategory.id]
+        : initialUrlState.filters.categoryIds,
       minPrice: initialUrlState.minPrice ?? priceBounds.min,
       maxPrice: initialUrlState.maxPrice ?? priceBounds.max,
     })
   );
-  const [loadedCategorySlug, setLoadedCategorySlug] = useState("");
+  const loadedCategorySlug =
+    initialCategory?.slug.trim().toLowerCase() || "";
 
   const categoryReady =
     !isCategoryPage || loadedCategorySlug === pathCategorySlug;
@@ -226,96 +242,13 @@ export function AllProducts({
   );
 
   useEffect(() => {
-    if (!pathCategorySlug) return;
-    let cancelled = false;
-
-    async function loadCategory() {
-      try {
-        const response = (await getData(
-          API_ENDPOINTS.CUSTOMER.CATEGORY_BY_SLUG(pathCategorySlug),
-          undefined,
-          { auth: false }
-        )) as CategoryApiResponse;
-
-        if (cancelled) return;
-        const category = response?.data;
-        const categorySlug = category?.slug || category?.categorySlug;
-        if (!response?.success || !category?.id || !categorySlug) {
-          setError(
-            response?.message ||
-              "The category response did not include a valid slug."
-          );
-          setLoading(false);
-          return;
-        }
-
-        const option: StoreCategoryOption = {
-          id: category.id,
-          name: category.name || category.categoryName || "",
-          slug: categorySlug,
-          parentId: category.parentId ?? category.parent?.id ?? null,
-          description:
-            category.description || category.shortDescription || "",
-          image: category.image || category.desktopImage || null,
-        };
-        setCategories([option]);
-        setFilters((current) => ({
-          ...current,
-          categoryIds: [category.id],
-        }));
-        setLoadedCategorySlug(pathCategorySlug);
-        setError("");
-      } catch (err: unknown) {
-        if (cancelled) return;
-        const message =
-          err && typeof err === "object" && "message" in err
-            ? String((err as { message: string }).message)
-            : "Unable to load this category.";
-        setError(message);
-        setLoading(false);
-      } finally {
-        if (!cancelled) setPageNumber(1);
-      }
-    }
-
-    void loadCategory();
-    return () => {
-      cancelled = true;
-    };
-  }, [pathCategorySlug]);
-
-  useEffect(() => {
-    if (isCategoryPage) return;
     let cancelled = false;
 
     async function loadTopCategories() {
       try {
-        const query = new URLSearchParams({
-          pageNumber: "1",
-          pageSize: "50",
-        });
-        const response = (await getData(
-          `${API_ENDPOINTS.CUSTOMER.CATEGORIES}?${query.toString()}`,
-          undefined,
-          { auth: false }
-        )) as CategoryListApiResponse;
-
-        if (!response?.success || !response.data) {
-          throw new Error(response?.message || "Unable to load categories.");
-        }
+        const rootCategories = await getTopCategories();
 
         if (cancelled) return;
-        const rootCategories = (response.data.rows || [])
-          .filter(
-            (category) =>
-              category.parentId == null && category.parent?.id == null
-          )
-          .filter((category) => Boolean(category.slug?.trim()))
-          .map((category) => ({
-            ...category,
-            name: category.name?.trim() || "Category",
-            slug: category.slug?.trim() || "",
-          }));
         setTopCategories(rootCategories);
         setCategoryNavError("");
       } catch (err: unknown) {
@@ -358,6 +291,16 @@ export function AllProducts({
     if (!categoryReady) return;
     if (skipUrlWriteRef.current) {
       skipUrlWriteRef.current = false;
+      const initialParams = new URLSearchParams(searchParamsKey);
+      if (initialParams.has("sortBy") || initialParams.has("sort")) {
+        initialParams.delete("sortBy");
+        initialParams.delete("sort");
+        const cleanedQuery = normalizeQueryString(initialParams.toString());
+        router.replace(
+          cleanedQuery ? `${pathname}?${cleanedQuery}` : pathname,
+          { scroll: false }
+        );
+      }
       return;
     }
 
@@ -401,7 +344,6 @@ export function AllProducts({
         const query = new URLSearchParams({
           pageNumber: String(page),
           pageSize: String(pageSize),
-          sortBy: filters.sortBy || "newest",
         });
 
         const priceFilterActive =
@@ -514,55 +456,44 @@ export function AllProducts({
     fetchStoreProducts(nextPage, true);
   };
 
-  const handleFiltersChange = (next: StoreFilterState) => {
-    setPageNumber(1);
-    if (isCategoryPage && pathCategorySlug) {
-      setFilters({
-        ...next,
-        categoryIds: categorySlugsToExpandedIds(
-          [pathCategorySlug],
-          categories
-        ),
-      });
-      return;
-    }
-    setFilters(next);
-  };
-
   const catalogBody = (
     <>
       <style dangerouslySetInnerHTML={{ __html: STORE_GRID_STYLES }} />
 
       <div className="store-catalog__layout">
         <div className="store-catalog__main">
-          {!isCategoryPage && (
-            <div className="store-category-icon-nav-wrap">
-              {categoryNavError ? (
-                <p className="store-category-icon-nav__error" role="alert">
-                  {categoryNavError}
-                </p>
-              ) : (
-                <nav
-                  className="store-category-icon-nav"
-                  aria-label="Browse product categories"
+          <div className="store-category-icon-nav-wrap">
+            {categoryNavError ? (
+              <p className="store-category-icon-nav__error" role="alert">
+                {categoryNavError}
+              </p>
+            ) : (
+              <nav
+                className="store-category-icon-nav"
+                aria-label="Browse product categories"
+              >
+                <Link
+                  href="/products"
+                  className={`store-category-icon-nav__item${filters.categoryIds.length === 0 ? " is-active" : ""}`}
+                  aria-current={filters.categoryIds.length === 0 ? "page" : undefined}
                 >
-                  <Link
-                    href="/products"
-                    className={`store-category-icon-nav__item${filters.categoryIds.length === 0 ? " is-active" : ""}`}
-                    aria-current={filters.categoryIds.length === 0 ? "page" : undefined}
-                  >
-                    <span className="store-category-icon-nav__icon">
-                      <Grid2X2 size={21} strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                    <span className="store-category-icon-nav__label">
-                      All Products
-                    </span>
-                  </Link>
-                  {topCategories.map((category) => (
+                  <span className="store-category-icon-nav__icon">
+                    <Grid2X2 size={21} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <span className="store-category-icon-nav__label">
+                    All Products
+                  </span>
+                </Link>
+                {topCategories.map((category) => {
+                  const isActive =
+                    category.slug.trim().toLowerCase() === pathCategorySlug;
+
+                  return (
                     <Link
                       key={category.id}
                       href={`/category/${encodeURIComponent(category.slug)}`}
-                      className="store-category-icon-nav__item"
+                      className={`store-category-icon-nav__item${isActive ? " is-active" : ""}`}
+                      aria-current={isActive ? "page" : undefined}
                     >
                       <span className="store-category-icon-nav__icon">
                         {category.categoryIcon ? (
@@ -584,27 +515,11 @@ export function AllProducts({
                         {category.name}
                       </span>
                     </Link>
-                  ))}
-                </nav>
-              )}
-            </div>
-          )}
-
-          <StoreMobileTools
-            sortOptions={sortOptions}
-            sortBy={filters.sortBy || "newest"}
-            onSortChange={(sortBy) =>
-              handleFiltersChange({ ...filters, sortBy })
-            }
-          />
-
-          <StoreSortBar
-            options={sortOptions}
-            value={filters.sortBy || "newest"}
-            onChange={(sortBy) =>
-              handleFiltersChange({ ...filters, sortBy })
-            }
-          />
+                  );
+                })}
+              </nav>
+            )}
+          </div>
 
           {catalogLoading && products.length === 0 && (
             <div className="store-catalog__grid" aria-busy="true">

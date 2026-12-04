@@ -13,7 +13,6 @@ export type ShopUrlState = {
   filters: Partial<StoreFilterState> & {
     categoryIds: number[];
     sectionSlugs: string[];
-    sortBy: string;
     minRating: number | null;
     minDiscount: number | null;
   };
@@ -29,7 +28,6 @@ export type ShopFilterSeed = {
   /** Legacy fallback — prefer categorySlugs when available */
   categoryIds?: number[];
   sectionSlugs?: string[];
-  sortBy?: string;
   search?: string;
   page?: number;
   minPrice?: number;
@@ -82,10 +80,6 @@ export function parseShopSearchParams(
       : rawCategoryIds;
   }
 
-  const sortBy =
-    (searchParams.get("sortBy") || searchParams.get("sort") || "newest").trim() ||
-    "newest";
-
   const search = (searchParams.get("search") || "").trim();
 
   const pageRaw = Number(
@@ -122,7 +116,6 @@ export function parseShopSearchParams(
     filters: {
       categoryIds,
       sectionSlugs,
-      sortBy,
       minRating,
       minDiscount,
     },
@@ -169,10 +162,6 @@ export function buildShopQueryString({
   if (filters.sectionSlugs.length) {
     params.set("sectionSlugs", filters.sectionSlugs.join(","));
   }
-  if (filters.sortBy && filters.sortBy !== "newest") {
-    params.set("sortBy", filters.sortBy);
-  }
-
   const priceActive =
     filters.minPrice > priceBounds.min || filters.maxPrice < priceBounds.max;
   if (priceActive) {
@@ -214,9 +203,6 @@ export function buildShopHref(seed?: ShopFilterSeed): string {
 
   if (seed.sectionSlugs?.length) {
     params.set("sectionSlugs", seed.sectionSlugs.join(","));
-  }
-  if (seed.sortBy && seed.sortBy !== "newest") {
-    params.set("sortBy", seed.sortBy);
   }
   if (seed.search?.trim()) {
     params.set("search", seed.search.trim());
