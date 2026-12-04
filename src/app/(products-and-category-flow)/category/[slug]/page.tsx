@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CategoryShopDescription } from "@/components/shop/CategoryShopDescription";
 import { AllProducts } from "@/components/shop/AllProducts";
+import { StoreCatalogSkeleton } from "@/components/shop/StoreCatalogSkeleton";
 import { HeroBannerRegistration } from "@/components/layout/StoreCatalogLayout";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -63,7 +64,7 @@ export default async function CategoryShopPage({
           {/* <div className="store-catalog__category-head">
             <h1 className="store-catalog__title">{category.name}</h1>
           </div> */}
-          <Suspense fallback={<div className="store-catalog__layout" aria-busy="true" />}>
+          <Suspense fallback={<StoreCatalogSkeleton />}>
             <AllProducts
               key={category.slug}
               slug={slug}

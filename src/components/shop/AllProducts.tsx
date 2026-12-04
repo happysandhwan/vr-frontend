@@ -20,6 +20,10 @@ import {
 import {
   StoreProductCard,
 } from "@/components/shop/StoreProductCard";
+import {
+  StoreCategoryNavigationSkeleton,
+  StoreProductGridSkeleton,
+} from "@/components/shop/StoreCatalogSkeleton";
 
 import {
   buildShopQueryString,
@@ -95,9 +99,14 @@ type CategoryListApiResponse = {
   };
 };
 
+let topCategoriesCache: StoreCategoryNavItem[] | null = null;
 let topCategoriesRequest: Promise<StoreCategoryNavItem[]> | null = null;
 
 function getTopCategories(): Promise<StoreCategoryNavItem[]> {
+  if (topCategoriesCache !== null) {
+    return Promise.resolve(topCategoriesCache);
+  }
+
   if (!topCategoriesRequest) {
     const query = new URLSearchParams({
       pageNumber: "1",
@@ -115,7 +124,7 @@ function getTopCategories(): Promise<StoreCategoryNavItem[]> {
         throw new Error(response?.message || "Unable to load categories.");
       }
 
-      return (response.data.rows || [])
+      const categories = (response.data.rows || [])
         .filter(
           (category) =>
             category.parentId == null && category.parent?.id == null
@@ -126,6 +135,9 @@ function getTopCategories(): Promise<StoreCategoryNavItem[]> {
           name: category.name?.trim() || "Category",
           slug: category.slug?.trim() || "",
         }));
+
+      topCategoriesCache = categories;
+      return categories;
     })().catch((error: unknown) => {
       topCategoriesRequest = null;
       throw error;
@@ -185,7 +197,12 @@ export function AllProducts({
     () => (initialCategory ? [initialCategory] : []),
     [initialCategory]
   );
-  const [topCategories, setTopCategories] = useState<StoreCategoryNavItem[]>([]);
+  const [topCategories, setTopCategories] = useState<StoreCategoryNavItem[]>(
+    () => topCategoriesCache ?? []
+  );
+  const [categoryNavLoading, setCategoryNavLoading] = useState(
+    () => topCategoriesCache === null
+  );
   const [categoryNavError, setCategoryNavError] = useState("");
   const priceBounds = DEFAULT_PRICE_BOUNDS;
   const [filters, setFilters] = useState<StoreFilterState>(() =>
@@ -256,6 +273,8 @@ export function AllProducts({
         setCategoryNavError(
           err instanceof Error ? err.message : "Unable to load categories."
         );
+      } finally {
+        if (!cancelled) setCategoryNavLoading(false);
       }
     }
 
@@ -467,6 +486,8 @@ export function AllProducts({
               <p className="store-category-icon-nav__error" role="alert">
                 {categoryNavError}
               </p>
+            ) : categoryNavLoading ? (
+              <StoreCategoryNavigationSkeleton />
             ) : (
               <nav
                 className="store-category-icon-nav"
@@ -522,17 +543,7 @@ export function AllProducts({
           </div>
 
           {catalogLoading && products.length === 0 && (
-            <div className="store-catalog__grid" aria-busy="true">
-              {Array.from({ length: 8 }).map((_, index) => (
-                <div className="store-skeleton-card" key={`skeleton-${index}`}>
-                  <div className="store-skeleton-image store-skeleton-shimmer" />
-                  <div className="store-skeleton-content">
-                    <div className="store-skeleton-line store-skeleton-shimmer" />
-                    <div className="store-skeleton-line store-skeleton-shimmer medium" />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <StoreProductGridSkeleton />
           )}
 
           {!catalogLoading && error && products.length === 0 && (

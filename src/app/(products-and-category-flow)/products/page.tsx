@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AllProducts } from "@/components/shop/AllProducts";
+import { StoreCatalogSkeleton } from "@/components/shop/StoreCatalogSkeleton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HeroBannerRegistration } from "@/components/layout/StoreCatalogLayout";
 import {
@@ -15,7 +16,6 @@ import {
 } from "@/lib/seo";
 import { getData } from "@/services/api/apiService";
 import API_ENDPOINTS from "@/services/api/API_ENDPOINT";
-import Link from "next/link";
 
 type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -65,15 +65,15 @@ export default async function ShopPage() {
       />
       <section className="store-catalog">
         <div className="container store-catalog__inner">
-          <div className="store-catalog__category-head">
+          {/* <div className="store-catalog__category-head">
             <nav className="store-catalog__breadcrumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden>›</span>
               <h1 className="is-current">All Products</h1>
             </nav>
-          </div>
+          </div> */}
         </div>
-        <Suspense fallback={<section className="store-catalog" aria-busy="true" />}>
+        <Suspense fallback={<StoreCatalogSkeleton fullPage />}>
           <AllProducts />
         </Suspense>
       </section>

@@ -6866,31 +6866,6 @@ body {
   min-width: 10rem;
 }
 
-.store-skeleton-card {
-  border: 1px solid #ede3d6;
-  border-radius: 0;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(44, 24, 16, 0.06);
-}
-
-.store-skeleton-image {
-  aspect-ratio: 1 / 1;
-  width: 100%;
-}
-
-.store-skeleton-content {
-  padding: 14px;
-  display: grid;
-  gap: var(--gap-m);
-}
-
-.store-skeleton-row {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--gap-m);
-}
-
 .store-skeleton-line {
   height: 12px;
   border-radius: 0;
