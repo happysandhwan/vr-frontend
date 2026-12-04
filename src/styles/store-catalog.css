@@ -134,7 +134,13 @@
   border: 1px solid #c59d5f33;
   border-radius: var(--vr-radius-card, 16px);
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(10, 42, 27, 0.07);
+  box-shadow: 0 1px 1px rgba(10, 42, 27, 0.08);
+}
+
+@media (max-width: 768px) {
+  .store-catalog__category-description {
+    box-shadow: 0 4px 14px rgba(10, 42, 27, 0.07);
+  }
 }
 
 .store-catalog__category-description-shell {
