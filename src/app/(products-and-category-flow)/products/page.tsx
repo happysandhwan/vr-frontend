@@ -63,20 +63,9 @@ export default async function ShopPage() {
           ]),
         ]}
       />
-      <section className="store-catalog">
-        <div className="container store-catalog__inner">
-          {/* <div className="store-catalog__category-head">
-            <nav className="store-catalog__breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden>›</span>
-              <h1 className="is-current">All Products</h1>
-            </nav>
-          </div> */}
-        </div>
-        <Suspense fallback={<StoreCatalogSkeleton fullPage />}>
-          <AllProducts />
-        </Suspense>
-      </section>
+      <Suspense fallback={<StoreCatalogSkeleton fullPage />}>
+        <AllProducts />
+      </Suspense>
     </>
   );
 }
