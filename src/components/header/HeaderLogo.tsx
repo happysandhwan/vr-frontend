@@ -10,7 +10,7 @@ export function HeaderLogo() {
         alt="Vrindavan Rasa"
         width={481}
         height={107}
-        className="logo-image logo-image--desktop logo"
+        className="logo-image logo-image--desktop"
         priority
       />
       <Image
