@@ -297,7 +297,6 @@ export default async function ProductDetailPage({
         <ProductSection
           heading={{
             title: "You May Also Like",
-            accent: "Like",
             eyebrow: "RECOMMENDED FOR YOU",
             description: product.category?.categoryName
               ? `More from ${product.category.categoryName}`

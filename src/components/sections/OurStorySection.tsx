@@ -28,14 +28,6 @@ const storyHighlights = [
   },
 ] as const;
 
-const storyHeading = {
-  eyebrow: "OUR STORY",
-  title: "Everyday essentials, with a sense of tradition",
-  accent: "sense of tradition",
-  description:
-    "A thoughtfully curated mix of Indian groceries, spices, pooja essentials and more for the everyday moments that make a home.",
-};
-
 export function OurStorySection() {
   return (
     <section
@@ -43,7 +35,11 @@ export function OurStorySection() {
       aria-label="Our story"
     >
       <div className="container">
-        <SectionHeading {...storyHeading} />
+        <SectionHeading
+          eyebrow="OUR STORY"
+          title="Everyday essentials, with a sense of tradition sense of tradition"
+          description="A thoughtfully curated mix of Indian groceries, spices, pooja essentials and more for the everyday moments that make a home."
+        />
 
         <div className="home-story-layout">
           <div className="home-story-video-frame">

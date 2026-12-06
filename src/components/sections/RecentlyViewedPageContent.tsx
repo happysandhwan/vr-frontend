@@ -44,8 +44,8 @@ export function RecentlyViewedPageContent() {
     <section className="section home-section home-product-section">
       <div className="container">
         <SectionHeading
-          title="Recently Viewed"
-          accent="Products"
+          eyebrow="Recently Viewed"
+          title="Recently Viewed Products"
           description="Take a quick look at your recent favorites"
         />
 

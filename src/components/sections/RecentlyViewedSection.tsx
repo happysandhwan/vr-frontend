@@ -52,8 +52,7 @@ export function RecentlyViewedSection({
       heading={
         heading ?? {
           eyebrow: "✦ CONTINUE SHOPPING ✦",
-          title: "Recently Viewed",
-          accent: "Products",
+          title: "Recently Viewed Products",
           description:
             "Pick up where you left off and continue exploring your favorite products.",
         }

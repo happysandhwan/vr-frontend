@@ -39,8 +39,7 @@ const qualityPromiseItems = [
 
 const qualityPromiseHeading: SectionHeadingProps = {
   eyebrow: "OUR QUALITY PROMISE",
-  title: "From Farm to Your Kitchen",
-  accent: "Kitchen",
+  title: "From Farm to Your Kitchen Kitchen",
   description:
     "Discover how we select, source and carefully pack everyday essentials while maintaining our quality standards.",
 };
@@ -52,7 +51,12 @@ export function QualityPromiseSection() {
       aria-label="Our quality promise"
     >
       <div className="container">
-        <SectionHeading {...qualityPromiseHeading} />
+        <SectionHeading
+          eyebrow="OUR QUALITY PROMISE"
+          title="From Farm to Your Kitchen Kitchen"
+          description=
+          "Discover how we select, source and carefully pack everyday essentials while maintaining our quality standards." 
+         />
 
         <ul className="quality-promise-grid">
           {qualityPromiseItems.map((item) => {

@@ -25,7 +25,7 @@ export function CategorySection({
   return (
     <section className="section home-section category-section">
       <div className="container category-section__inner">
-        <SectionHeading {...heading} showDivider={false} />
+        <SectionHeading {...heading}/>
         <div className="category-grid">
           {categories.map((category) => (
             <CategoryCard key={category.id} category={category} />
