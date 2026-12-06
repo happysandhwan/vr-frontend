@@ -6,7 +6,7 @@ export function HeaderLogo() {
   return (
     <Link href="/" className="logo">
       <Image
-        src="/logo/vrindavan.svg"
+        src="/logo/site-full-logo.svg"
         alt="Vrindavan Rasa"
         width={481}
         height={107}
@@ -14,7 +14,7 @@ export function HeaderLogo() {
         priority
       />
       <Image
-        src="/logo/vrindavan.svg"
+        src="/logo/site-full-logo.svg"
         alt="Vrindavan Rasa"
         width={481}
         height={107}
