@@ -1,9 +1,7 @@
 export type SectionHeadingProps = {
   eyebrow?: string;
   title: string;
-  accent?: string;
   description?: string;
-  showDivider?: boolean;
 };
 
 function LeafMark({ className }: { className?: string }) {
@@ -21,41 +19,12 @@ function LeafMark({ className }: { className?: string }) {
   );
 }
 
-function splitTitle(title: string, accent?: string) {
-  const trimmedTitle = title.trim();
-  const trimmedAccent = accent?.trim();
-
-  if (!trimmedAccent) {
-    return { before: trimmedTitle, accent: "", after: "" };
-  }
-
-  const lowerTitle = trimmedTitle.toLowerCase();
-  const lowerAccent = trimmedAccent.toLowerCase();
-  const index = lowerTitle.lastIndexOf(lowerAccent);
-
-  if (index >= 0) {
-    return {
-      before: trimmedTitle.slice(0, index).trimEnd(),
-      accent: trimmedTitle.slice(index, index + trimmedAccent.length),
-      after: trimmedTitle.slice(index + trimmedAccent.length).trimStart(),
-    };
-  }
-
-  // Accent not found inside title — still show it in accent color after the title
-  return {
-    before: trimmedTitle,
-    accent: trimmedAccent,
-    after: "",
-  };
-}
-
 export function SectionHeading({
   eyebrow,
   title,
-  accent,
   description,
 }: SectionHeadingProps) {
-  const parts = splitTitle(title, accent);
+  const showTitle = Boolean(title?.trim());
   const showEyebrow = Boolean(eyebrow?.trim());
   const showDescription = Boolean(description?.trim());
 
@@ -75,14 +44,9 @@ export function SectionHeading({
       ) : null}
 
       <h2 className="section-title">
-        {parts.before ? (
-          <span className="section-title__base">{parts.before}</span>
+        {showTitle ? (
+          <span className="section-title__base">{title}</span>
         ) : null}
-        {parts.before && parts.accent ? " " : null}
-        {parts.accent ? (
-          <span className="section-title__accent">{parts.accent}</span>
-        ) : null}
-        {parts.after ? <> {parts.after}</> : null}
       </h2>
 
       {showDescription ? (

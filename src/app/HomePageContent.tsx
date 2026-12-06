@@ -21,56 +21,48 @@ import styles from "./HomePageContent.module.css";
 const HOME_SECTION_HEADINGS: Record<string, SectionHeadingProps> = {
   whyChoose: {
     eyebrow: "✦ WHY SHOP WITH US ✦",
-    title: "Why Choose",
-    accent: "Vrindavan Rasa",
+    title: "Why Choose Vrindavan Tattva",
     description:
       "Discover carefully selected Indian groceries, spices, sweets, pooja essentials and lifestyle products, sourced with quality and authenticity in mind.",
   },
   categories: {
     eyebrow: "✦ SHOP BY CATEGORY ✦",
-    title: "Shop Authentic Indian",
-    accent: "Groceries & Essentials",
+    title: "Shop Authentic Indian Groceries & Essentials",
     description:
       "Explore authentic Indian spices, sweets, pooja essentials, dry fruits, snacks, personal care products and everyday household essentials—all in one place.",
   },
   recentlyViewed: {
     eyebrow: "✦ CONTINUE SHOPPING ✦",
-    title: "Recently Viewed",
-    accent: "Products",
+    title: "Recently Viewed Products",
     description:
       "Pick up where you left off and continue exploring your favorite products.",
   },
   newArrivals: {
     eyebrow: "✦ NEW ARRIVALS ✦",
-    title: "Discover New Products &",
-    accent: "Everyday Essentials",
+    title: "Discover New Products & Everyday Essentials",
     description:
       "Be the first to explore newly added groceries, pooja products, traditional accessories, wellness items and more.",
   },
   bestSellers: {
     eyebrow: "✦ CUSTOMER FAVORITES ✦",
-    title: "Best-Selling Indian",
-    accent: "Groceries & Spices",
+    title: "Best-Selling Indian Groceries & Spices",
     description:
       "Shop the Indian groceries, authentic spices, snacks, sweets and everyday essentials loved by our customers.",
   },
   bestDeals: {
     eyebrow: "✦ SPECIAL OFFERS ✦",
-    title: "Save More on Your",
-    accent: "Everyday Essentials",
+    title: "Save More on Your Everyday Essentials",
     description:
       "Discover limited-time offers and special prices on groceries, spices, snacks, wellness products and other customer favorites.",
   },
   reviews: {
     eyebrow: "✦ CUSTOMER REVIEWS ✦",
-    title: "Loved by",
-    accent: "Our Customers",
+    title: "Loved by Our Customers",
     description: "What customers are saying about products they love.",
   },
   blogs: {
     eyebrow: "✦ OUR BLOG ✦",
-    title: "Latest Articles &",
-    accent: "Healthy Living Tips",
+    title: "Latest Articles & Healthy Living Tips",
     description:
       "Explore expert tips, healthy recipes, wellness guides, festive traditions, and buying advice to help you live healthier with Vrindavan Rasa.",
   },
