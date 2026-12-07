@@ -15,10 +15,10 @@ export function HomePageSkeleton() {
         <div className="vt-skel__hero">
           <div className="vt-skel__brand">
             <Image
-              src="/logo/site-full-logo.svg"
+              src="/logo/site-vertical-logo.svg"
               alt=""
-              width={481}
-              height={107}
+              width={792}
+              height={488}
               className="vt-skel__logo"
               priority
             />

@@ -1,24 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 
-
 export function HeaderLogo() {
   return (
-    <Link href="/" className="logo">
+    <Link href="/" className="logo" aria-label="Vrindavan Tattva home">
       <Image
-        src="/logo/site-full-logo.svg"
-        alt="Vrindavan Rasa"
-        width={481}
-        height={107}
-        className="logo-image logo-image--desktop"
-        priority
-      />
-      <Image
-        src="/logo/site-full-logo.svg"
-        alt="Vrindavan Rasa"
-        width={481}
-        height={107}
-        className="logo-image logo-image--mobile"
+        src="/logo/site-vertical-logo.svg"
+        alt="Vrindavan Tattva"
+        width={792}
+        height={488}
+        className="logo-image logo-image--vertical"
         priority
       />
     </Link>
