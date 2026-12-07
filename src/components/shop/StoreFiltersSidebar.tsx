@@ -4,7 +4,6 @@ import { useEffect, useId, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Grid2X2,
-  ListFilter,
   Percent,
   SlidersHorizontal,
   Star,
@@ -29,17 +28,10 @@ export type StoreCategoryOption = {
   image?: string | null;
 };
 
-export type StoreProductSectionOption = {
-  slug: string;
-  title: string;
-  type?: string;
-};
-
 export type StoreFilterState = {
   minPrice: number;
   maxPrice: number;
   categoryIds: number[];
-  sectionSlugs: string[];
   minRating: number | null;
   minDiscount: number | null;
 };
@@ -48,7 +40,6 @@ export const RATING_FILTER_OPTIONS = [4, 3, 2, 1] as const;
 
 type StoreFiltersSidebarProps = {
   categories: StoreCategoryOption[];
-  productSections: StoreProductSectionOption[];
   priceBounds: { min: number; max: number };
   value: StoreFilterState;
   onChange: (next: StoreFilterState) => void;
@@ -149,7 +140,6 @@ function CategoryContextLinks({
 
 export function StoreFiltersSidebar({
   categories,
-  productSections,
   priceBounds,
   value,
   onChange,
@@ -181,7 +171,6 @@ export function StoreFiltersSidebar({
     if (!focusedSlug) {
       count += countTopLevelCategorySelections(value.categoryIds, categories);
     }
-    if (value.sectionSlugs.length) count += value.sectionSlugs.length;
     if (value.minRating) count += 1;
     if (value.minDiscount) count += 1;
     if (value.minPrice > priceBounds.min || value.maxPrice < priceBounds.max)
@@ -203,16 +192,6 @@ export function StoreFiltersSidebar({
     onChange({
       ...value,
       categoryIds: toggleCategorySelection(id, value.categoryIds, categories),
-    });
-  };
-
-  const toggleSection = (slug: string) => {
-    const exists = value.sectionSlugs.includes(slug);
-    onChange({
-      ...value,
-      sectionSlugs: exists
-        ? value.sectionSlugs.filter((item) => item !== slug)
-        : [...value.sectionSlugs, slug],
     });
   };
 
@@ -359,26 +338,6 @@ export function StoreFiltersSidebar({
               onChange={() => selectDiscount(percent)}
             />
             <span>{percent}% or more</span>
-          </label>
-        ))}
-      </section>
-
-      <section className="store-filters__section">
-        <h3>
-          <ListFilter size={16} />
-          Product Status
-        </h3>
-        {productSections.length === 0 && (
-          <p className="store-filters__empty">No product sections available.</p>
-        )}
-        {productSections.map((section) => (
-          <label key={section.slug} className="store-filters__check">
-            <input
-              type="checkbox"
-              checked={value.sectionSlugs.includes(section.slug)}
-              onChange={() => toggleSection(section.slug)}
-            />
-            <span>{section.title}</span>
           </label>
         ))}
       </section>

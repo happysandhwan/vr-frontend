@@ -157,7 +157,6 @@ function buildDefaultFilters(
     minPrice: bounds.min,
     maxPrice: bounds.max,
     categoryIds: [],
-    sectionSlugs: [],
     minRating: null,
     minDiscount: null,
     ...overrides,
@@ -384,9 +383,6 @@ export function AllProducts({
             ).filters.categoryIds;
         if (categoryIds.length) {
           query.set("categoryIds", categoryIds.join(","));
-        }
-        if (filters.sectionSlugs.length) {
-          query.set("sectionSlugs", filters.sectionSlugs.join(","));
         }
         if (filters.minRating) {
           query.set("minRating", String(filters.minRating));
