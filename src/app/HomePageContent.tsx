@@ -5,68 +5,101 @@ import { fetchBlogs } from "@/services/blogService";
 import { fetchReviews } from "@/services/reviewService";
 import { fetchAllProducts } from "@/services/productService";
 import { HeroBannerSection } from "@/components/sections/HeroBannerSection";
-import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
-import { CategorySection } from "@/components/sections/CategorySection";
 import { RecentlyViewedSection } from "@/components/sections/RecentlyViewedSection";
-import { ProductSection } from "@/components/sections/ProductSection";
-import { ProductReviewsShowcase } from "@/components/sections/ProductReviewsShowcase";
-import { QualityPromiseSection } from "@/components/sections/QualityPromiseSection";
-import { OurStorySection } from "@/components/sections/OurStorySection";
-import { BlogSection } from "@/components/sections/BlogSection";
 import type { SectionHeadingProps } from "@/components/shared/SectionHeading";
-import { mapStoreListProduct } from "@/services/shopProductMapper";
 import { getWebSiteSchema } from "@/lib/schema";
-import styles from "./HomePageContent.module.css";
+import { HomePromiseStrip } from "@/components/home/HomePromiseStrip";
+import { HomeCategoryShelf } from "@/components/home/HomeCategoryShelf";
+import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
+import {
+  HomeFeaturedProducts,
+  type FeaturedTab,
+} from "@/components/home/HomeFeaturedProducts";
+import { HomePromotions, type PromoTile } from "@/components/home/HomePromotions";
+import { HomeBestSellers } from "@/components/home/HomeBestSellers";
+import { HomeStory } from "@/components/home/HomeStory";
+import { HomeReviews, type HomeReview } from "@/components/home/HomeReviews";
+import { HomeJournal } from "@/components/home/HomeJournal";
+import {
+  isDisplayableReview,
+  reviewPlainText,
+  toHomeProduct,
+  topDiscount,
+  uniqueProducts,
+  type HomeProduct,
+} from "@/components/home/homeData";
 
-const HOME_SECTION_HEADINGS: Record<string, SectionHeadingProps> = {
-  whyChoose: {
-    eyebrow: "✦ WHY SHOP WITH US ✦",
-    title: "Why Choose Vrindavan Tattva",
-    description:
-      "Discover carefully selected Indian groceries, spices, sweets, pooja essentials and lifestyle products, sourced with quality and authenticity in mind.",
-  },
-  categories: {
-    eyebrow: "✦ SHOP BY CATEGORY ✦",
-    title: "Shop Authentic Indian Groceries & Essentials",
-    description:
-      "Explore authentic Indian spices, sweets, pooja essentials, dry fruits, snacks, personal care products and everyday household essentials—all in one place.",
-  },
-  recentlyViewed: {
-    eyebrow: "✦ CONTINUE SHOPPING ✦",
-    title: "Recently Viewed Products",
-    description:
-      "Pick up where you left off and continue exploring your favorite products.",
-  },
-  newArrivals: {
-    eyebrow: "✦ NEW ARRIVALS ✦",
-    title: "Discover New Products & Everyday Essentials",
-    description:
-      "Be the first to explore newly added groceries, pooja products, traditional accessories, wellness items and more.",
-  },
-  bestSellers: {
-    eyebrow: "✦ CUSTOMER FAVORITES ✦",
-    title: "Best-Selling Indian Groceries & Spices",
-    description:
-      "Shop the Indian groceries, authentic spices, snacks, sweets and everyday essentials loved by our customers.",
-  },
-  bestDeals: {
-    eyebrow: "✦ SPECIAL OFFERS ✦",
-    title: "Save More on Your Everyday Essentials",
-    description:
-      "Discover limited-time offers and special prices on groceries, spices, snacks, wellness products and other customer favorites.",
-  },
-  reviews: {
-    eyebrow: "✦ CUSTOMER REVIEWS ✦",
-    title: "Loved by Our Customers",
-    description: "What customers are saying about products they love.",
-  },
-  blogs: {
-    eyebrow: "✦ OUR BLOG ✦",
-    title: "Latest Articles & Healthy Living Tips",
-    description:
-      "Explore expert tips, healthy recipes, wellness guides, festive traditions, and buying advice to help you live healthier with Vrindavan Rasa.",
-  },
+const RECENTLY_VIEWED_HEADING: SectionHeadingProps = {
+  eyebrow: "CONTINUE SHOPPING",
+  title: "Recently Viewed Products",
+  description:
+    "Pick up where you left off and continue exploring your favorite products.",
 };
+
+const FEATURED_PER_TAB = 8;
+
+function buildFeaturedTabs(
+  newArrivals: HomeProduct[],
+  bestDeals: HomeProduct[],
+  catalogue: HomeProduct[],
+): FeaturedTab[] {
+  const tabs: FeaturedTab[] = [];
+  if (bestDeals.length) {
+    tabs.push({ id: "offers", label: "Special offers", products: bestDeals.slice(0, FEATURED_PER_TAB) });
+  }
+  if (newArrivals.length) {
+    tabs.push({ id: "new", label: "New arrivals", products: newArrivals.slice(0, FEATURED_PER_TAB) });
+  }
+
+  const byCategory = new Map<string, HomeProduct[]>();
+  for (const product of catalogue) {
+    if (!product.categoryLabel) continue;
+    const list = byCategory.get(product.categoryLabel) ?? [];
+    list.push(product);
+    byCategory.set(product.categoryLabel, list);
+  }
+  [...byCategory.entries()]
+    .filter(([, products]) => products.length >= 3)
+    .sort((a, b) => b[1].length - a[1].length)
+    .slice(0, 3)
+    .forEach(([label, products]) => {
+      tabs.push({
+        id: `category-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        label,
+        products: products.slice(0, FEATURED_PER_TAB),
+      });
+    });
+
+  return tabs;
+}
+
+function buildReviews(
+  rows: Array<{ id: number; rating: number; comment: string; userName: string; productName: string; createdAt: string }>,
+): HomeReview[] {
+  const cleaned = rows
+    .map((row) => ({
+      id: row.id,
+      rating: Number(row.rating) || 0,
+      text: reviewPlainText(row.comment),
+      userName: (row.userName || "").trim(),
+      productName: (row.productName || "").trim(),
+      createdAt: row.createdAt,
+    }))
+    .filter((review) => review.userName && isDisplayableReview(review.text));
+
+  // Lead with the highest-rated review whose length suits the large quote.
+  const leadIndex = cleaned.reduce((best, review, index) => {
+    const fits = review.text.length >= 40 && review.text.length <= 280;
+    if (!fits) return best;
+    if (best < 0 || review.rating > cleaned[best].rating) return index;
+    return best;
+  }, -1);
+  if (leadIndex > 0) {
+    const [lead] = cleaned.splice(leadIndex, 1);
+    cleaned.unshift(lead);
+  }
+  return cleaned.slice(0, 5);
+}
 
 export default async function HomePageContent() {
   const banners = await fetchBanners();
@@ -94,52 +127,79 @@ export default async function HomePageContent() {
     sortBy: "discount_desc",
     bestDeals: true,
   });
-  const newArrivalProducts = newArrivalsProductsData.rows;
-  const bestSellerProducts = bestSellersProductsData.rows;
-  const bestDealProducts = bestDealsProductsData.rows;
-  const reviews = reviewsData.rows;
+  const newArrivalProducts = newArrivalsProductsData.rows.map(toHomeProduct);
+  const bestSellerProducts = bestSellersProductsData.rows.map(toHomeProduct);
+  const bestDealProducts = bestDealsProductsData.rows.map(toHomeProduct);
+  const reviews = buildReviews(reviewsData.rows);
   const blogs = blogsData.rows;
-  const categories = categoriesData.rows;
+  const categories = categoriesData.rows.slice(0, 8);
+
+  const catalogue = uniqueProducts([
+    bestSellerProducts,
+    newArrivalProducts,
+    bestDealProducts,
+  ]);
+  const featuredTabs = buildFeaturedTabs(newArrivalProducts, bestDealProducts, catalogue);
+
+  // Spotlight the smaller collections that the product feeds rarely surface.
+  const promoTiles: PromoTile[] = categories
+    .filter((category) => (category.productCount ?? 0) > 0 && (category.mobileImage || category.image))
+    .sort((a, b) => (a.productCount ?? 0) - (b.productCount ?? 0))
+    .slice(0, 2)
+    .map((category) => ({
+      category,
+      discount: topDiscount(
+        catalogue.filter((product) => product.categorySlug === category.slug),
+      ),
+    }));
 
   return (
-    <div className={styles.homePage}>
+    <div className="vt-home">
       <JsonLd data={getWebSiteSchema()} />
-      <HeroBannerSection banners={banners} />
-      <WhyChooseSection heading={HOME_SECTION_HEADINGS.whyChoose} />
-      <CategorySection
-        heading={HOME_SECTION_HEADINGS.categories}
-        categories={categories.slice(0, 8)}
+
+      <div className="vt-hero">
+        <HeroBannerSection banners={banners} />
+        <div className="container">
+          <HomePromiseStrip />
+        </div>
+      </div>
+
+      <HomeCategoryShelf categories={categories} />
+
+      {featuredTabs.length ? (
+        <section className="vt-section vt-featured-section" aria-labelledby="vt-featured-title">
+          <div className="container">
+            <HomeSectionHeader
+              id="vt-featured-title"
+              eyebrow="Featured products"
+              title={
+                <>
+                  Picked for your <em>pantry</em>
+                </>
+              }
+              description="Newly added staples and special prices on everyday essentials, picked from across the store."
+              action={{ href: "/products", label: "View all products" }}
+            />
+            <HomeFeaturedProducts tabs={featuredTabs} />
+          </div>
+        </section>
+      ) : null}
+
+      <HomePromotions
+        tiles={promoTiles}
+        dealDiscount={topDiscount(bestDealProducts)}
+        dealCount={bestDealsProductsData.count}
       />
-      <ProductSection
-        heading={HOME_SECTION_HEADINGS.bestSellers}
-        products={bestSellerProducts.map(mapStoreListProduct)}
-        viewAllLink="/products"
-        viewAllLabel="View All Best Sellers"
-      />
-      <QualityPromiseSection />
-      <ProductSection
-        heading={HOME_SECTION_HEADINGS.newArrivals}
-        products={newArrivalProducts.map(mapStoreListProduct)}
-        viewAllLink="/products"
-        viewAllLabel="View All New Arrivals"
-      />
-      <ProductSection
-        heading={HOME_SECTION_HEADINGS.bestDeals}
-        products={bestDealProducts.map(mapStoreListProduct)}
-        viewAllLink="/products"
-        viewAllLabel="View All Special Offers"
-      />
-      <OurStorySection />
-      <ProductReviewsShowcase
-        heading={HOME_SECTION_HEADINGS.reviews}
-        reviews={reviews}
-      />
-      <BlogSection
-        heading={HOME_SECTION_HEADINGS.blogs}
-        posts={blogs}
-        viewAllLabel="View All Blogs"
-      />
-      <RecentlyViewedSection heading={HOME_SECTION_HEADINGS.recentlyViewed} />
+
+      <HomeBestSellers products={bestSellerProducts} />
+
+      <HomeStory />
+
+      <HomeReviews reviews={reviews} />
+
+      <HomeJournal posts={blogs} />
+
+      <RecentlyViewedSection heading={RECENTLY_VIEWED_HEADING} />
     </div>
   );
 }
