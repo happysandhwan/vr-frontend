@@ -1,90 +1,82 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { BlogListCard } from "@/services/blogService";
-import { HomeSectionHeader } from "./HomeSectionHeader";
 
-function Meta({ post }: { post: BlogListCard }) {
-  return (
-    <span className="vt-post__meta">
-      {post.category ? <span className="vt-post__tag">{post.category}</span> : null}
-      {post.date ? <span>{post.date}</span> : null}
-      {post.readingTime > 0 ? (
-        <span className="vt-post__time">
-          <Clock size={12} strokeWidth={2} aria-hidden="true" />
-          {post.readingTime} min read
-        </span>
-      ) : null}
-    </span>
-  );
+/** Category names may carry a leading emoji; the homepage shows the words only. */
+function topicLabel(category: string) {
+  return category.replace(/^[^A-Za-z0-9]+/, "").trim();
 }
 
-function PostImage({ post, sizes }: { post: BlogListCard; sizes: string }) {
-  return (
-    <span className="vt-post__media">
-      {post.image ? (
-        <Image
-          src={post.image}
-          alt={post.imageAlt || post.title}
-          fill
-          sizes={sizes}
-          className="vt-post__image"
-        />
-      ) : null}
-    </span>
-  );
-}
+type HomeJournalProps = {
+  posts: BlogListCard[];
+};
 
-export function HomeJournal({ posts }: { posts: BlogListCard[] }) {
-  if (posts.length === 0) return null;
-  const [lead, ...others] = posts;
-  const list = others.slice(0, 3);
+/**
+ * Desktop shows three articles; tablet (two columns) and the mobile swipe
+ * rail show a fourth so neither leaves an orphaned card.
+ */
+const ARTICLE_COUNT = 4;
+
+export function HomeJournal({ posts }: HomeJournalProps) {
+  const articles = posts.slice(0, ARTICLE_COUNT);
+  if (articles.length === 0) return null;
 
   return (
     <section className="vt-section vt-journal" aria-labelledby="vt-journal-title">
       <div className="container">
-        <HomeSectionHeader
-          id="vt-journal-title"
-          eyebrow="Our blog"
-          title={
-            <>
-              Notes from the <em>kitchen</em> &amp; beyond
-            </>
-          }
-          description="Recipes, food traditions, wellness guides and buying advice from the Vrindavan Tattva journal."
-          action={{ href: "/blogs", label: "Read the blog" }}
-        />
-
-        <div className="vt-journal__layout">
-          <Link href={lead.href} className="vt-post vt-post--lead">
-            <PostImage post={lead} sizes="(max-width: 899px) 92vw, 50vw" />
-            <span className="vt-post__body">
-              <Meta post={lead} />
-              <span className="vt-post__title">{lead.title}</span>
-              {lead.excerpt ? <span className="vt-post__excerpt">{lead.excerpt}</span> : null}
-              <span className="vt-post__more">
-                Read article
-                <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-            </span>
+        <header className="vt-journal__head">
+          <div>
+            <p className="vt-journal__kicker">Stories, recipes &amp; traditions</p>
+            <h2 id="vt-journal-title" className="vt-journal__title">
+              Our Blog
+            </h2>
+          </div>
+          <Link href="/blogs" className="vt-journal__all">
+            <span>View All Blogs</span>
+            <ArrowUpRight size={16} strokeWidth={1.7} aria-hidden="true" />
           </Link>
+        </header>
 
-          {list.length > 0 ? (
-            <ul className="vt-journal__list">
-              {list.map((post) => (
-                <li key={post.id}>
-                  <Link href={post.href} className="vt-post vt-post--row">
-                    <PostImage post={post} sizes="(max-width: 899px) 34vw, 14vw" />
-                    <span className="vt-post__body">
-                      <Meta post={post} />
-                      <span className="vt-post__title">{post.title}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
+        <ul className="vt-journal__grid">
+          {articles.map((post) => {
+            const topic = topicLabel(post.category || "");
+            return (
+              <li key={post.id} className="vt-article">
+                <Link href={post.href} className="vt-article__link">
+                  <span className="vt-article__media">
+                    {post.image ? (
+                      <Image
+                        src={post.image}
+                        alt={post.imageAlt || post.title}
+                        fill
+                        sizes="(max-width: 767px) 80vw, (max-width: 1023px) 46vw, 31vw"
+                        className="vt-article__image"
+                      />
+                    ) : null}
+                  </span>
+                  <span className="vt-article__meta">
+                    {topic ? <span className="vt-article__topic">{topic}</span> : null}
+                    {topic && post.date ? (
+                      <span className="vt-article__dot" aria-hidden="true" />
+                    ) : null}
+                    {post.date ? <span>{post.date}</span> : null}
+                  </span>
+                  <span className="vt-article__title">{post.title}</span>
+                  <span className="vt-article__read">
+                    <span className="vt-article__read-label">Read Article</span>
+                    <ArrowUpRight
+                      className="vt-article__arrow"
+                      size={15}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
