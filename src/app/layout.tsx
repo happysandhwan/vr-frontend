@@ -2,6 +2,7 @@ import { getOgImage, SEO_PAGES, SITE_NAME } from "@/lib/seo";
 import { getOrganizationSchema } from "@/lib/schema";
 import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
+import { Poppins, Unna } from "next/font/google";
 import { Suspense } from "react";
 import { StoreProvider } from "@/services/redux/provider";
 import { WebsiteProgressBar } from "@/components/shared/WebsiteProgressBar";
@@ -15,6 +16,23 @@ import "@/styles/index.css";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
+
+/* Editorial headings */
+const unna = Unna({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-unna",
+});
+
+/* Body and interface */
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-poppins",
+});
 
 const home = SEO_PAGES.home;
 const siteUrl = getSiteUrl();
@@ -64,18 +82,8 @@ export default function RootLayout({
   const organizationLd = getOrganizationSchema();
 
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${unna.variable} ${poppins.variable} h-full antialiased`}>
       <body className="website-layout min-h-full flex flex-col">
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&family=Poppins:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

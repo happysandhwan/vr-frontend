@@ -1,0 +1,293 @@
+/* =====================================================================
+   Typography system
+   Unna (400/700)            editorial headings
+   Poppins (400/500/600/700) body, interface, product data, forms
+
+   Families and the fluid scale are defined in theme.css (--font-*,
+   --fs-*). This layer applies the scale and moves UI text that
+   previously borrowed a heading variable onto Poppins. It changes
+   type only: no colours, spacing or layout.
+   ===================================================================== */
+
+body {
+  font-family: var(--font-interface);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-rendering: optimizeLegibility;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* ---------- Editorial: hero headings ---------- */
+
+.about-hero h1,
+.cms-hero-banner__title,
+.not-found-content h1 {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: var(--ls-display);
+  overflow-wrap: break-word;
+}
+
+/* ---------- Editorial: section headings ---------- */
+
+.vt-title,
+.vt-journal__title,
+.section-title,
+.blog-section-title,
+.blogs-page__title,
+.categories-page__title,
+.product-reviews-title,
+.about-section h2,
+.about-cta h2,
+.vt-home .home-product-section .section-title,
+body:has(.vt-home) .footer-newsletter__title {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-section);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+
+/* Our Story statement heading runs a step above section size. */
+.vt-story__title {
+  font-size: clamp(2.25rem, 1.2rem + 2.8vw, 3.75rem);
+  line-height: 1.04;
+}
+
+/* ---------- Editorial: page titles ---------- */
+
+.account-header h1,
+.vr-page-title,
+.commerce-header h1,
+.commerce-empty h1,
+.commerce-success h1,
+.place-order-main-loading h1,
+.cms-page-title,
+.blog-detail__title {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-page-title);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: var(--ls-display);
+}
+
+/* ---------- Editorial: subheadings ---------- */
+
+.product-section-heading,
+.product-faq-heading,
+.blog-detail__faqs h2,
+.blog-detail__related h2,
+.account-profile-hero-copy h2,
+.store-empty-state h2,
+.home-story-copy h3 {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-subheading);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-display);
+}
+
+/* ---------- Editorial: blog, promo and review headings ---------- */
+
+.vt-article__title,
+.blog-card-title {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.vt-promo__name {
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.vt-review--featured .vt-review__quote p,
+.vt-story__lede {
+  font-weight: 400;
+}
+
+/* ---------- Editorial: rich-text headings (product descriptions, CMS, blog posts) ----------
+   Unna sets smaller than Poppins at the same pixel size, so headings step
+   up to stay clearly above 15-16px body text. */
+
+.rich-html h1,
+.rich-html h2,
+.rich-html h3,
+.rich-html h4,
+.blog-detail__content h1,
+.blog-detail__content h2,
+.blog-detail__content h3,
+.blog-detail__content h4 {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.rich-html h1 { font-size: clamp(1.5rem, 1.35rem + 0.4vw, 1.75rem); }
+.rich-html h2 { font-size: clamp(1.3125rem, 1.2rem + 0.3vw, 1.5rem); }
+.rich-html h3 { font-size: 1.25rem; }
+.rich-html h4 { font-size: 1.125rem; }
+
+.blog-detail__content h1 { font-size: var(--fs-subheading); }
+.blog-detail__content h2 { font-size: clamp(1.375rem, 1.2rem + 0.45vw, 1.625rem); }
+.blog-detail__content h3 { font-size: clamp(1.25rem, 1.15rem + 0.25vw, 1.375rem); }
+.blog-detail__content h4 { font-size: 1.1875rem; }
+
+/* ---------- Interface: text that previously used a heading font ---------- */
+
+.product-detail-title,
+.commerce-line-title,
+.commerce-surface .commerce-line-title,
+.category-card-title,
+.about-collection__label,
+.accordion-index,
+.accordion-question,
+.product-faq-accordion .accordion-header,
+.product-faq-accordion .accordion-index,
+.product-faq-accordion .accordion-question,
+.product-faq-support-item strong,
+.pdp-reviews__average,
+.account-profile-avatar,
+.checkout-login-advantages h4,
+.quality-promise-title,
+.why-choose-card-title,
+.home-story-highlight h3,
+.vt-deal__figure {
+  font-family: var(--font-interface);
+  letter-spacing: -0.005em;
+}
+
+.product-detail-title {
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Italic accent words around the discount figure use Unna's true italic. */
+.vt-deal__upto,
+.vt-deal__off {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Keep the original "Up to / 70% off" stacking regardless of glyph widths. */
+.vt-deal__upto {
+  flex-basis: 100%;
+}
+
+/* Category labels */
+.vt-category__name {
+  font-family: var(--font-interface);
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* ---------- Navigation ---------- */
+
+.header-inline-category {
+  font-family: var(--font-interface);
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.mobile-nav-panel .mobile-nav-link {
+  font-family: var(--font-interface);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- Buttons and CTAs ---------- */
+
+.vt-button,
+.vt-deal__cta,
+.product-cta-button,
+.commerce-checkout-btn,
+.cms-hero-banner__cta,
+.pdp-reviews__write-btn,
+.product-faq-contact-btn,
+.header-login-btn {
+  font-family: var(--font-interface);
+  font-size: var(--fs-button);
+  letter-spacing: 0.005em;
+}
+
+/* ---------- Product cards: names and prices ---------- */
+
+.product-card .product-name,
+.vt-home .product-card .product-name {
+  font-family: var(--font-interface);
+  font-size: var(--fs-product-name);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.product-card .current-price,
+.vt-home .product-card .current-price {
+  font-family: var(--font-interface);
+  font-size: var(--fs-price);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Labelled add-to-cart buttons (icon-only below 769px is left unchanged). */
+@media (min-width: 769px) {
+  .product-card .add-to-cart-btn,
+  .vt-home .product-card .add-to-cart-btn {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+/* Compact two-column phone grids: one step down so names and prices fit. */
+@media (max-width: 767px) {
+  .product-card .product-name,
+  .vt-home .product-card .product-name {
+    font-size: 0.875rem;
+  }
+
+  .product-card .current-price,
+  .vt-home .product-card .current-price {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-card .product-name,
+  .vt-home .product-card .product-name {
+    font-size: 0.8125rem;
+  }
+
+  .product-card .current-price,
+  .vt-home .product-card .current-price {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Forms ---------- */
+
+/* Narrow delivery-check field on phones: keep the placeholder readable, never cut mid-glyph. */
+.product-delivery-check__input {
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 767px) {
+  .product-delivery-check__input,
+  .product-delivery-check__input::placeholder {
+    font-size: 0.875rem;
+  }
+}

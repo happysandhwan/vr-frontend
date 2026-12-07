@@ -142,7 +142,7 @@
 }
 
 .auth-brand-name {
-  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.1;
@@ -160,7 +160,7 @@
 }
 
 .auth-brand-heading {
-  font-family: var(--font-serif, "Cormorant Garamond", Georgia, serif);
+  font-family: var(--font-serif);
   font-size: 2.35rem;
   font-weight: 600;
   line-height: 1.15;
@@ -314,7 +314,7 @@
 
 .auth-form-title {
   margin: 0;
-  font-family: var(--font-heading, Manrope, sans-serif);
+  font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--vr-forest, #0a2a1b);

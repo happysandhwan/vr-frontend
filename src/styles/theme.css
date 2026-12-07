@@ -77,13 +77,35 @@
   --gap-l: 1.5rem;
   --gap-xl: 2rem;
 
-  /* Typography — loaded at runtime via website layout <link>; CSS vars keep stacks stable at build */
-  --font-inter: "Inter", "Segoe UI", sans-serif;
-  --font-ui: "Inter", "Segoe UI", sans-serif;
-  --font-display: "Poppins", "Segoe UI", sans-serif;
-  --font-heading: "Manrope", "Segoe UI", sans-serif;
-  --font-serif: "Cormorant Garamond", "Georgia", serif;
-  --font-body: var(--font-inter);
+  /* Typography: Unna (editorial headings) + Poppins (body & interface).
+     Font files load via next/font in app/layout.tsx, which sets
+     --font-unna and --font-poppins on <html>. */
+  --font-editorial: var(--font-unna, "Unna"), Georgia, "Times New Roman", serif;
+  --font-interface: var(--font-poppins, "Poppins"), "Segoe UI", system-ui, sans-serif;
+
+  /* Legacy aliases used across the stylesheets */
+  --font-heading: var(--font-editorial);
+  --font-display: var(--font-editorial);
+  --font-serif: var(--font-editorial);
+  --font-inter: var(--font-interface);
+  --font-ui: var(--font-interface);
+  --font-body: var(--font-interface);
+
+  /* Fluid type scale */
+  --fs-hero: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);                 /* 56-76px from tablet up */
+  --fs-section: clamp(1.875rem, 1.39rem + 1.79vw, 3rem);             /* 36-48px from tablet up */
+  --fs-page-title: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  --fs-subheading: clamp(1.375rem, 1.1rem + 0.6vw, 1.875rem);        /* 24-30px */
+  --fs-product-name: clamp(0.9375rem, 0.875rem + 0.15vw, 1.0625rem); /* 15-17px */
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);                /* 15-16px */
+  --fs-nav: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);             /* 14-15px */
+  --fs-button: clamp(0.875rem, 0.84rem + 0.15vw, 1rem);              /* 14-16px */
+  --fs-price: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);              /* 17-20px */
+
+  --lh-display: 1.08;
+  --lh-heading: 1.2;
+  --lh-body: 1.65;
+  --ls-display: -0.01em;
   --font-geist-sans: "Segoe UI", system-ui, sans-serif;
   --font-geist-mono: ui-monospace, "Cascadia Code", monospace;
 }

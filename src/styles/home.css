@@ -22,8 +22,8 @@
   --vt-line: rgba(19, 79, 39, 0.13);
   --vt-line-strong: rgba(19, 79, 39, 0.24);
   --vt-muted: #5b5d4f;
-  --vt-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --vt-sans: "Manrope", "Inter", "Segoe UI", sans-serif;
+  --vt-serif: var(--font-editorial);
+  --vt-sans: var(--font-interface);
   --vt-radius-lg: 28px;
   --vt-radius: 20px;
   --vt-radius-sm: 14px;
@@ -1246,7 +1246,7 @@
 
 .vt-review--featured .vt-review__quote p {
   position: relative;
-  font-family: var(--vt-serif), "Noto Serif Devanagari", serif;
+  font-family: var(--font-unna, "Unna"), "Noto Serif Devanagari", Georgia, serif;
   font-size: clamp(1.45rem, 2.3vw, 2rem);
   font-weight: 500;
   line-height: 1.3;
@@ -1600,7 +1600,7 @@ body:has(.vt-home) .footer-newsletter__eyebrow {
 
 body:has(.vt-home) .footer-newsletter__title {
   color: #102c1b;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-editorial);
   font-size: clamp(2rem, 3.4vw, 2.9rem);
   font-weight: 600;
   line-height: 1.02;
