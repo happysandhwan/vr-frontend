@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Announcement marquee (all pages except cart & checkout, which keep the
+   original static .announcement-bar). Motion is driven by
+   components/header/AnnouncementBar.tsx; this file is the visual layer.
+   ========================================================================== */
+
+.vt-announce {
+  --announce-h: 40px;
+  --announce-bg: #0c351b;
+  --announce-text: rgba(251, 247, 238, 0.94);
+  --announce-gold: #ebbd3a;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: var(--announce-h);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 140% at 50% 0%, rgba(235, 189, 58, 0.09), transparent 70%),
+    var(--announce-bg);
+  color: var(--announce-text);
+  contain: layout paint;
+}
+
+/* Hairline of gold along the bottom edge */
+.vt-announce::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(235, 189, 58, 0.35), transparent);
+  pointer-events: none;
+}
+
+/* A slow "light catch" that sweeps across the bar every few seconds */
+.vt-announce::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 30%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 236, 180, 0.07) 45%, rgba(255, 236, 180, 0.12) 50%, rgba(255, 236, 180, 0.07) 55%, transparent 100%);
+  transform: translate3d(-120%, 0, 0);
+  animation: vt-announce-sheen 9s cubic-bezier(0.45, 0, 0.25, 1) 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes vt-announce-sheen {
+  0% { transform: translate3d(-120%, 0, 0); }
+  45%, 100% { transform: translate3d(440%, 0, 0); }
+}
+
+.vt-announce__viewport {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.vt-announce__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.vt-announce__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.vt-announce__group,
+.vt-announce__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+}
+
+.vt-announce__text {
+  font-family: var(--font-interface);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.4s ease;
+}
+
+.vt-announce__sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-inline: clamp(1.75rem, 3.4vw, 3rem);
+  color: var(--announce-gold);
+}
+
+.vt-announce__rosette {
+  display: block;
+  animation: vt-announce-spin 14s linear infinite;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  transform-origin: 50% 50%;
+}
+
+.vt-announce__rosette-core {
+  fill: var(--announce-bg);
+}
+
+@keyframes vt-announce-spin {
+  to { rotate: 360deg; }
+}
+
+/* Hover: the rosettes bloom and quicken a little while the text warms */
+.vt-announce__viewport:hover .vt-announce__rosette {
+  transform: scale(1.28);
+  animation-duration: 6s;
+}
+
+.vt-announce__viewport:hover .vt-announce__text {
+  color: #fff8e4;
+}
+
+.vt-announce.is-paused .vt-announce__rosette {
+  animation-play-state: paused;
+}
+
+/* Pause / play control */
+.vt-announce__toggle {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 clamp(0.6rem, 2vw, 1.25rem) 0 0.25rem;
+  padding: 0;
+  border: 1px solid rgba(251, 247, 238, 0.22);
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(251, 247, 238, 0.75);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.vt-announce__toggle:hover,
+.vt-announce__toggle:focus-visible {
+  border-color: var(--announce-gold);
+  color: var(--announce-gold);
+  opacity: 1;
+}
+
+.vt-announce__toggle:focus-visible {
+  outline: 2px solid var(--announce-gold);
+  outline-offset: 2px;
+}
+
+.vt-announce__toggle[aria-pressed="true"] {
+  border-color: rgba(235, 189, 58, 0.6);
+  color: var(--announce-gold);
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .vt-announce {
+    --announce-h: 36px;
+  }
+
+  .vt-announce__text {
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+  }
+
+  .vt-announce__sep {
+    margin-inline: 1.5rem;
+  }
+
+  .vt-announce__toggle {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* Reduced motion: a still, centred message with no sheen or spin */
+@media (prefers-reduced-motion: reduce) {
+  .vt-announce::before {
+    display: none;
+  }
+
+  .vt-announce__viewport {
+    cursor: default;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .vt-announce__track {
+    justify-content: center;
+    width: 100%;
+    transform: none !important;
+  }
+
+  .vt-announce__group:not(:first-child),
+  .vt-announce__toggle {
+    display: none;
+  }
+
+  .vt-announce__rosette {
+    animation: none;
+  }
+
+  .vt-announce__item:last-child .vt-announce__sep {
+    display: none;
+  }
+}
