@@ -15,6 +15,8 @@ import {
 import { fetchWebsiteCoupons } from "@/services/couponService";
 import { ShopSeedLink } from "@/components/shop/ShopSeedLink";
 import { ScrollToTopOnMount } from "@/components/shared/ScrollToTopOnMount";
+import { FeatherEye } from "@/components/home/HomeSectionHeader";
+import { normalizeSpaces } from "@/lib/richText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getBreadcrumbSchema,
@@ -258,15 +260,17 @@ export default async function ProductDetailPage({
       <div className="container product-page-shell">
         <ScrollToTopOnMount />
 
-        <div className="product-breadcrumbs">
+        <nav className="product-breadcrumbs vt-crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
-          <span>›</span>
+          <span aria-hidden="true">/</span>
           <ShopSeedLink seed={categoryShopSeed}>
             {product.category?.categoryName || "Shop"}
           </ShopSeedLink>
-          <span>›</span>
-          <span className="is-current">{product.productName}</span>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span className="is-current" aria-current="page">
+            {product.productName}
+          </span>
+        </nav>
 
         <ProductDetail
           product={detailProduct}
@@ -275,12 +279,28 @@ export default async function ProductDetailPage({
         />
 
         {(product.description || product.shortDescription) && (
-          <section className="product-section-block product-copy-block">
-            <h2 className="product-section-heading">Product Description</h2>
+          <section
+            className="product-section-block product-copy-block vt-pdp-story"
+            aria-labelledby="product-description-title"
+          >
+            <header className="vt-pdp-story__head">
+              <p className="vt-eyebrow">
+                <FeatherEye className="vt-eyebrow__mark" />
+                About this product
+              </p>
+              <h2
+                id="product-description-title"
+                className="vt-title product-section-heading"
+              >
+                Product <em>description</em>
+              </h2>
+            </header>
             <div
               className="product-copy-content rich-html"
               dangerouslySetInnerHTML={{
-                __html: (product.description || product.shortDescription || "").trim(),
+                __html: normalizeSpaces(
+                  (product.description || product.shortDescription || "").trim()
+                ),
               }}
             />
           </section>

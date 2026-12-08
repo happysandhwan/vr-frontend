@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FeatherEye } from "@/components/home/HomeSectionHeader";
 import { Clock3, Headphones, MessageCircle, Phone } from "lucide-react";
 import {
   Accordion,
@@ -24,8 +25,12 @@ export function ProductFaqSection({ items, phone }: ProductFaqSectionProps) {
       aria-labelledby="product-faq-title"
     >
       <header className="product-faq-intro">
-        <h2 id="product-faq-title" className="product-faq-heading">
-          Frequently Asked Questions
+        <p className="vt-eyebrow">
+          <FeatherEye className="vt-eyebrow__mark" />
+          Good to know
+        </p>
+        <h2 id="product-faq-title" className="vt-title product-faq-heading">
+          Frequently asked <em>questions</em>
         </h2>
         <p className="product-faq-subcopy">
           Find answers to the most common questions about our products.
