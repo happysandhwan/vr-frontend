@@ -9,7 +9,7 @@ export function HeaderLogo() {
         alt="Vrindavan Tattva"
         width={792}
         height={488}
-        className="logo-image logo-image--vertical"
+        className="logo-image logo-image--vertical newchanges"
         priority
       />
     </Link>
