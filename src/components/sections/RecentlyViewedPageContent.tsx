@@ -41,7 +41,7 @@ export function RecentlyViewedPageContent() {
   }, []);
 
   return (
-    <section className="section home-section home-product-section">
+    <section className="section home-section home-product-section vt-cards vt-recent">
       <div className="container">
         <SectionHeading
           eyebrow="Recently Viewed"

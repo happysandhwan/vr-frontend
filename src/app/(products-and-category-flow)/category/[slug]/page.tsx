@@ -59,7 +59,7 @@ export default async function CategoryShopPage({
     <>
       <HeroBannerRegistration banners={[categoryRes.data]} />
       <JsonLd data={schemas} />
-      <section className="store-catalog">
+      <section className="store-catalog vt-shop vt-cards">
         <div className="container store-catalog__inner">
           {/* <div className="store-catalog__category-head">
             <h1 className="store-catalog__title">{category.name}</h1>

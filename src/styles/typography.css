@@ -47,8 +47,8 @@ button {
 .product-reviews-title,
 .about-section h2,
 .about-cta h2,
-.vt-home .home-product-section .section-title,
-body:has(.vt-home) .footer-newsletter__title {
+:is(.vt-home, .vt-cards) .home-product-section .section-title,
+body:not(:has(.place-order-flow)) .footer-newsletter__title {
   font-family: var(--font-editorial);
   font-size: var(--fs-section);
   font-weight: 400;
@@ -228,7 +228,7 @@ body:has(.vt-home) .footer-newsletter__title {
 /* ---------- Product cards: names and prices ---------- */
 
 .product-card .product-name,
-.vt-home .product-card .product-name {
+:is(.vt-home, .vt-cards) .product-card .product-name {
   font-family: var(--font-interface);
   font-size: var(--fs-product-name);
   font-weight: 600;
@@ -237,7 +237,7 @@ body:has(.vt-home) .footer-newsletter__title {
 }
 
 .product-card .current-price,
-.vt-home .product-card .current-price {
+:is(.vt-home, .vt-cards) .product-card .current-price {
   font-family: var(--font-interface);
   font-size: var(--fs-price);
   font-weight: 700;
@@ -247,7 +247,7 @@ body:has(.vt-home) .footer-newsletter__title {
 /* Labelled add-to-cart buttons (icon-only below 769px is left unchanged). */
 @media (min-width: 769px) {
   .product-card .add-to-cart-btn,
-  .vt-home .product-card .add-to-cart-btn {
+  :is(.vt-home, .vt-cards) .product-card .add-to-cart-btn {
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -256,24 +256,24 @@ body:has(.vt-home) .footer-newsletter__title {
 /* Compact two-column phone grids: one step down so names and prices fit. */
 @media (max-width: 767px) {
   .product-card .product-name,
-  .vt-home .product-card .product-name {
+  :is(.vt-home, .vt-cards) .product-card .product-name {
     font-size: 0.875rem;
   }
 
   .product-card .current-price,
-  .vt-home .product-card .current-price {
+  :is(.vt-home, .vt-cards) .product-card .current-price {
     font-size: 1rem;
   }
 }
 
 @media (max-width: 380px) {
   .product-card .product-name,
-  .vt-home .product-card .product-name {
+  :is(.vt-home, .vt-cards) .product-card .product-name {
     font-size: 0.8125rem;
   }
 
   .product-card .current-price,
-  .vt-home .product-card .current-price {
+  :is(.vt-home, .vt-cards) .product-card .current-price {
     font-size: 0.9375rem;
   }
 }

@@ -1,19 +1,26 @@
+import { normalizeSpaces } from "@/lib/richText";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Accordion } from "@/components/shared/Accordion";
 import { ScrollToTopOnMount } from "@/components/shared/ScrollToTopOnMount";
 import type { BlogDetail, BlogListCard } from "@/services/blogService";
 
+function topicLabel(category: string) {
+  return (category || "").replace(/^[^A-Za-z0-9]+/, "").trim();
+}
+
 function RelatedCard({ post }: { post: BlogListCard }) {
+  const topic = topicLabel(post.category);
   return (
     <article className="blog-card">
-      <Link href={post.href} className="blog-card-media">
+      <Link href={post.href} className="blog-card-media" tabIndex={-1} aria-hidden="true">
         {post.image ? (
           <Image
             src={post.image}
-            alt={post.imageAlt || post.title}
+            alt=""
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 31vw"
             className="blog-card-image"
           />
         ) : (
@@ -22,15 +29,17 @@ function RelatedCard({ post }: { post: BlogListCard }) {
       </Link>
       <div className="blog-card-content">
         <div className="blog-card-meta">
-          <span className="blog-card-category">{post.category}</span>
+          {topic ? <span className="blog-card-category">{topic}</span> : null}
+          {topic && post.date ? <span className="blog-card-dot" aria-hidden="true" /> : null}
           {post.date && <span className="blog-card-date">{post.date}</span>}
         </div>
         <h3 className="blog-card-title">
           <Link href={post.href}>{post.title}</Link>
         </h3>
-        {post.excerpt && <p className="blog-card-excerpt">{post.excerpt}</p>}
         <Link href={post.href} className="blog-read-more">
-          Read More <span aria-hidden>-&gt;</span>
+          <span>Read article</span>
+          <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+          <span className="sr-only">: {post.title}</span>
         </Link>
       </div>
     </article>
@@ -47,15 +56,15 @@ export function BlogDetailContent({ blog }: { blog: BlogDetail }) {
     }));
 
   return (
-    <article className="blog-detail">
+    <article className="blog-detail vt-post">
       <ScrollToTopOnMount />
       <div className="container blog-detail__inner">
-        <nav className="blog-detail__breadcrumbs" aria-label="Breadcrumb">
+        <nav className="blog-detail__breadcrumbs vt-crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
-          <span>›</span>
+          <span aria-hidden="true">/</span>
           <Link href="/blogs">Blog</Link>
-          <span>›</span>
-          <span>{blog.title}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{blog.title}</span>
         </nav>
 
         <header className="blog-detail__header">
@@ -64,7 +73,7 @@ export function BlogDetailContent({ blog }: { blog: BlogDetail }) {
               href={`/blogs?category=${encodeURIComponent(blog.category.slug)}`}
               className="blog-detail__category"
             >
-              {blog.category.title}
+              {topicLabel(blog.category.title) || blog.category.title}
             </Link>
           )}
           <h1 className="blog-detail__title">{blog.title}</h1>
@@ -100,7 +109,7 @@ export function BlogDetailContent({ blog }: { blog: BlogDetail }) {
 
         <div
           className="blog-detail__content rich-html"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
+          dangerouslySetInnerHTML={{ __html: normalizeSpaces(blog.content) }}
         />
 
         {faqItems.length > 0 && (
@@ -112,7 +121,7 @@ export function BlogDetailContent({ blog }: { blog: BlogDetail }) {
 
         {blog.related.length > 0 && (
           <section className="blog-detail__related">
-            <h2>Related Articles</h2>
+            <h2>Related articles</h2>
             <div className="blog-grid">
               {blog.related.map((post) => (
                 <div key={post.id} className="blog-card-wrapper">
@@ -124,8 +133,9 @@ export function BlogDetailContent({ blog }: { blog: BlogDetail }) {
         )}
 
         <div className="blog-detail__back">
-          <Link href="/blogs" className="btn btn-outline">
-            ← Back to all articles
+          <Link href="/blogs" className="vt-button vt-button--ghost blog-detail__back-link">
+            <ArrowLeft size={16} strokeWidth={1.9} aria-hidden="true" />
+            Back to all articles
           </Link>
         </div>
       </div>

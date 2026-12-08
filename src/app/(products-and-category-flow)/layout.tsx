@@ -8,7 +8,11 @@ import StoreCatalogLayout, {
 
 function LayoutHeroBanner() {
   const { banners } = useHeroBannerContext();
-  return <HeroBannerSection banners={banners} />;
+  return (
+    <div className="vt-banner vt-shop-hero">
+      <HeroBannerSection banners={banners} />
+    </div>
+  );
 }
 
 export default function StoreAndCategoryFlowLayout({

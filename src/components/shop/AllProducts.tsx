@@ -32,6 +32,7 @@ import {
 } from "@/utils/shopFilterUrl";
 import { categorySlugsToExpandedIds } from "@/utils/categoryFilterHelpers";
 import { Product } from "@/services/productService";
+import { FeatherEye } from "@/components/home/HomeSectionHeader";
 
 const STORE_GRID_STYLES = `
 .store-catalog__grid {
@@ -456,6 +457,7 @@ export function AllProducts({
   }, [categoryReady, fetchStoreProducts]);
 
   const hasMore = products.length < count;
+  const categoryTitle = initialCategory?.name?.trim() || "Products";
   const hasSearch = Boolean(search.trim());
   const emptyStateHref = hasSearch
     ? pathname
@@ -478,6 +480,52 @@ export function AllProducts({
   const catalogBody = (
     <>
       <style dangerouslySetInnerHTML={{ __html: STORE_GRID_STYLES }} />
+
+      <header className="vt-shop-head">
+        <nav className="vt-crumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          {isCategoryPage ? (
+            <>
+              <Link href="/products">Shop</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{categoryTitle}</span>
+            </>
+          ) : (
+            <span aria-current="page">Shop</span>
+          )}
+        </nav>
+        <div className="vt-shop-head__row">
+          <div>
+            <p className="vt-eyebrow">
+              <FeatherEye className="vt-eyebrow__mark" />
+              {isCategoryPage ? "Shop by category" : "The pantry"}
+            </p>
+            <h1 className="vt-title vt-shop-head__title">
+              {isCategoryPage ? (
+                categoryTitle
+              ) : (
+                <>
+                  All <em>products</em>
+                </>
+              )}
+            </h1>
+          </div>
+          <p className="vt-shop-head__count" aria-live="polite">
+            {catalogLoading && products.length === 0
+              ? "Loading products…"
+              : count > 0
+                ? `Showing ${products.length} of ${count} ${count === 1 ? "product" : "products"}`
+                : null}
+          </p>
+        </div>
+        {hasSearch ? (
+          <p className="vt-shop-head__search">
+            Results for <strong>&ldquo;{search.trim()}&rdquo;</strong>
+            <Link href={pathname}>Clear search</Link>
+          </p>
+        ) : null}
+      </header>
 
       <div className="store-catalog__layout">
         <div className="store-catalog__main">
@@ -605,7 +653,7 @@ export function AllProducts({
             <div className="store-page__load-more">
               <button
                 type="button"
-                className="btn btn-outline"
+                className="btn btn-outline vt-button vt-button--ghost"
                 onClick={handleLoadMore}
                 disabled={catalogLoading || loadingMore}
               >
@@ -624,7 +672,7 @@ export function AllProducts({
   }
 
   return (
-    <section className="store-catalog">
+    <section className="store-catalog vt-shop vt-cards">
       <div className="container store-catalog__inner">{catalogBody}</div>
     </section>
   );

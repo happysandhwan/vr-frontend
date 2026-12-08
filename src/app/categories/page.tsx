@@ -37,7 +37,9 @@ export default async function CategoriesPage() {
           ]),
         ]}
       />
-      <HeroBannerSection banners={banners} />
+      <div className="vt-banner vt-categories-banner container">
+        <HeroBannerSection banners={banners} />
+      </div>
       <CategoriesPageContent categories={categoriesData.rows} />
     </>
   );

@@ -253,7 +253,7 @@ export default async function ProductDetailPage({
   if (productFaqSchema) schemas.push(productFaqSchema);
 
   return (
-    <>
+    <div className="vt-pdp vt-cards">
       <JsonLd data={schemas} />
       <div className="container product-page-shell">
         <ScrollToTopOnMount />
@@ -307,6 +307,6 @@ export default async function ProductDetailPage({
           viewAllSeed={categoryShopSeed}
         />
       )}
-    </>
+    </div>
   );
 }
