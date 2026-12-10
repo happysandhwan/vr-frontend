@@ -471,6 +471,17 @@ export function AllProducts({
     if (window.history.length > 1) router.back();
     else router.push("/");
   };
+
+  // Keep the active category chip visible inside the horizontal chip rail
+  // (horizontal scroll of the rail only; the page itself does not move).
+  const categoryNavRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = categoryNavRef.current;
+    const active = nav?.querySelector<HTMLElement>(".is-active");
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    const target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+    nav.scrollLeft = Math.max(0, target);
+  }, [pathCategorySlug, categoryNavLoading, topCategories.length]);
   const categoryTitle = initialCategory?.name?.trim() || "Products";
   const hasSearch = Boolean(search.trim());
   const emptyStateHref = hasSearch
@@ -583,6 +594,7 @@ export function AllProducts({
               <StoreCategoryNavigationSkeleton />
             ) : (
               <nav
+                ref={categoryNavRef}
                 className="store-category-icon-nav"
                 aria-label="Browse product categories"
               >

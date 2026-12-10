@@ -4,9 +4,10 @@
    Desktop is untouched: every rule here sits inside a max-width media query,
    except the "hidden by default" rules for mobile-only elements.
 
-   Cart & checkout are protected: their routes never render the mobile-only
-   components (route checks in the TSX), and every shared-chrome rule below is
-   guarded with body:not(:has(.place-order-flow)).
+   Cart & checkout share the app header, drawer, footer and login sheet on
+   phones (visual only). They never get the bottom tab bar, and their own
+   restyle is scoped to .place-order-flow at the end of this file. Pricing,
+   cart and payment logic are never touched from here.
 
    Design system (phones):
      page padding 16px · grid gap 12px · section rhythm 36px
@@ -32,7 +33,7 @@
    ========================================================================== */
 
 @media (max-width: 1024px) {
-  body:not(:has(.place-order-flow)) .header:has(.mobile-nav-overlay.is-open) {
+  .header:has(.mobile-nav-overlay.is-open) {
     z-index: 1200;
     transform: none !important;
     animation: none;
@@ -40,13 +41,13 @@
     backdrop-filter: none !important;
   }
 
-  body:not(:has(.place-order-flow)) .mobile-nav-overlay {
+  .mobile-nav-overlay {
     position: fixed;
     inset: 0;
     z-index: 1200;
   }
 
-  body:not(:has(.place-order-flow)) .mobile-nav-backdrop {
+  .mobile-nav-backdrop {
     position: absolute;
     inset: 0;
     background: rgba(10, 32, 18, 0.46);
@@ -56,11 +57,11 @@
     transition: opacity 0.3s ease;
   }
 
-  body:not(:has(.place-order-flow)) .mobile-nav-overlay.is-open .mobile-nav-backdrop {
+  .mobile-nav-overlay.is-open .mobile-nav-backdrop {
     opacity: 1;
   }
 
-  body:not(:has(.place-order-flow)) .mobile-nav-panel {
+  .mobile-nav-panel {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -81,11 +82,11 @@
     transition: transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
-  body:not(:has(.place-order-flow)) .mobile-nav-overlay.is-open .mobile-nav-panel {
+  .mobile-nav-overlay.is-open .mobile-nav-panel {
     transform: none;
   }
 
-  body:not(:has(.place-order-flow)) .mobile-nav-panel > .container {
+  .mobile-nav-panel > .container {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -347,28 +348,28 @@
     --vt-section-y: 2.25rem;
   }
 
-  body:not(:has(.place-order-flow)) .container {
+  .container {
     padding-inline: 16px;
   }
 
-  body:not(:has(.place-order-flow)) :is(button, a) {
+  :is(button, a) {
     -webkit-tap-highlight-color: transparent;
   }
 
   /* ---------- App header ---------- */
 
-  body:not(:has(.place-order-flow)) .header {
+  .header {
     --vt-logo-h: 42px;
     --vt-logo-h-condensed: 42px;
     transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease;
   }
 
-  html[data-vt-scroll="down"] body:not(:has(.place-order-flow)) .header {
+  html[data-vt-scroll="down"] .header {
     transform: translate3d(0, calc(-1 * var(--vt-head-hide, 56px)), 0);
     box-shadow: 0 10px 24px -20px rgba(16, 44, 27, 0.55);
   }
 
-  body:not(:has(.place-order-flow)) .header-content {
+  .header-content {
     grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
     grid-template-areas:
       "menu logo cart"
@@ -378,8 +379,8 @@
     padding: 0.4rem 0 0.7rem;
   }
 
-  body:not(:has(.place-order-flow)) .header-content > .logo,
-  body:not(:has(.place-order-flow)) .header-content.is-search-open > .logo {
+  .header-content > .logo,
+  .header-content.is-search-open > .logo {
     padding-bottom: 0;
     max-width: none;
     overflow: visible;
@@ -388,17 +389,17 @@
     visibility: visible;
   }
 
-  body:not(:has(.place-order-flow)) .header-inline-categories {
+  .header-inline-categories {
     display: none;
   }
 
-  body:not(:has(.place-order-flow)) .header-actions,
-  body:not(:has(.place-order-flow)) .header-tools.is-search-open .header-actions {
+  .header-actions,
+  .header-tools.is-search-open .header-actions {
     display: contents;
     pointer-events: auto;
   }
 
-  body:not(:has(.place-order-flow)) .header .header-menu-toggle {
+  .header .header-menu-toggle {
     grid-area: menu;
     justify-self: start;
     display: grid;
@@ -408,7 +409,7 @@
     margin-left: -0.45rem;
   }
 
-  body:not(:has(.place-order-flow)) .header-actions > a.icon-button {
+  .header-actions > a.icon-button {
     grid-area: cart;
     justify-self: end;
     width: 2.75rem;
@@ -417,13 +418,13 @@
   }
 
   /* Account lives in the bottom navigation and the drawer on phones. */
-  body:not(:has(.place-order-flow)) .header-actions > .profile-dropdown,
-  body:not(:has(.place-order-flow)) .header-actions > button.icon-button:not(.header-menu-toggle) {
+  .header-actions > .profile-dropdown,
+  .header-actions > button.icon-button:not(.header-menu-toggle) {
     display: none;
   }
 
-  body:not(:has(.place-order-flow)) .header-search,
-  body:not(:has(.place-order-flow)) .header-search.is-open {
+  .header-search,
+  .header-search.is-open {
     position: relative;
     grid-area: search;
     grid-column: 1 / -1;
@@ -436,12 +437,12 @@
     height: auto;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__toggle {
+  .header-search__toggle {
     display: none;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__desktop,
-  body:not(:has(.place-order-flow)) .header-search.is-open .header-search__desktop {
+  .header-search__desktop,
+  .header-search.is-open .header-search__desktop {
     display: block;
     width: 100%;
     max-width: none;
@@ -450,12 +451,12 @@
     visibility: visible;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__field,
-  body:not(:has(.place-order-flow)) .header-search__form {
+  .header-search__field,
+  .header-search__form {
     height: 46px;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__form {
+  .header-search__form {
     padding: 0 0.35rem 0 1rem;
     border: 1px solid rgba(19, 79, 39, 0.14);
     border-radius: 14px;
@@ -464,21 +465,21 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__form:focus-within {
+  .header-search__form:focus-within {
     border-color: var(--vt-forest);
     box-shadow: 0 0 0 4px rgba(14, 123, 62, 0.12);
   }
 
-  body:not(:has(.place-order-flow)) .header-search__input {
+  .header-search__input {
     font-size: 16px; /* prevents iOS zoom on focus */
   }
 
-  body:not(:has(.place-order-flow)) .header-search__clear {
+  .header-search__clear {
     width: 2.25rem;
     height: 2.25rem;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__results {
+  .header-search__results {
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
@@ -492,7 +493,7 @@
     animation: vt-pop-in 0.2s ease both;
   }
 
-  body:not(:has(.place-order-flow)) .header-search__result {
+  .header-search__result {
     min-height: 3.25rem;
   }
 
@@ -596,7 +597,7 @@
 
   /* ---------- Toasts: compact pills ---------- */
 
-  body:not(:has(.place-order-flow)) .Toastify__toast-container {
+  .Toastify__toast-container {
     top: calc(0.5rem + env(safe-area-inset-top, 0px));
     right: 0.75rem;
     left: 0.75rem;
@@ -604,7 +605,7 @@
     padding: 0;
   }
 
-  body:not(:has(.place-order-flow)) .Toastify__toast {
+  .Toastify__toast {
     min-height: 0;
     margin-bottom: 0.5rem;
     padding: 0.7rem 0.9rem;
@@ -616,7 +617,7 @@
 
   /* ---------- Footer ---------- */
 
-  body:not(:has(.place-order-flow)) .vt-footer-brand {
+  .vt-footer-brand {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -641,32 +642,32 @@
     font-style: italic;
   }
 
-  body:not(:has(.place-order-flow)) .footer-grid {
+  .footer-grid {
     gap: 0;
   }
 
-  body:not(:has(.place-order-flow)) .footer-grid > .footer-section:first-child {
+  .footer-grid > .footer-section:first-child {
     padding-bottom: 1.25rem;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc {
+  .vt-footer-acc {
     border-top: 1px solid rgba(251, 247, 238, 0.12);
   }
 
   /* The footer-bottom divider closes the list, so no second line here. */
-  body:not(:has(.place-order-flow)) .footer-grid {
+  .footer-grid {
     margin-bottom: 0;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc .footer-section-title {
+  .vt-footer-acc .footer-section-title {
     margin: 0;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc__label {
+  .vt-footer-acc__label {
     display: none;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc__toggle {
+  .vt-footer-acc__toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -691,7 +692,7 @@
   }
 
   /* Collapse the whole list as one grid row (0fr -> 1fr). */
-  body:not(:has(.place-order-flow)) .vt-footer-acc__panel {
+  .vt-footer-acc__panel {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
@@ -699,32 +700,32 @@
     transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s linear 0.3s;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc.is-open .vt-footer-acc__panel {
+  .vt-footer-acc.is-open .vt-footer-acc__panel {
     grid-template-rows: 1fr;
     opacity: 1;
     visibility: visible;
     transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc .footer-link-list {
+  .vt-footer-acc .footer-link-list {
     min-height: 0;
     overflow: hidden;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc .footer-link-list > li {
+  .vt-footer-acc .footer-link-list > li {
     margin: 0;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc.is-open .footer-link-list {
+  .vt-footer-acc.is-open .footer-link-list {
     padding-bottom: 0.9rem;
   }
 
-  body:not(:has(.place-order-flow)) .vt-footer-acc .footer-link {
+  .vt-footer-acc .footer-link {
     display: block;
     padding: 0.45rem 0;
   }
 
-  body:not(:has(.place-order-flow)) .footer-bottom {
+  .footer-bottom {
     flex-direction: column;
     gap: 0.75rem;
     margin-top: 1.25rem;
@@ -1173,6 +1174,42 @@
   .vt-shop .store-catalog__grid,
   .vt-recent .store-catalog__grid {
     gap: 12px !important;
+  }
+
+  /* Category chips: the row itself scrolls edge to edge; no visible scrollbar. */
+  .vt-shop .store-category-icon-nav-wrap {
+    margin-inline: -16px;
+    overflow: visible;
+    scrollbar-width: none;
+  }
+
+  .vt-shop .store-category-icon-nav {
+    width: auto;
+    min-width: 0;
+    margin-inline: 0;
+    padding: 0.15rem 16px 0.35rem;
+    gap: 0.5rem;
+    scroll-padding-inline: 16px;
+  }
+
+  .vt-shop .store-category-icon-nav__item {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.9rem 0.25rem 0.3rem;
+    gap: 0.45rem;
+  }
+
+  .vt-shop .store-category-icon-nav__icon {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+
+  .vt-shop .store-category-icon-nav__icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .vt-shop .store-category-icon-nav__label {
+    font-size: 0.82rem;
   }
 
   /* ---------- Filter bottom sheet ---------- */
@@ -1678,7 +1715,7 @@
   }
 
   /* The banner section brings its own container; avoid double inset. */
-  body:not(:has(.place-order-flow)) .vt-categories-banner.container {
+  .vt-categories-banner.container {
     padding-inline: 0;
   }
 
@@ -1805,14 +1842,450 @@
   .vt-sheet__panel,
   .vt-sheet__backdrop,
   .vt-collapse__body,
-  body:not(:has(.place-order-flow)) :is(.mobile-nav-panel, .header) {
+  :is(.mobile-nav-panel, .header) {
     transition: none !important;
   }
 
   .vt-tabbar__badge,
   .vt-qty,
   .vt-qty__value,
-  body:not(:has(.place-order-flow)) .header-search__results {
+  .header-search__results {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Login / OTP modal as a native bottom sheet (phones)
+   ========================================================================== */
+
+@media (max-width: 700px) {
+  #reg_login {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  #reg_login .auth-modal-shell {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #reg_login .auth_container {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -18px 48px -24px rgba(16, 44, 27, 0.45);
+  }
+
+  /* Drag-handle affordance */
+  #reg_login .auth_container::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 2;
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--vt-line-strong, rgba(16, 44, 27, 0.18));
+    transform: translateX(-50%);
+  }
+
+  #reg_login .auth_container .auth-form-panel {
+    box-sizing: border-box;
+    padding: 1.9rem 20px calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  #reg_login .auth-modal-close {
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--vt-paper, #f4ecdb);
+    color: var(--vt-ink, #102c1b);
+    font-size: 1.35rem;
+  }
+
+  #reg_login .auth-form-header {
+    margin-bottom: 1.25rem;
+  }
+
+  #reg_login .auth-form-shield {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--vt-paper, #f4ecdb);
+  }
+
+  #reg_login .auth-form-title {
+    font-size: 1.35rem;
+  }
+
+  #reg_login :is(.auth-phone-control, .auth-text-control) {
+    height: 52px;
+    border-color: var(--vt-line-strong, #d8d4ce);
+    border-radius: 14px;
+  }
+
+  #reg_login .auth-phone-prefix {
+    padding: 0 0.8rem;
+    background: var(--vt-ivory, #fbf7ee);
+  }
+
+  /* 16px stops iOS Safari zooming into the field */
+  #reg_login :is(.auth-phone-input, .auth-text-input) {
+    font-size: 16px;
+  }
+
+  #reg_login .auth-phone-input::placeholder {
+    font-size: 14px;
+  }
+
+  #reg_login .auth-otp-box {
+    width: min(2.85rem, calc((100vw - 76px) / 6)) !important;
+    height: 3.1rem !important;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  #reg_login :is(.auth-btn-primary, .auth-btn-secondary, .auth-btn-google, button[type="submit"]) {
+    min-height: 50px;
+    border-radius: 999px;
+  }
+}
+
+/* ==========================================================================
+   Cart & checkout on phones: visual layer only (approved 2026-12-10).
+   Scoped to .place-order-flow and to phones; desktop/tablet are unchanged.
+   No pricing, quantity, coupon or payment behaviour is affected.
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  /* Footer newsletter: same card as the rest of the site (copied from the
+     guarded home.css rules, which skip cart & checkout at every width). */
+  body:has(.place-order-flow) .footer-newsletter {
+    position: relative;
+    margin-bottom: 3rem;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.25rem);
+    overflow: hidden;
+    border: 0;
+    border-radius: 28px;
+    background:
+      radial-gradient(60% 120% at 100% 100%, rgba(235, 189, 58, 0.28) 0%, rgba(235, 189, 58, 0) 60%),
+      #fbf7ee;
+    color: #102c1b;
+    isolation: isolate;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__eyebrow {
+    color: #845c00;
+    letter-spacing: 0.2em;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__title {
+    color: #102c1b;
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.02;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__description,
+  body:has(.place-order-flow) .footer-newsletter__consent {
+    color: #5b5d4f;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__field-label {
+    color: #102c1b;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__input {
+    min-height: 3.1rem;
+    padding: 0 1.2rem;
+    border: 1px solid rgba(19, 79, 39, 0.24);
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__input:focus-visible,
+  body:has(.place-order-flow) .footer-newsletter__submit:focus-visible,
+  body:has(.place-order-flow) .footer-newsletter__consent input:focus-visible {
+    outline-color: #0e7b3e;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__submit {
+    min-height: 3.1rem;
+    padding: 0 1.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: #134f27;
+    color: #fbf7ee;
+    letter-spacing: 0.08em;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__submit:hover:not(:disabled) {
+    background: #0e7b3e;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__consent input {
+    accent-color: #134f27;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__status--success {
+    color: #0e7b3e;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__status--error {
+    color: #b3261e;
+  }
+
+  body:has(.place-order-flow) .footer-newsletter__title {
+    font-family: var(--font-editorial);
+    font-size: var(--fs-section);
+    font-weight: 400;
+    line-height: var(--lh-display);
+    letter-spacing: var(--ls-display);
+  }
+
+  /* ---- Page frame ---- */
+  .place-order-flow.commerce-page {
+    padding: 1.25rem 0 2.5rem;
+  }
+
+  .place-order-flow .commerce-container {
+    padding-inline: 16px;
+  }
+
+  .place-order-flow .place-order-grid {
+    gap: 1rem;
+  }
+
+  /* ---- Page header: title left, compact pill action right ---- */
+  .place-order-flow .commerce-header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .place-order-flow .commerce-header > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .place-order-flow .commerce-header .vr-page-title {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .place-order-flow .commerce-header .commerce-muted {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .place-order-flow .cart-clear-btn {
+    flex: none;
+    width: auto;
+    min-height: 2.25rem;
+    height: 2.25rem;
+    margin-top: 0.15rem;
+    padding: 0 0.85rem;
+    gap: 0.35rem;
+    border: 1px solid var(--vt-line-strong);
+    border-radius: 999px;
+    background: var(--vt-card);
+    color: var(--vt-forest);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* ---- Cart line items ---- */
+  .place-order-flow .commerce-line {
+    gap: 0.85rem;
+    padding: 12px;
+    border: 1px solid var(--vt-line);
+    border-radius: 18px;
+    box-shadow: none;
+  }
+
+  .place-order-flow .commerce-line-media {
+    width: 84px;
+    height: 84px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .place-order-flow .commerce-line-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    color: var(--vt-ink);
+    font-family: var(--font-ui, inherit);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .place-order-flow .commerce-line-price {
+    font-size: 1rem;
+  }
+
+  .place-order-flow .commerce-line-actions {
+    gap: 0.6rem 0.75rem;
+  }
+
+  .place-order-flow .commerce-qty {
+    overflow: hidden;
+    border: 1px solid var(--vt-line-strong);
+    border-radius: 999px;
+    background: var(--vt-card);
+  }
+
+  .place-order-flow .commerce-qty button {
+    min-width: 2.25rem;
+    border-radius: 999px;
+  }
+
+  /* ---- Summary card ---- */
+  .place-order-flow .order-summary,
+  .place-order-flow .order-summary-trust,
+  .place-order-flow .checkout-step {
+    border: 1px solid var(--vt-line);
+    border-radius: 20px;
+    box-shadow: none;
+  }
+
+  .place-order-flow .order-summary {
+    padding: 20px 18px;
+  }
+
+  .place-order-flow .order-summary h2 {
+    font-size: 1.35rem;
+  }
+
+  .place-order-flow .order-summary-coupon__input {
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .place-order-flow .order-summary-coupon__apply {
+    min-height: 46px;
+    border-radius: 12px;
+    background: var(--vt-forest);
+  }
+
+  .place-order-flow :is(.cart-shipping-banner, .checkout-login-advantages, .order-summary-coupon__applied) {
+    border-radius: 14px;
+  }
+
+  /* ---- Buttons: pills, forest primary ---- */
+  .place-order-flow .cart-btn,
+  .place-order-flow .commerce-empty .btn {
+    min-height: 50px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+
+  .place-order-flow .cart-btn-primary,
+  .place-order-flow .commerce-empty .btn-primary {
+    border: 0;
+    background: var(--vt-forest);
+    color: var(--vt-ivory);
+  }
+
+  .place-order-flow .cart-btn-primary:disabled {
+    opacity: 0.55;
+  }
+
+  .place-order-flow .cart-btn-secondary {
+    border: 1px solid var(--vt-line-strong);
+    background: var(--vt-card);
+    color: var(--vt-forest);
+  }
+
+  .place-order-flow a.cart-btn-secondary,
+  .place-order-flow .commerce-home-cta.cart-btn {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
+  .place-order-flow .commerce-summary-row > :last-child {
+    text-align: right;
+  }
+
+  .place-order-flow .auth-phone-input {
+    padding-inline: 0.75rem;
+  }
+
+  .place-order-flow .auth-phone-input::placeholder {
+    font-size: 14px;
+  }
+
+  .place-order-flow .commerce-empty {
+    padding: 2.25rem 1rem 1.5rem;
+  }
+
+  .place-order-flow .commerce-empty .btn-primary {
+    padding: 0 1.75rem;
+  }
+
+  /* ---- Trust list: two tidy columns ---- */
+  .place-order-flow .order-summary-trust {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 0.75rem;
+    padding: 14px 16px;
+  }
+
+  .place-order-flow .order-summary-trust-item {
+    align-items: flex-start;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  /* ---- Empty states ---- */
+  .place-order-flow .cart-empty-icon {
+    border-radius: 18px;
+  }
+
+  .place-order-flow .order-summary-empty-actions .cart-btn,
+  .place-order-flow .order-summary-empty-actions a {
+    border-radius: 999px;
+  }
+
+  /* ---- Checkout steps & forms ---- */
+  .place-order-flow .checkout-step {
+    padding: 18px 16px;
+  }
+
+  .place-order-flow .checkout-step-num {
+    border-radius: 999px;
+  }
+
+  .place-order-flow :is(input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input:not([type]), select, textarea) {
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .place-order-flow :is(.auth-phone-control, .auth-text-control) {
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .place-order-flow .auth-btn-primary {
+    min-height: 50px;
+    border-radius: 999px;
+    background: var(--vt-forest);
+  }
+
+  .place-order-flow :is(.checkout-saved-address-card, .checkout-address-preview) {
+    border-radius: 14px;
   }
 }
