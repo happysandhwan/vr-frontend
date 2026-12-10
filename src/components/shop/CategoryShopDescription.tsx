@@ -1,3 +1,5 @@
+import { normalizeSpaces } from "@/lib/richText";
+
 type CategoryShopDescriptionProps = {
   name: string;
   description: string;
@@ -22,7 +24,7 @@ export function CategoryShopDescription({
         <div className="ql-snow rich-html store-catalog__category-description-shell">
           <div
             className="ql-editor rich-html store-catalog__category-description-body"
-            dangerouslySetInnerHTML={{ __html: text }}
+            dangerouslySetInnerHTML={{ __html: normalizeSpaces(text) }}
           />
         </div>
       ) : (

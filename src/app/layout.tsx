@@ -9,6 +9,7 @@ import { WebsiteProgressBar } from "@/components/shared/WebsiteProgressBar";
 import AuthModals from "@/components/auth/AuthModals";
 import { WebsiteFooter } from "@/components/footer/WebsiteFooter";
 import { WebsiteHeader } from "@/components/header/WebsiteHeader";
+import { MobileAppChrome } from "@/components/mobile/MobileAppChrome";
 import { CartHydrator } from "@/components/cart/CartHydrator";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -101,6 +102,7 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <WebsiteFooter />
           </Suspense>
+          <MobileAppChrome />
           <ToastContainer
             position="top-right"
             autoClose={4000}

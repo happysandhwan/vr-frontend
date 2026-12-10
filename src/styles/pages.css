@@ -1101,6 +1101,10 @@
   background: var(--vt-card);
 }
 
+.vt-pdp .product-specs-card {
+  padding: 0.9rem 1rem;
+}
+
 /* Story-style content sections: sticky heading left, reading column right */
 .vt-pdp .vt-pdp-story,
 .vt-pdp .product-faq-block {
@@ -1315,6 +1319,24 @@
   background: var(--vt-card);
   color: var(--vt-muted);
   text-align: center;
+  min-height: 0;
+  gap: 1.25rem;
+}
+
+.vt-recent .home-empty .btn {
+  min-height: 3rem;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vt-forest);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.vt-recent .home-empty .btn:hover {
+  background: var(--vt-ink);
 }
 
 /* ==========================================================================
@@ -2311,7 +2333,7 @@
   color: var(--vt-ink);
 }
 
-.about-page :is(.about-hero__image, .about-split__image, .about-collection, .about-value) {
+.about-page :is(.about-hero__image, .about-split__image, .about-collection) {
   overflow: hidden;
   border-radius: var(--vt-radius-lg);
 }

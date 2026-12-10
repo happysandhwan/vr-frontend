@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { NewsletterSignupForm } from "@/components/footer/NewsletterSignupForm";
+import { FooterMenuSection } from "@/components/footer/FooterMenuSection";
 import razorpayLogo from "../../../public/social-icons/Razorpay.svg";
 import facebookIcon from "../../../public/social-icons/facebook.svg";
 import instagramIcon from "../../../public/social-icons/instagram.svg";
@@ -36,45 +36,6 @@ export interface FooterSection {
 type WebsiteFooterViewProps = {
   sections: FooterSection[];
 };
-
-function FooterLink({ item }: { item: FooterLinkItem }) {
-  const href = item.url.trim();
-  const isExternal = /^(https?:|mailto:|tel:)/i.test(href);
-
-  if (isExternal) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="footer-link"
-      >
-        {item.label}
-      </a>
-    );
-  }
-
-  return (
-    <Link href={href} className="footer-link">
-      {item.label}
-    </Link>
-  );
-}
-
-function MenuSection({ section }: { section: FooterSection }) {
-  return (
-    <div className="footer-section">
-      <h3 className="footer-section-title">{section.title}</h3>
-      <ul className="footer-link-list">
-        {section.items.map((item) => (
-          <li key={item.id}>
-            <FooterLink item={item} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 const STATIC_SOCIAL_ICONS = {
   facebook: facebookIcon,
@@ -118,6 +79,18 @@ export function WebsiteFooterView({ sections }: WebsiteFooterViewProps) {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="vt-footer-brand">
+          <Image
+            src="/logo/site-vertical-logo.svg"
+            alt="Vrindavan Tattva"
+            width={792}
+            height={488}
+            className="vt-footer-brand__logo"
+          />
+          <p className="vt-footer-brand__tagline">
+            Everyday essentials, rooted in tradition.
+          </p>
+        </div>
         <section className="footer-newsletter" aria-labelledby="footer-newsletter-title">
           <div className="footer-newsletter__copy">
             <p className="footer-newsletter__eyebrow">Stay connected</p>
@@ -171,7 +144,7 @@ export function WebsiteFooterView({ sections }: WebsiteFooterViewProps) {
             </div>
           </div>
           {sections.map((section) => (
-            <MenuSection key={section.id} section={section} />
+            <FooterMenuSection key={section.id} section={section} />
           ))}
         </div>
 

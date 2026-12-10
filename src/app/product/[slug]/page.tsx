@@ -17,6 +17,10 @@ import { ShopSeedLink } from "@/components/shop/ShopSeedLink";
 import { ScrollToTopOnMount } from "@/components/shared/ScrollToTopOnMount";
 import { FeatherEye } from "@/components/home/HomeSectionHeader";
 import { normalizeSpaces } from "@/lib/richText";
+import {
+  MobileCollapsible,
+  MobileProductTopBar,
+} from "@/components/product/MobileProductChrome";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getBreadcrumbSchema,
@@ -272,6 +276,8 @@ export default async function ProductDetailPage({
           </span>
         </nav>
 
+        <MobileProductTopBar />
+
         <ProductDetail
           product={detailProduct}
           fallbackImages={baseImages}
@@ -295,14 +301,16 @@ export default async function ProductDetailPage({
                 Product <em>description</em>
               </h2>
             </header>
-            <div
-              className="product-copy-content rich-html"
-              dangerouslySetInnerHTML={{
-                __html: normalizeSpaces(
-                  (product.description || product.shortDescription || "").trim()
-                ),
-              }}
-            />
+            <MobileCollapsible>
+              <div
+                className="product-copy-content rich-html"
+                dangerouslySetInnerHTML={{
+                  __html: normalizeSpaces(
+                    (product.description || product.shortDescription || "").trim()
+                  ),
+                }}
+              />
+            </MobileCollapsible>
           </section>
         )}
 

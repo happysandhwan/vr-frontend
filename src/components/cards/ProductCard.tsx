@@ -3,12 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ShoppingCart, Star } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Star } from "lucide-react";
 import { buildProductVariantUrl } from "@/components/product/productVariantUtils";
-import { useAppDispatch } from "@/services/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/services/redux/hooks";
 import {
   addWebsiteCartItem,
   fetchWebsiteCart,
+  removeWebsiteCartItem,
+  updateWebsiteCartItem,
 } from "@/services/redux/slices/cartSlice";
 
 export interface WebsiteProductCardData {
@@ -75,6 +77,7 @@ export function ProductCard({
   const dispatch = useAppDispatch();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
+  const [isUpdatingQty, setIsUpdatingQty] = useState(false);
 
   const normalizedProduct: WebsiteProductCardData = product
     ? {
@@ -102,6 +105,11 @@ export function ProductCard({
       };
 
   const variationId = Number(normalizedProduct.id);
+  // Mobile quantity stepper: mirrors the existing cart line for this variant.
+  const cartLine = useAppSelector((state) =>
+    state.websiteCart.items.find((item) => item.variationId === variationId),
+  );
+  const cartQuantity = cartLine ? Number(cartLine.quantity) || 0 : 0;
   const productHref =
     href ??
     (normalizedProduct.slug
@@ -152,6 +160,24 @@ export function ProductCard({
     }
   };
 
+  const changeQuantity = async (nextQuantity: number) => {
+    if (!cartLine || isUpdatingQty) return;
+    try {
+      setIsUpdatingQty(true);
+      if (nextQuantity <= 0) {
+        await dispatch(removeWebsiteCartItem(cartLine.id)).unwrap();
+      } else {
+        await dispatch(
+          updateWebsiteCartItem({ cartItemId: cartLine.id, quantity: nextQuantity }),
+        ).unwrap();
+      }
+    } catch (error) {
+      console.error("Failed to update cart quantity", error);
+    } finally {
+      setIsUpdatingQty(false);
+    }
+  };
+
   const imageElement = normalizedProduct.image ? (
     <Image
       src={imageFailed ? "/next.svg" : normalizedProduct.image}
@@ -185,7 +211,38 @@ export function ProductCard({
           ) : null}
         </div>
 
-        <div className="add-to-cart-container">
+        <div
+          className={`add-to-cart-container${cartQuantity > 0 ? " is-in-cart" : ""}`}
+        >
+          {cartQuantity > 0 ? (
+            <div
+              className={`vt-qty${isUpdatingQty ? " is-busy" : ""}`}
+              role="group"
+              aria-label={`${normalizedProduct.name} quantity in cart`}
+            >
+              <button
+                type="button"
+                className="vt-qty__btn"
+                onClick={() => void changeQuantity(cartQuantity - 1)}
+                disabled={isUpdatingQty}
+                aria-label={cartQuantity === 1 ? "Remove from cart" : "Decrease quantity"}
+              >
+                <Minus aria-hidden />
+              </button>
+              <span className="vt-qty__value" aria-live="polite" key={cartQuantity}>
+                {cartQuantity}
+              </span>
+              <button
+                type="button"
+                className="vt-qty__btn"
+                onClick={() => void changeQuantity(cartQuantity + 1)}
+                disabled={isUpdatingQty || !normalizedProduct.inStock}
+                aria-label="Increase quantity"
+              >
+                <Plus aria-hidden />
+              </button>
+            </div>
+          ) : null}
           <button
             type="button"
             className="add-to-cart-btn"

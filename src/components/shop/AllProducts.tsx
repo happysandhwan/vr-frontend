@@ -10,7 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Grid2X2, Leaf, ShoppingBag, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Grid2X2, Leaf, ShoppingBag, SlidersHorizontal, Sparkles } from "lucide-react";
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
 import { getData } from "@/services/api/apiService";
 import {
@@ -33,6 +33,10 @@ import {
 import { categorySlugsToExpandedIds } from "@/utils/categoryFilterHelpers";
 import { Product } from "@/services/productService";
 import { FeatherEye } from "@/components/home/HomeSectionHeader";
+import {
+  MobileFilterSheet,
+  countActiveFilters,
+} from "@/components/shop/MobileFilterSheet";
 
 const STORE_GRID_STYLES = `
 .store-catalog__grid {
@@ -453,6 +457,20 @@ export function AllProducts({
   }, [categoryReady, fetchStoreProducts]);
 
   const hasMore = products.length < count;
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  const activeFilterCount = countActiveFilters(filters, priceBounds);
+  const closeFilterSheet = useCallback(() => setFilterSheetOpen(false), []);
+  const applySheetFilters = useCallback(
+    (next: Pick<StoreFilterState, "minPrice" | "maxPrice" | "minRating" | "minDiscount">) => {
+      setFilters((current) => ({ ...current, ...next }));
+      setPageNumber(1);
+    },
+    []
+  );
+  const goBack = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/");
+  };
   const categoryTitle = initialCategory?.name?.trim() || "Products";
   const hasSearch = Boolean(search.trim());
   const emptyStateHref = hasSearch
@@ -515,6 +533,29 @@ export function AllProducts({
                 : null}
           </p>
         </div>
+        <div className="vt-shop-tools">
+          <button type="button" className="vt-shop-tools__back" onClick={goBack} aria-label="Go back">
+            <ArrowLeft aria-hidden />
+          </button>
+          <p className="vt-shop-tools__count" aria-hidden>
+            {catalogLoading && products.length === 0
+              ? "Loading…"
+              : `${count} ${count === 1 ? "item" : "items"}`}
+          </p>
+          <button
+            type="button"
+            className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
+            onClick={() => setFilterSheetOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={filterSheetOpen}
+          >
+            <SlidersHorizontal aria-hidden />
+            Filters
+            {activeFilterCount ? (
+              <span className="vt-shop-tools__badge">{activeFilterCount}</span>
+            ) : null}
+          </button>
+        </div>
         {hasSearch ? (
           <p className="vt-shop-head__search">
             Results for <strong>&ldquo;{search.trim()}&rdquo;</strong>
@@ -522,6 +563,14 @@ export function AllProducts({
           </p>
         ) : null}
       </header>
+
+      <MobileFilterSheet
+        open={filterSheetOpen}
+        onClose={closeFilterSheet}
+        value={filters}
+        priceBounds={priceBounds}
+        onApply={applySheetFilters}
+      />
 
       <div className="store-catalog__layout">
         <div className="store-catalog__main">

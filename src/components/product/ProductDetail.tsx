@@ -441,7 +441,12 @@ export default function ProductDetail({
     typeof selectedStock === "number" ? selectedStock > 0 : product.variants.length === 0;
 
   const variantDescription = useMemo(() => {
-    return selectedVariant?.description?.trim() || "";
+    const html = selectedVariant?.description?.trim() || "";
+    // Editors often save an empty "<p></p>": treat markup with no text or media as empty.
+    const hasContent =
+      /<(img|video|iframe|table)\b/i.test(html) ||
+      html.replace(/<[^>]*>/g, "").replace(/&nbsp;/gi, " ").trim().length > 0;
+    return hasContent ? html : "";
   }, [selectedVariant?.description]);
 
   const displayTitle = useMemo(() => {

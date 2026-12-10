@@ -8,6 +8,7 @@ import { HeaderLogo } from "@/components/header/HeaderLogo";
 import { HeaderSearch } from "@/components/header/HeaderSearch";
 import { HeaderStaticActions } from "@/components/header/HeaderStaticActions";
 import { MobileNavigation } from "@/components/header/MobileNavigation";
+import { PROTECTED_ROUTE } from "@/components/mobile/MobileAppChrome";
 import type { HeaderParentCategory } from "@/services/categoryService";
 type WebsiteHeaderBarProps = {
   categories: HeaderParentCategory[];
@@ -23,6 +24,9 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
     url: `/category/${category.slug}`,
     children: [],
   }));
+  // The drawer also carries account & explore links, so keep it reachable
+  // even when categories fail to load (cart & checkout keep the old rule).
+  const showMenu = menu.length > 0 || !PROTECTED_ROUTE.test(pathname ?? "");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -102,7 +106,7 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
 
             <div className="header-actions">
               <HeaderStaticActions />
-              {menu.length > 0 ? (
+              {showMenu ? (
                 <button
                   type="button"
                   className="icon-button header-menu-toggle"
@@ -119,7 +123,7 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
         </div>
       </div>
 
-      {menu.length > 0 ? (
+      {showMenu ? (
         <div
           id="mobile-navigation"
           className={`mobile-nav-overlay${menuOpen ? " is-open" : ""}`}
