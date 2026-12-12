@@ -75,6 +75,22 @@ export type ProductPageData = {
     createdAt?: string;
     verified?: boolean;
   }>;
+  frequentlyBoughtTogether?: Array<{
+    id: number;
+    variantId: number;
+    productSlug: string | null;
+    variantSlug: string | null;
+    productName: string;
+    shortDescription: string | null;
+    finalPrice: number | null;
+    originalPrice: number | null;
+    discountPercentage: number;
+    image: string | null;
+    rating: number;
+    reviewCount: number;
+    inStock: boolean;
+    category: { categoryName: string } | null;
+  }>;
 };
 
 function toNumber(value: string | number | null | undefined): number | null {
@@ -88,12 +104,31 @@ function toNumber(value: string | number | null | undefined): number | null {
   return null;
 }
 
+function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === "object" && error !== null && "message" in error) {
+    return String(error.message);
+  }
+  return "Unknown product API error";
+}
+
+function getErrorStatusCode(error: unknown): number | undefined {
+  if (typeof error !== "object" || error === null || !("statusCode" in error)) {
+    return undefined;
+  }
+  const statusCode = Number(error.statusCode);
+  return Number.isInteger(statusCode) ? statusCode : undefined;
+}
+
 export const fetchProductBySlug = cache(async function fetchProductBySlug(
   slug: string
 ): Promise<ProductPageData | null> {
-  const safeSlug = encodeURIComponent(slug);
+  const normalizedSlug = slug.trim();
+  if (!normalizedSlug) return null;
+
+  const safeSlug = encodeURIComponent(normalizedSlug);
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timeout = setTimeout(() => controller.abort(), 45000);
 
   try {
     const json = await getData(
@@ -105,13 +140,41 @@ export const fetchProductBySlug = cache(async function fetchProductBySlug(
     if (json?.success && json?.data) {
       return json.data as ProductPageData;
     }
-  } catch {
-    return null;
+
+    if (json?.success === false && Number(json.statusCode) === 404) {
+      console.warn("Product API did not find an active product for slug", {
+        slug: normalizedSlug,
+        message: json.message,
+      });
+      return null;
+    }
+
+    throw new Error(
+      typeof json?.message === "string"
+        ? json.message
+        : "Product API returned an invalid response",
+    );
+  } catch (error) {
+    const statusCode = getErrorStatusCode(error);
+    const message = getErrorMessage(error);
+    console.error("Product details API request failed", {
+      slug: normalizedSlug,
+      statusCode,
+      message,
+    });
+
+    if (statusCode === 404) {
+      throw new Error(
+        `Product details endpoint returned HTTP 404 for "${normalizedSlug}"`,
+      );
+    }
+
+    throw new Error(
+      `Unable to load product "${normalizedSlug}": ${message}`,
+    );
   } finally {
     clearTimeout(timeout);
   }
-
-  return null;
 });
 
 export type SameCategoryProductCard = {
@@ -184,11 +247,11 @@ export async function fetchSameCategoryProducts(options: {
       const originalPrice = Number(row.originalPrice);
       const categoryName =
         typeof row.category === "object" &&
-        row.category &&
-        "categoryName" in row.category
+          row.category &&
+          "categoryName" in row.category
           ? String(
-              (row.category as { categoryName?: string }).categoryName || "",
-            )
+            (row.category as { categoryName?: string }).categoryName || "",
+          )
           : "";
 
       cards.push({
@@ -203,7 +266,7 @@ export async function fetchSameCategoryProducts(options: {
             : undefined,
         discountPercentage:
           Number.isFinite(Number(row.discountPercentage)) &&
-          Number(row.discountPercentage) > 0
+            Number(row.discountPercentage) > 0
             ? Number(row.discountPercentage)
             : undefined,
         image: String(row.image || ""),
@@ -285,13 +348,13 @@ export function normalizeVariants(
       totalDiscount: toNumber(pricingRaw.totalDiscount as string | number | null) ?? 0,
       appliedOffer: appliedOfferRaw
         ? {
-            id: Number(appliedOfferRaw.id),
-            offerName: String(appliedOfferRaw.offerName),
-            offerSlug: String(appliedOfferRaw.offerSlug),
-            discountType: String(appliedOfferRaw.discountType),
-            discountValue: Number(appliedOfferRaw.discountValue),
-            sources: (appliedOfferRaw.sources as string[]) || [],
-          }
+          id: Number(appliedOfferRaw.id),
+          offerName: String(appliedOfferRaw.offerName),
+          offerSlug: String(appliedOfferRaw.offerSlug),
+          discountType: String(appliedOfferRaw.discountType),
+          discountValue: Number(appliedOfferRaw.discountValue),
+          sources: (appliedOfferRaw.sources as string[]) || [],
+        }
         : null,
       availableOffers: ((pricingRaw.availableOffers as Array<Record<string, unknown>>) || []).map(
         (offer) => ({

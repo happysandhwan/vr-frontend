@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import ReviewSection from "@/components/product/ReviewSection";
 import ProductDetail from "@/components/product/ProductDetail";
+import { FrequentlyBoughtTogether } from "@/components/product/FrequentlyBoughtTogether";
 import { ProductFaqSection } from "@/components/product/ProductFaqSection";
 import { ProductSection } from "@/components/sections/ProductSection";
 import {
@@ -47,45 +48,45 @@ function pickVariantParam(
   return null;
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const product = await fetchProductBySlug(slug);
+// export async function generateMetadata({
+//   params,
+// }: PageProps): Promise<Metadata> {
+//   const { slug } = await params;
+//   const product = await fetchProductBySlug(slug);
 
-  if (!product) {
-    return { title: "Product not found | Vrindavan Rasa" };
-  }
+//   if (!product) {
+//     return { title: "Product not found | Vrindavan Rasa" };
+//   }
 
-  const name = product.productName?.trim() || "Product";
-  const firstVariant = product.variants?.[0];
-  const firstVariantImages = firstVariant?.images as
-    | Array<Record<string, unknown>>
-    | undefined;
-  const firstVariantImage = firstVariantImages?.[0];
-  const image = firstVariantImage
-    ? getProductWebpImageUrl(
-        {
-          originalUrl: String(firstVariantImage.originalUrl ?? firstVariantImage.url ?? ""),
-          url: String(firstVariantImage.originalUrl ?? firstVariantImage.url ?? ""),
-          webp400: String(firstVariantImage.webp400 ?? "") || null,
-          webp800: String(firstVariantImage.webp800 ?? "") || null,
-          webp1200: String(firstVariantImage.webp1200 ?? "") || null,
-        },
-        1200,
-      ) || null
-    : null;
+//   const name = product.productName?.trim() || "Product";
+//   const firstVariant = product.variants?.[0];
+//   const firstVariantImages = firstVariant?.images as
+//     | Array<Record<string, unknown>>
+//     | undefined;
+//   const firstVariantImage = firstVariantImages?.[0];
+//   const image = firstVariantImage
+//     ? getProductWebpImageUrl(
+//       {
+//         originalUrl: String(firstVariantImage.originalUrl ?? firstVariantImage.url ?? ""),
+//         url: String(firstVariantImage.originalUrl ?? firstVariantImage.url ?? ""),
+//         webp400: String(firstVariantImage.webp400 ?? "") || null,
+//         webp800: String(firstVariantImage.webp800 ?? "") || null,
+//         webp1200: String(firstVariantImage.webp1200 ?? "") || null,
+//       },
+//       1200,
+//     ) || null
+//     : null;
 
-  const description =
-    product.shortDescription?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ||
-    undefined;
+//   const description =
+//     product.shortDescription?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ||
+//     undefined;
 
-  return getProductPageMetadata(name, {
-    slug: product.productSlug || slug,
-    description,
-    image,
-  });
-}
+//   return getProductPageMetadata(name, {
+//     slug: product.productSlug || slug,
+//     description,
+//     image,
+//   });
+// }
 
 export default async function ProductDetailPage({
   params,
@@ -95,11 +96,10 @@ export default async function ProductDetailPage({
   const query = searchParams ? await searchParams : undefined;
   const variantFromQuery = pickVariantParam(query?.variant);
 
-  // Start coupons immediately; product fetch is deduped with generateMetadata via cache().
+  // Start independent requests together so coupons do not add to PDP latency.
   const productPromise = fetchProductBySlug(slug);
   const couponsPromise = fetchWebsiteCoupons();
   const product = await productPromise;
-
   if (!product) {
     notFound();
   }
@@ -115,10 +115,10 @@ export default async function ProductDetailPage({
     couponsPromise,
     Number.isFinite(categoryId) && categoryId > 0
       ? fetchSameCategoryProducts({
-          categoryId,
-          excludeProductId: product.id,
-          limit: 8,
-        })
+        categoryId,
+        excludeProductId: product.id,
+        limit: 8,
+      })
       : Promise.resolve([]),
   ]);
 
@@ -136,10 +136,10 @@ export default async function ProductDetailPage({
     comment: review.comment || "",
     date: review.createdAt
       ? new Date(review.createdAt).toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        })
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
       : "",
     createdAt: review.createdAt || "",
     verified: Boolean(review.verified),
@@ -150,11 +150,11 @@ export default async function ProductDetailPage({
     .filter((rating) => rating > 0);
   const averageRating = validRatings.length
     ? Number(
-        (
-          validRatings.reduce((sum, rating) => sum + rating, 0) /
-          validRatings.length
-        ).toFixed(1)
-      )
+      (
+        validRatings.reduce((sum, rating) => sum + rating, 0) /
+        validRatings.length
+      ).toFixed(1)
+    )
     : 0;
 
   const detailProduct = {
@@ -178,13 +178,13 @@ export default async function ProductDetailPage({
   const faqItems =
     product.faqs && product.faqs.length > 0
       ? product.faqs
-          .slice()
-          .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
-          .map((faq) => ({
-            id: String(faq.id),
-            question: faq.question,
-            answer: faq.answer,
-          }))
+        .slice()
+        .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+        .map((faq) => ({
+          id: String(faq.id),
+          question: faq.question,
+          answer: faq.answer,
+        }))
       : [];
 
   const recommendedCards = recommendedProducts.map((item) => ({
@@ -195,11 +195,31 @@ export default async function ProductDetailPage({
     price: item.price,
     originalPrice: item.originalPrice,
     discountPercentage: item.discountPercentage,
-    image:item.image,
+    image: item.image,
     category: item.category || product.category?.categoryName || "",
     rating: item.rating,
     reviewCount: item.reviewCount,
     inStock: item.inStock,
+  }));
+
+  const frequentlyBoughtTogetherCards = (
+    product.frequentlyBoughtTogether ?? []
+  ).map((item) => ({
+    id: String(item.variantId),
+    slug: item.productSlug || undefined,
+    variantSlug: item.variantSlug,
+    name: item.productName,
+    description: item.shortDescription || "",
+    price: Number(item.finalPrice ?? 0),
+    originalPrice:
+      item.originalPrice !== null ? Number(item.originalPrice) : undefined,
+    discountPercentage:
+      item.discountPercentage > 0 ? item.discountPercentage : undefined,
+    image: item.image || "",
+    category: item.category?.categoryName || product.category?.categoryName || "",
+    rating: Number(item.rating) || 0,
+    reviewCount: Number(item.reviewCount) || 0,
+    inStock: Boolean(item.inStock),
   }));
 
   const categorySlug = product.category?.categorySlug?.trim();
@@ -213,6 +233,33 @@ export default async function ProductDetailPage({
       : null) ||
     normalizedVariants[0] ||
     null;
+
+  const currentProductCard = primaryVariant
+    ? {
+        id: String(primaryVariant.id),
+        slug: product.productSlug,
+        variantSlug: primaryVariant.slug,
+        name: `${product.productName}${primaryVariant.name ? ` ${primaryVariant.name}` : ""}`,
+        description: product.shortDescription || "",
+        price: Number(
+          primaryVariant.pricing.finalPrice ??
+            primaryVariant.pricing.sellingPrice ??
+            primaryVariant.price ??
+            0,
+        ),
+        originalPrice: Number(
+          primaryVariant.pricing.sellingPrice ?? primaryVariant.price ?? 0,
+        ),
+        image: primaryVariant.images[0] || baseImages[0] || "",
+        category: product.category?.categoryName || "",
+        rating: averageRating,
+        reviewCount: reviewList.length,
+        inStock: Number(primaryVariant.stock) > 0,
+      }
+    : null;
+  const frequentlyBoughtTogetherSectionCards = currentProductCard
+    ? [currentProductCard, ...frequentlyBoughtTogetherCards]
+    : frequentlyBoughtTogetherCards;
 
   const productPath = `/product/${product.productSlug || slug}`;
   const plainDescription =
@@ -243,11 +290,11 @@ export default async function ProductDetailPage({
       { name: "Home", path: "/" },
       ...(categorySlug && product.category?.categoryName
         ? [
-            {
-              name: product.category.categoryName,
-              path: `/category/${categorySlug}`,
-            },
-          ]
+          {
+            name: product.category.categoryName,
+            path: `/category/${categorySlug}`,
+          },
+        ]
         : [{ name: "Shop", path: "/products" }]),
       { name: product.productName, path: productPath },
     ]),
@@ -283,6 +330,13 @@ export default async function ProductDetailPage({
           fallbackImages={baseImages}
           initialVariantSlug={requestedVariantSlug}
         />
+
+        {frequentlyBoughtTogetherCards.length > 0 && (
+          <FrequentlyBoughtTogether
+            key={frequentlyBoughtTogetherSectionCards.map((item) => item.id).join(":")}
+            products={frequentlyBoughtTogetherSectionCards}
+          />
+        )}
 
         {(product.description || product.shortDescription) && (
           <section

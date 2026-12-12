@@ -1193,6 +1193,235 @@
   background: var(--vt-paper);
 }
 
+.vt-pdp .home-product-section.vt-pdp-fbt {
+  background: var(--primary-background);
+}
+
+.vt-pdp .vt-fbt {
+  padding: clamp(1.25rem, 3vw, 3rem);
+  border: 1px solid rgba(197, 157, 95, 0.3);
+  border-radius: 28px;
+  background: #fff;
+  color: var(--vt-ink);
+}
+
+.vt-pdp .vt-fbt__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.vt-pdp .vt-fbt__eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--vt-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.vt-pdp .vt-fbt__title {
+  margin: 0;
+  color: var(--vt-ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.vt-pdp .vt-fbt__subtitle {
+  margin: 0.7rem 0 0;
+  color: var(--vt-muted);
+}
+
+.vt-pdp .vt-fbt__badge {
+  flex: 0 0 auto;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--vt-paper);
+  color: var(--vt-gold-ink);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.vt-pdp .vt-fbt__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.34fr);
+  gap: 2rem;
+}
+
+.vt-pdp .vt-fbt__items {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.vt-pdp .vt-fbt__item {
+  flex: 1 1 0;
+  min-width: 13rem;
+}
+
+.vt-pdp .vt-fbt__selection {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--vt-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vt-pdp .vt-fbt__selection input {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--primary-background);
+}
+
+.vt-pdp .vt-fbt__selection input:disabled {
+  cursor: not-allowed;
+}
+
+.vt-pdp .vt-fbt__plus {
+  display: grid;
+  flex: 0 0 auto;
+  align-self: center;
+  color: var(--vt-gold-ink);
+  place-items: center;
+}
+
+.vt-pdp .vt-fbt__summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding-left: 2rem;
+  border-left: 1px dashed rgba(197, 157, 95, 0.65);
+}
+
+.vt-pdp .vt-fbt__summary-label {
+  margin: 0;
+  color: var(--vt-muted);
+}
+
+.vt-pdp .vt-fbt__summary-count {
+  margin: 1rem 0 0;
+  color: var(--vt-muted);
+}
+
+.vt-pdp .vt-fbt__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+}
+
+.vt-pdp .vt-fbt__total strong {
+  color: var(--vt-ink);
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-weight: 400;
+}
+
+.vt-pdp .vt-fbt__total del {
+  color: var(--vt-muted);
+  font-size: 0.88rem;
+}
+
+.vt-pdp .vt-fbt__savings {
+  margin: 0.7rem 0 1.4rem;
+  color: var(--vt-gold-ink);
+  font-size: 0.88rem;
+}
+
+.vt-pdp .vt-fbt__button {
+  display: inline-flex;
+  min-height: 3.3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary-background);
+  color: var(--vt-ivory);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.vt-pdp .vt-fbt__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vt-pdp .vt-fbt__feedback {
+  margin: 0.8rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.vt-pdp .vt-fbt__feedback.is-error {
+  color: #8b1e1e;
+}
+
+.vt-pdp .vt-fbt__feedback.is-success {
+  color: var(--vt-forest);
+}
+
+@media (max-width: 760px) {
+  .vt-pdp .vt-fbt {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .vt-pdp .vt-fbt__header {
+    align-items: flex-start;
+    margin-bottom: 1.4rem;
+  }
+
+  .vt-pdp .vt-fbt__badge {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.62rem;
+  }
+
+  .vt-pdp .vt-fbt__content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .vt-pdp .vt-fbt__items {
+    gap: 0.7rem;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: thin;
+  }
+
+  .vt-pdp .vt-fbt__item {
+    flex: 0 0 min(42vw, 14rem);
+    min-width: 0;
+  }
+
+  .vt-pdp .vt-fbt__summary {
+    padding: 1.25rem 0 0;
+    border-top: 1px dashed rgba(197, 157, 95, 0.65);
+    border-left: 0;
+  }
+
+  .vt-pdp .vt-fbt__button {
+    width: 100%;
+  }
+}
+
 /* ---------- PDP v2: editorial layout ---------- */
 
 /* Hero: larger gallery, open purchase column */

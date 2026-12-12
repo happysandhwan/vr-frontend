@@ -45,7 +45,6 @@ async function loadFooterSections(): Promise<FooterSection[]> {
   const pages: CmsPage[] = [];
   let pageNumber = 1;
   let count = 0;
-
   do {
     const response = (await getData(
       API_ENDPOINTS.CMS_PAGES.PUBLIC_LIST,
