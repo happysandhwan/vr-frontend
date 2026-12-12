@@ -2,8 +2,7 @@
    Homepage — "Braj pantry" design system
    Tokens are global (:root). Sections are scoped to .vt-home; product cards
    and product sections also apply inside .vt-cards (catalog, PDP, recently
-   viewed). The footer newsletter band applies site-wide except inside
-   .place-order-flow, so cart & checkout stay untouched.
+   viewed). The footer newsletter band is shared across site routes.
    Palette derived from the logo: forest #134f27 / #14572c, leaf #0e7b3e,
    turmeric from #fbe900, kumkum from #ed1c24, peacock from #2b328c.
    ========================================================================== */
@@ -1581,9 +1580,9 @@
   color: var(--vt-muted);
 }
 
-/* ---------- Newsletter (global footer, homepage presentation) ---------- */
+/* ---------- Newsletter (global footer presentation) ---------- */
 
-body:not(:has(.place-order-flow)) .footer-newsletter {
+.footer .footer-newsletter {
   position: relative;
   margin-bottom: 3rem;
   padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.25rem);
@@ -1597,12 +1596,12 @@ body:not(:has(.place-order-flow)) .footer-newsletter {
   isolation: isolate;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__eyebrow {
+.footer .footer-newsletter__eyebrow {
   color: #845c00;
   letter-spacing: 0.2em;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__title {
+.footer .footer-newsletter__title {
   color: #102c1b;
   font-family: var(--font-editorial);
   font-size: clamp(2rem, 3.4vw, 2.9rem);
@@ -1610,16 +1609,16 @@ body:not(:has(.place-order-flow)) .footer-newsletter__title {
   line-height: 1.02;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__description,
-body:not(:has(.place-order-flow)) .footer-newsletter__consent {
+.footer .footer-newsletter__description,
+.footer .footer-newsletter__consent {
   color: #5b5d4f;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__field-label {
+.footer .footer-newsletter__field-label {
   color: #102c1b;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__input {
+.footer .footer-newsletter__input {
   min-height: 3.1rem;
   padding: 0 1.2rem;
   border: 1px solid rgba(19, 79, 39, 0.24);
@@ -1627,13 +1626,13 @@ body:not(:has(.place-order-flow)) .footer-newsletter__input {
   background: #fff;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__input:focus-visible,
-body:not(:has(.place-order-flow)) .footer-newsletter__submit:focus-visible,
-body:not(:has(.place-order-flow)) .footer-newsletter__consent input:focus-visible {
+.footer .footer-newsletter__input:focus-visible,
+.footer .footer-newsletter__submit:focus-visible,
+.footer .footer-newsletter__consent input:focus-visible {
   outline-color: #0e7b3e;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__submit {
+.footer .footer-newsletter__submit {
   min-height: 3.1rem;
   padding: 0 1.6rem;
   border: 0;
@@ -1643,19 +1642,19 @@ body:not(:has(.place-order-flow)) .footer-newsletter__submit {
   letter-spacing: 0.08em;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__submit:hover:not(:disabled) {
+.footer .footer-newsletter__submit:hover:not(:disabled) {
   background: #0e7b3e;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__consent input {
+.footer .footer-newsletter__consent input {
   accent-color: #134f27;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__status--success {
+.footer .footer-newsletter__status--success {
   color: #0e7b3e;
 }
 
-body:not(:has(.place-order-flow)) .footer-newsletter__status--error {
+.footer .footer-newsletter__status--error {
   color: #b3261e;
 }
 

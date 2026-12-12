@@ -1956,98 +1956,12 @@
 }
 
 /* ==========================================================================
-   Cart & checkout on phones: visual layer only (approved 2026-12-10).
-   Scoped to .place-order-flow and to phones; desktop/tablet are unchanged.
+   Cart & checkout on phones: visual layer only.
+   Scoped to .place-order-flow; footer styling is shared site-wide.
    No pricing, quantity, coupon or payment behaviour is affected.
    ========================================================================== */
 
 @media (max-width: 767px) {
-  /* Footer newsletter: same card as the rest of the site (copied from the
-     guarded home.css rules, which skip cart & checkout at every width). */
-  body:has(.place-order-flow) .footer-newsletter {
-    position: relative;
-    margin-bottom: 3rem;
-    padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 4vw, 3.25rem);
-    overflow: hidden;
-    border: 0;
-    border-radius: 28px;
-    background:
-      radial-gradient(60% 120% at 100% 100%, rgba(235, 189, 58, 0.28) 0%, rgba(235, 189, 58, 0) 60%),
-      #fbf7ee;
-    color: #102c1b;
-    isolation: isolate;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__eyebrow {
-    color: #845c00;
-    letter-spacing: 0.2em;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__title {
-    color: #102c1b;
-    font-family: var(--font-editorial);
-    font-size: clamp(2rem, 3.4vw, 2.9rem);
-    font-weight: 600;
-    line-height: 1.02;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__description,
-  body:has(.place-order-flow) .footer-newsletter__consent {
-    color: #5b5d4f;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__field-label {
-    color: #102c1b;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__input {
-    min-height: 3.1rem;
-    padding: 0 1.2rem;
-    border: 1px solid rgba(19, 79, 39, 0.24);
-    border-radius: 999px;
-    background: #fff;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__input:focus-visible,
-  body:has(.place-order-flow) .footer-newsletter__submit:focus-visible,
-  body:has(.place-order-flow) .footer-newsletter__consent input:focus-visible {
-    outline-color: #0e7b3e;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__submit {
-    min-height: 3.1rem;
-    padding: 0 1.6rem;
-    border: 0;
-    border-radius: 999px;
-    background: #134f27;
-    color: #fbf7ee;
-    letter-spacing: 0.08em;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__submit:hover:not(:disabled) {
-    background: #0e7b3e;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__consent input {
-    accent-color: #134f27;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__status--success {
-    color: #0e7b3e;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__status--error {
-    color: #b3261e;
-  }
-
-  body:has(.place-order-flow) .footer-newsletter__title {
-    font-family: var(--font-editorial);
-    font-size: var(--fs-section);
-    font-weight: 400;
-    line-height: var(--lh-display);
-    letter-spacing: var(--ls-display);
-  }
-
   /* ---- Page frame ---- */
   .place-order-flow.commerce-page {
     padding: 1.25rem 0 2.5rem;

@@ -48,7 +48,7 @@ button {
 .about-section h2,
 .about-cta h2,
 :is(.vt-home, .vt-cards) .home-product-section .section-title,
-body:not(:has(.place-order-flow)) .footer-newsletter__title {
+.footer .footer-newsletter__title {
   font-family: var(--font-editorial);
   font-size: var(--fs-section);
   font-weight: 400;
