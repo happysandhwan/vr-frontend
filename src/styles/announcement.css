@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Announcement marquee (all pages except cart & checkout, which keep the
-   original static .announcement-bar). Motion is driven by
-   components/header/AnnouncementBar.tsx; this file is the visual layer.
+   Shared announcement marquee used throughout the application. Motion is
+   driven by components/header/AnnouncementBar.tsx; this file is the visual
+   layer.
    ========================================================================== */
 
 .vt-announce {
