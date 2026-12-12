@@ -8,13 +8,14 @@ import { HeaderLogo } from "@/components/header/HeaderLogo";
 import { HeaderSearch } from "@/components/header/HeaderSearch";
 import { HeaderStaticActions } from "@/components/header/HeaderStaticActions";
 import { MobileNavigation } from "@/components/header/MobileNavigation";
-import { PROTECTED_ROUTE } from "@/components/mobile/MobileAppChrome";
+import { isProtectedRoute } from "@/lib/protectedRoutes";
 import type { HeaderParentCategory } from "@/services/categoryService";
-type WebsiteHeaderBarProps = {
+
+type HeaderBarProps = {
   categories: HeaderParentCategory[];
 };
 
-export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
+export function HeaderBar({ categories }: HeaderBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
@@ -26,7 +27,7 @@ export function WebsiteHeaderBar({ categories }: WebsiteHeaderBarProps) {
   }));
   // The drawer also carries account & explore links, so keep it reachable
   // even when categories fail to load (cart & checkout keep the old rule).
-  const showMenu = menu.length > 0 || !PROTECTED_ROUTE.test(pathname ?? "");
+  const showMenu = menu.length > 0 || !isProtectedRoute(pathname);
 
   useEffect(() => {
     if (!menuOpen) return;

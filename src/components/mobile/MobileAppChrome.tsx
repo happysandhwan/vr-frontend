@@ -8,9 +8,8 @@ import { useAppDispatch, useAppSelector } from "@/services/redux/hooks";
 import { setAuthModalOpen } from "@/services/redux/slices/modalSlice";
 import { useUserAuth } from "@/services/useUserAuth";
 import { useHydrated } from "./useHydrated";
+import { isProtectedRoute } from "@/lib/protectedRoutes";
 
-/** Cart and checkout stay exactly as they are: no mobile chrome there. */
-export const PROTECTED_ROUTE = /^\/(cart|checkout)(\/|$)/;
 /** Product pages have their own sticky purchase bar instead of the tab bar. */
 const PURCHASE_BAR_ROUTE = /^\/product\//;
 
@@ -162,7 +161,7 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
 
 export function MobileAppChrome() {
   const pathname = usePathname() ?? "";
-  const isProtected = PROTECTED_ROUTE.test(pathname);
+  const isProtected = isProtectedRoute(pathname);
   useHeaderScrollState(!isProtected);
 
   if (isProtected || PURCHASE_BAR_ROUTE.test(pathname)) return null;

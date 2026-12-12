@@ -49,7 +49,6 @@
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
 }
 
-
 /* Condense gently once the page scrolls (progressive enhancement). */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -429,38 +428,6 @@
     border-radius: 0 0 24px 24px;
     background: #fbf7ee;
     box-shadow: 0 30px 50px -30px rgba(16, 44, 27, 0.6);
-  }
-
-  .mobile-nav-list {
-    gap: 0;
-    padding: 0.5rem 0 1rem;
-  }
-
-  .mobile-nav-item + .mobile-nav-item {
-    border-top: 1px solid rgba(19, 79, 39, 0.1);
-  }
-
-  .mobile-nav-panel .mobile-nav-link {
-    position: relative;
-    padding: 0.9rem 0.25rem;
-    color: #102c1b;
-    font-family: var(--font-editorial);
-    font-size: 1.4rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .mobile-nav-panel .mobile-nav-link::after {
-    content: "→";
-    margin-left: auto;
-    color: #845c00;
-    font-family: var(--font-interface);
-    font-size: 1rem;
-    transition: transform 0.2s ease;
-  }
-
-  .mobile-nav-panel .mobile-nav-link:hover::after {
-    transform: translateX(4px);
   }
 }
 

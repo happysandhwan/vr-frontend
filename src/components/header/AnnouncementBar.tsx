@@ -2,12 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isProtectedRoute } from "@/lib/protectedRoutes";
 
 /** Existing announcement copy. Add entries here to rotate more messages. */
 const MESSAGES = ["Everyday essentials, rooted in tradition."];
 
 /** Cart and checkout keep the original static bar, untouched. */
-const PROTECTED_ROUTE = /^\/(cart|checkout)(\/|$)/;
 
 const CRUISE_SPEED = 36; // px per second, leftwards
 const EASE_RATE = 3.2; // how quickly speed eases toward its target (per second)
@@ -296,6 +296,6 @@ function MarqueeAnnouncementBar() {
 
 export function AnnouncementBar() {
   const pathname = usePathname() ?? "";
-  if (PROTECTED_ROUTE.test(pathname)) return <StaticAnnouncementBar />;
+  if (isProtectedRoute(pathname)) return <StaticAnnouncementBar />;
   return <MarqueeAnnouncementBar />;
 }

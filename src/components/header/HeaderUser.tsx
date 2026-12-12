@@ -7,18 +7,15 @@ import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/services/redux/hooks";
 import { setAuthModalOpen } from "@/services/redux/slices/modalSlice";
 import { useUserAuth } from "@/services/useUserAuth";
+import { useHydrated } from "@/components/mobile/useHydrated";
 
 export function HeaderUser() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { user, isAuthenticated, logout } = useUserAuth();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!showDropdown) return;
