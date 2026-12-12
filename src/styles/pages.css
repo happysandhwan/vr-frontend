@@ -4602,3 +4602,249 @@ body:not(:has(.place-order-flow)) .auth-modal-shell :is(.auth-btn-secondary, .au
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Purchase dock: sticky buy card (description) + bottom buy bar (desktop)
+   ========================================================================== */
+
+.vt-pdp .vt-pdp-buy-slot {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .vt-pdp .vt-pdp-buy-slot:not(:empty) {
+    display: block;
+    margin-top: 1.75rem;
+  }
+
+  /* Keep the head + card clear of the sticky site header. */
+  .vt-pdp .vt-pdp-story__head:has(.vt-pdp-buy-slot:not(:empty)) {
+    top: 6.5rem;
+  }
+}
+
+.vt-pdp .vt-buycard {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 19rem;
+  padding: 0.75rem 0.75rem 0.9rem;
+  border: 1px solid var(--vt-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 36px -30px rgba(16, 44, 27, 0.55);
+}
+
+.vt-pdp .vt-buycard__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-bottom: 0.2rem;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.vt-pdp .vt-buycard__image {
+  object-fit: contain;
+}
+
+.vt-pdp .vt-buycard__name {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--vt-ink);
+  font-family: var(--font-editorial);
+  font-size: 1.1rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.vt-pdp .vt-buycard__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.vt-pdp .vt-buycard__price strong {
+  color: var(--vt-ink);
+  font-family: var(--font-editorial);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.vt-pdp .vt-buycard__price del {
+  color: var(--vt-muted);
+  font-size: 0.8rem;
+}
+
+.vt-pdp .vt-buycard__meta {
+  margin: 0;
+  color: var(--vt-gold-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.vt-pdp .vt-buycard__add,
+.vt-pdp .vt-buybar__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 3rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--vt-forest);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.vt-pdp .vt-buycard__add {
+  margin-top: 0.35rem;
+}
+
+.vt-pdp :is(.vt-buycard__add, .vt-buybar__add):hover:not(:disabled) {
+  background: #0f4220;
+}
+
+.vt-pdp :is(.vt-buycard__add, .vt-buybar__add):active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.vt-pdp :is(.vt-buycard__add, .vt-buybar__add):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vt-pdp :is(.vt-buycard__add, .vt-buybar__add, .vt-buycard__change, .vt-buybar__change):focus-visible {
+  outline: 2px solid var(--vt-gold);
+  outline-offset: 2px;
+}
+
+.vt-pdp .vt-buycard__change,
+.vt-pdp .vt-buybar__change {
+  justify-self: center;
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--vt-forest);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(19, 79, 39, 0.35);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.vt-pdp :is(.vt-buycard__change, .vt-buybar__change):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Bottom bar */
+.vt-pdp .vt-buybar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .vt-pdp .vt-buybar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 90;
+    display: block;
+    border-top: 1px solid var(--vt-line);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -16px 32px -26px rgba(16, 44, 27, 0.55);
+    backdrop-filter: saturate(1.4) blur(10px);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.3s var(--vt-ease), visibility 0s linear 0.3s;
+  }
+
+  .vt-pdp .vt-buybar.is-visible {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.3s var(--vt-ease), visibility 0s;
+  }
+}
+
+.vt-pdp .vt-buybar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.5rem;
+  padding-block: 0.6rem;
+}
+
+.vt-pdp .vt-buybar__thumb {
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  overflow: hidden;
+  border: 1px solid var(--vt-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.vt-pdp .vt-buybar__thumb img {
+  object-fit: contain;
+  padding: 8%;
+}
+
+.vt-pdp .vt-buybar__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vt-pdp .vt-buybar__name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--vt-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-pdp .vt-buybar__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0;
+  color: var(--vt-muted);
+  font-size: 0.8rem;
+}
+
+.vt-pdp .vt-buybar__price strong {
+  color: var(--vt-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.vt-pdp .vt-buybar__price span {
+  color: var(--vt-gold-ink);
+  font-weight: 600;
+}
+
+.vt-pdp .vt-buybar__change {
+  flex: none;
+}
+
+.vt-pdp .vt-buybar__add {
+  flex: none;
+  min-width: 11rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-pdp .vt-buybar,
+  .vt-pdp .vt-buybar.is-visible {
+    transition: none;
+  }
+}

@@ -46,7 +46,7 @@ function getOfferLabel(variant: ProductVariantView): string | null {
   return savings > 0 ? `FLAT ${formatCurrency(savings)} OFF` : "SPECIAL OFFER";
 }
 
-function getUnitPrice(
+export function getUnitPrice(
   variant: ProductVariantView,
   price: number | null,
 ): string | null {

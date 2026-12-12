@@ -22,7 +22,8 @@ import {
   XCircle,
 } from "lucide-react";
 import ProductImageGallery from "@/components/product/ProductImageGallery";
-import GroupedVariantPicker from "@/components/product/GroupedVariantPicker";
+import GroupedVariantPicker, { getUnitPrice } from "@/components/product/GroupedVariantPicker";
+import { ProductPurchaseDock } from "@/components/product/ProductPurchaseDock";
 import ProductPriceBlock from "@/components/product/ProductPriceBlock";
 import { ProductCouponBanner } from "@/components/product/ProductCouponBanner";
 import { ProductCertificates } from "@/components/product/ProductCertificates";
@@ -770,6 +771,18 @@ export default function ProductDetail({
           </div>
         )}
       </div>
+      <ProductPurchaseDock
+        title={displayTitle}
+        variantLabel={selectedVariant?.name ?? null}
+        image={displayImages[0] ?? null}
+        price={getSelectedVariantPrice()}
+        mrp={selectedVariant?.pricing?.sellingPrice ?? null}
+        unitPrice={selectedVariant ? getUnitPrice(selectedVariant, getSelectedVariantPrice()) : null}
+        inStock={inStock}
+        isAdding={isAdding}
+        addedFlash={addedFlash}
+        onAddToCart={() => void handleAddToCart()}
+      />
     </div>
   );
 }

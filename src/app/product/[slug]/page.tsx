@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import ReviewSection from "@/components/product/ReviewSection";
 import ProductDetail from "@/components/product/ProductDetail";
 import { FrequentlyBoughtTogether } from "@/components/product/FrequentlyBoughtTogether";
+import { PURCHASE_CARD_SLOT_ID } from "@/components/product/purchaseDockSlot";
 import {
   normalizeProductCertificates,
   SAMPLE_PRODUCT_CERTIFICATE,
@@ -363,6 +364,8 @@ export default async function ProductDetailPage({
               >
                 Product <em>description</em>
               </h2>
+              {/* Sticky buy card is portalled in here by ProductPurchaseDock. */}
+              <div id={PURCHASE_CARD_SLOT_ID} className="vt-pdp-buy-slot" />
             </header>
             <MobileCollapsible>
               <div
