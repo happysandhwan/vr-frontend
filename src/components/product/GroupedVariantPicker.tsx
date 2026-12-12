@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Sparkles } from "lucide-react";
+import { Check, Layers, Weight } from "lucide-react";
 import type { ProductVariantView } from "@/components/product/productApi";
 import { buildAttributeGroups } from "@/components/product/productVariantUtils";
 
@@ -117,31 +117,21 @@ export default function GroupedVariantPicker({
   if (!groups.length) return null;
 
   const primaryGroup = groups[0];
-  const selectedVariant =
-    variants.find((variant) => variant.id === selectedVariantId) ??
-    variants[0] ??
-    null;
-  const selectedValue = selectedVariant?.variantAttributes.find(
-    (attribute) => attribute.attributeId === primaryGroup.attributeId,
-  )?.value;
+  // Weight-type choices get a weight icon; anything else a neutral one.
+  const HeadIcon = /weight|size|pack|qty|quantity/i.test(primaryGroup.name || "")
+    ? Weight
+    : Layers;
 
   return (
     <section className="product-grouped-variants product-variant-offer-picker">
       <div className="product-variation-head">
-        <Sparkles size={15} aria-hidden="true" />
+        <HeadIcon size={16} strokeWidth={1.9} aria-hidden="true" />
         <h3 className="product-variation-title">
           {primaryGroup.name
             ? `Choose your ${primaryGroup.name}`
             : "Choose Options"}
         </h3>
       </div>
-
-      {selectedValue ? (
-        <div className="product-variant-group__selected">
-          <span>Selected {primaryGroup.name}</span>
-          <strong>{selectedValue}</strong>
-        </div>
-      ) : null}
 
       <div className="product-variant-group-list">
         {variants.map((variant) => {
