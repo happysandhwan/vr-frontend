@@ -17,6 +17,8 @@ import ProductImageGallery from "@/components/product/ProductImageGallery";
 import GroupedVariantPicker from "@/components/product/GroupedVariantPicker";
 import ProductPriceBlock from "@/components/product/ProductPriceBlock";
 import { ProductCouponBanner } from "@/components/product/ProductCouponBanner";
+import { ProductCertificates } from "@/components/product/ProductCertificates";
+import type { ProductCertificate } from "@/components/product/productCertificate";
 import type { ProductVariantView } from "@/components/product/productApi";
 import type { WebsiteCoupon } from "@/services/couponService";
 import {
@@ -52,6 +54,7 @@ export type ProductDetailView = {
   rating: number;
   reviewCount: number;
   availableCoupons?: WebsiteCoupon[];
+  certificates?: ProductCertificate[];
 };
 
 type Props = {
@@ -445,7 +448,9 @@ export default function ProductDetail({
     const hasContent =
       /<(img|video|iframe|table)\b/i.test(html) ||
       html.replace(/<[^>]*>/g, "").replace(/&nbsp;/gi, " ").trim().length > 0;
-    return hasContent ? html : "";
+    // Pasted copy often joins every word with &nbsp;, which makes the whole
+    // paragraph one unbreakable word that wraps mid-word on narrow screens.
+    return hasContent ? html.replace(/&nbsp;|\u00a0/gi, " ") : "";
   }, [selectedVariant?.description]);
 
   const displayTitle = useMemo(() => {
@@ -712,6 +717,8 @@ export default function ProductDetail({
             <span>Easy Replacement</span>
           </li>
         </ul>
+
+        <ProductCertificates certificates={product.certificates ?? []} />
 
         {variantDescription && (
 

@@ -57,6 +57,8 @@ export type ProductPageData = {
   productSlug: string;
   shortDescription: string;
   description: string;
+  /** Certificate PDF(s): a URL, a list of URLs or { url, name } objects. */
+  certificate?: unknown;
   brand?: { brandName?: string | null } | null;
   category?: {
     id?: number | null;

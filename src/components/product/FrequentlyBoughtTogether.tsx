@@ -1,11 +1,9 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
-import { Plus, ShoppingCart } from "lucide-react";
-import {
-  ProductCard,
-  type WebsiteProductCardData,
-} from "@/components/cards/ProductCard";
+import Image from "next/image";
+import { useMemo, useState } from "react";
+import { Check, Plus, ShoppingCart } from "lucide-react";
+import type { WebsiteProductCardData } from "@/components/cards/ProductCard";
 import { useAppDispatch } from "@/services/redux/hooks";
 import { addWebsiteCartItem } from "@/services/redux/slices/cartSlice";
 
@@ -111,60 +109,122 @@ export function FrequentlyBoughtTogether({
     }
   };
 
+  const countLabel = (count: number) =>
+    `${count} ${count === 1 ? "item" : "items"}`;
+
   return (
-    <section className="section home-section home-product-section vt-pdp-fbt">
+    <section
+      className="section home-section home-product-section vt-pdp-fbt"
+      aria-labelledby="vt-fbt-title"
+    >
       <div className="container">
         <div className="vt-fbt">
           <header className="vt-fbt__header">
-            <div>
-              <p className="vt-fbt__eyebrow">BUILD YOUR COMBO</p>
-              <h2 className="vt-fbt__title">Complete your combo</h2>
+            <div className="vt-fbt__heading">
+              <p className="vt-fbt__eyebrow">Build your combo</p>
+              <h2 className="vt-fbt__title" id="vt-fbt-title">
+                Complete your <em>combo</em>
+              </h2>
               <p className="vt-fbt__subtitle">
-                Your pick: {selectedProducts.length}{" "}
-                {selectedProducts.length === 1 ? "item" : "items"} at{" "}
-                {formatCurrency(total)}
+                Tick what you need and add it all to your cart in one tap.
               </p>
             </div>
-            <span className="vt-fbt__badge">YOUR COMBO</span>
+            {savings > 0 ? (
+              <span className="vt-fbt__badge">
+                Save {formatCurrency(savings)} together
+              </span>
+            ) : null}
           </header>
 
           <div className="vt-fbt__content">
-            <div className="vt-fbt__items">
+            <ol className="vt-fbt__items">
               {products.map((product, index) => {
                 const isSelected = selectedIds.includes(product.id);
+                const listPrice = Math.max(
+                  amount(product.originalPrice),
+                  amount(product.price),
+                );
+                const itemClass = [
+                  "vt-fbt__item",
+                  isSelected ? "is-selected" : "",
+                  product.inStock ? "" : "is-unavailable",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
 
                 return (
-                  <Fragment key={product.id}>
-                    <div className="vt-fbt__item">
-                      <label className="vt-fbt__selection">
-                        <input
-                          type="checkbox"
-                          checked={isSelected}
-                          disabled={!product.inStock || isAdding}
-                          onChange={() => toggleProduct(product.id)}
-                          aria-label={`Include ${product.name} in combo`}
-                        />
-                        <span>
-                          {index === 0 ? "This item" : "Add to combo"}
-                        </span>
-                      </label>
-                      <ProductCard product={product} />
-                    </div>
-                    {index < products.length - 1 ? (
+                  <li className={itemClass} key={product.id}>
+                    {index > 0 ? (
                       <span className="vt-fbt__plus" aria-hidden="true">
-                        <Plus size={20} strokeWidth={2.5} />
+                        <Plus size={14} strokeWidth={2.75} />
                       </span>
                     ) : null}
-                  </Fragment>
+                    <label className="vt-fbt__tile">
+                      <input
+                        className="vt-fbt__input"
+                        type="checkbox"
+                        checked={isSelected}
+                        disabled={!product.inStock || isAdding}
+                        onChange={() => toggleProduct(product.id)}
+                        aria-label={`Include ${product.name} in combo`}
+                      />
+                      <span className="vt-fbt__tick" aria-hidden="true">
+                        <Check size={13} strokeWidth={3} />
+                      </span>
+                      <span className="vt-fbt__media">
+                        {product.image ? (
+                          <Image
+                            src={product.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 760px) 88px, 220px"
+                            className="vt-fbt__image"
+                          />
+                        ) : null}
+                      </span>
+                      <span className="vt-fbt__info">
+                        <span className="vt-fbt__tag">
+                          {index === 0 ? "This item" : product.category || "Add to combo"}
+                        </span>
+                        <span className="vt-fbt__name">{product.name}</span>
+                        <span className="vt-fbt__price">
+                          <strong>{formatCurrency(amount(product.price))}</strong>
+                          {listPrice > amount(product.price) ? (
+                            <del>{formatCurrency(listPrice)}</del>
+                          ) : null}
+                        </span>
+                        {!product.inStock ? (
+                          <span className="vt-fbt__stock">Out of stock</span>
+                        ) : null}
+                      </span>
+                    </label>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
 
             <aside className="vt-fbt__summary" aria-live="polite">
-              <p className="vt-fbt__summary-label">Your combo</p>
-              <p className="vt-fbt__summary-count">
-                Total for {selectedProducts.length}{" "}
-                {selectedProducts.length === 1 ? "item" : "items"}
+              <div className="vt-fbt__summary-head">
+                <p className="vt-fbt__summary-label">Your combo</p>
+                <p className="vt-fbt__summary-count">
+                  {selectedProducts.length} of {products.length} selected
+                </p>
+              </div>
+
+              {selectedProducts.length ? (
+                <ul className="vt-fbt__stack" aria-hidden="true">
+                  {selectedProducts.map((product) => (
+                    <li key={product.id}>
+                      {product.image ? (
+                        <Image src={product.image} alt="" fill sizes="44px" />
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              <p className="vt-fbt__summary-total-label">
+                Total for {countLabel(selectedProducts.length)}
               </p>
               <div className="vt-fbt__total">
                 <strong>{formatCurrency(total)}</strong>
@@ -177,7 +237,7 @@ export function FrequentlyBoughtTogether({
                   You save {formatCurrency(savings)} ({savingsPercentage}%) on MRP
                 </p>
               ) : (
-                <p className="vt-fbt__savings">
+                <p className="vt-fbt__savings is-muted">
                   Savings reflect current product prices.
                 </p>
               )}
@@ -189,7 +249,11 @@ export function FrequentlyBoughtTogether({
                 disabled={!selectedProducts.length || isAdding}
               >
                 <ShoppingCart size={17} aria-hidden="true" />
-                {isAdding ? "ADDING SELECTED..." : "ADD SELECTED TO CART"}
+                {isAdding
+                  ? "Adding to cart…"
+                  : selectedProducts.length
+                    ? `Add ${countLabel(selectedProducts.length)} to cart`
+                    : "Select items to add"}
               </button>
               {feedback ? (
                 <p

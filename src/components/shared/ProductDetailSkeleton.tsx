@@ -1,201 +1,202 @@
+/**
+ * Loading state for /product/[slug]. Mirrors the live PDP layout (gallery,
+ * purchase panel, weight cards, combo, description, reviews, recommendations)
+ * so the page doesn't jump when the real content streams in.
+ */
+
+function Bone({ className = "" }: { className?: string }) {
+  return <span className={`vt-skel-bone store-skeleton-shimmer ${className}`.trim()} />;
+}
+
+const range = (count: number) => Array.from({ length: count }, (_, index) => index);
+
 export function ProductDetailSkeleton() {
   return (
     <div
-      className="product-detail-skeleton-page"
+      className="vt-pdp-skel"
+      role="status"
       aria-busy="true"
       aria-live="polite"
       aria-label="Loading product"
     >
-      <div className="container product-page-shell product-detail-skeleton">
-        <div className="product-detail-skeleton__breadcrumbs">
-          <div className="store-skeleton-line store-skeleton-shimmer" />
-          <div className="store-skeleton-line store-skeleton-shimmer short" />
-          <div className="store-skeleton-line store-skeleton-shimmer medium" />
+      <div className="container">
+        <div className="vt-pdp-skel__crumbs" aria-hidden="true">
+          <Bone className="sw-3" />
+          <Bone className="sw-4" />
+          <Bone className="sw-12" />
         </div>
 
-        <div className="product-detail-skeleton__grid">
-          <div className="product-detail-skeleton__gallery">
-            <div className="product-detail-skeleton__main-image store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__thumbs">
-              {Array.from({ length: 4 }).map((_, index) => (
-                <div
-                  key={`product-thumb-${index}`}
-                  className="product-detail-skeleton__thumb store-skeleton-shimmer"
-                />
+        <div className="vt-pdp-skel__grid" aria-hidden="true">
+          {/* Gallery */}
+          <div className="vt-pdp-skel__gallery">
+            <Bone className="vt-pdp-skel__main" />
+            <div className="vt-pdp-skel__thumbs">
+              {range(4).map((index) => (
+                <Bone key={index} className="vt-pdp-skel__thumb" />
               ))}
             </div>
           </div>
 
-          <div className="product-detail-skeleton__content">
-            <div className="product-detail-skeleton__meta-row">
-              <div className="product-detail-skeleton__chips">
-                <div className="product-detail-skeleton__chip store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__chip store-skeleton-shimmer" />
-              </div>
-              <div className="product-detail-skeleton__share store-skeleton-shimmer" />
+          {/* Purchase panel */}
+          <div className="vt-pdp-skel__panel">
+            <div className="vt-pdp-skel__row is-between">
+              <Bone className="vt-pdp-skel__pill sw-5" />
+              <Bone className="vt-pdp-skel__pill vt-pdp-skel__pill--lg sw-6" />
             </div>
 
-            <div className="product-detail-skeleton__title">
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
+            <div className="vt-pdp-skel__title">
+              <Bone className="sw-full" />
+              <Bone className="sw-85" />
+              <Bone className="sw-55" />
             </div>
-            <div className="product-detail-skeleton__rating">
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
-            </div>
-            <div className="product-detail-skeleton__subtitle">
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
-            </div>
-            <div className="product-detail-skeleton__price-block">
-              <div className="product-detail-skeleton__price-row">
-                <div className="product-detail-skeleton__price store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__price-original store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__price-badge store-skeleton-shimmer" />
-              </div>
-              <div className="product-detail-skeleton__stock store-skeleton-shimmer" />
+            <Bone className="vt-pdp-skel__line sw-12" />
+
+            <div className="vt-pdp-skel__copy">
+              <Bone className="vt-pdp-skel__line sw-full" />
+              <Bone className="vt-pdp-skel__line sw-90" />
+              <Bone className="vt-pdp-skel__line sw-60" />
             </div>
 
-            <div className="product-detail-skeleton__offers" aria-hidden>
-              <div className="product-detail-skeleton__offers-head">
-                <div className="product-detail-skeleton__offers-heading store-skeleton-shimmer" />
-              </div>
-              <div className="product-detail-skeleton__offers-track">
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div
-                    key={`offer-card-${index}`}
-                    className="product-detail-skeleton__offer-card"
-                  >
-                    <div className="product-detail-skeleton__offer-icon store-skeleton-shimmer" />
-                    <div className="product-detail-skeleton__offer-name store-skeleton-shimmer" />
-                    <div className="product-detail-skeleton__offer-discount store-skeleton-shimmer" />
-                    <div className="product-detail-skeleton__offer-hint store-skeleton-shimmer" />
-                    <div className="product-detail-skeleton__offer-action store-skeleton-shimmer" />
+            <hr className="vt-pdp-skel__rule" />
+
+            <div className="vt-pdp-skel__row">
+              <Bone className="vt-pdp-skel__price" />
+              <Bone className="vt-pdp-skel__line sw-5" />
+              <Bone className="vt-pdp-skel__pill sw-5" />
+            </div>
+            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-6" />
+
+            <hr className="vt-pdp-skel__rule" />
+
+            <Bone className="vt-pdp-skel__heading" />
+            <div className="vt-pdp-skel__variants">
+              {range(4).map((index) => (
+                <div key={index} className="vt-pdp-skel__variant">
+                  <div className="vt-pdp-skel__row is-between">
+                    <Bone className="vt-pdp-skel__variant-title" />
+                    <Bone className="vt-pdp-skel__dot" />
                   </div>
-                ))}
-              </div>
-              <div className="product-detail-skeleton__offers-coupon store-skeleton-shimmer" />
+                  <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-60" />
+                  <Bone className="vt-pdp-skel__line sw-75" />
+                  <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-50" />
+                  <span className="vt-pdp-skel__variant-foot" />
+                </div>
+              ))}
             </div>
 
-            <div className="product-detail-skeleton__delivery">
-              <div className="product-detail-skeleton__delivery-heading store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__delivery-form">
-                <div className="product-detail-skeleton__delivery-input store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__delivery-button store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__delivery-button product-detail-skeleton__delivery-button--location store-skeleton-shimmer" />
-              </div>
-            </div>
-
-            <div className="product-detail-skeleton__options">
-              <div className="product-detail-skeleton__options-heading store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__option-label store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__option-values">
-                <div className="product-detail-skeleton__option-value store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__option-value store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__option-value store-skeleton-shimmer" />
+            <div className="vt-pdp-skel__delivery">
+              <Bone className="vt-pdp-skel__line sw-40" />
+              <div className="vt-pdp-skel__delivery-form">
+                <Bone className="vt-pdp-skel__field" />
+                <Bone className="vt-pdp-skel__button" />
+                <Bone className="vt-pdp-skel__button" />
               </div>
             </div>
 
-            <div className="product-detail-skeleton__actions">
-              <div className="product-detail-skeleton__qty-control store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__cta-bar">
-                <div className="product-detail-skeleton__cta store-skeleton-shimmer" />
-                <div className="product-detail-skeleton__cta store-skeleton-shimmer" />
-              </div>
+            <div className="vt-pdp-skel__actions">
+              <Bone className="vt-pdp-skel__qty" />
+              <Bone className="vt-pdp-skel__cta" />
+              <Bone className="vt-pdp-skel__cta" />
             </div>
 
-            <div className="product-detail-skeleton__coupon-banner store-skeleton-shimmer" />
-
-            <div className="product-detail-skeleton__trust">
-              <div className="product-detail-skeleton__trust-item store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__trust-item store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__trust-item store-skeleton-shimmer" />
-            </div>
-
-            <div className="product-detail-skeleton__variant-details">
-              <div className="product-detail-skeleton__variant-heading store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__copy store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__copy product-detail-skeleton__copy--short store-skeleton-shimmer" />
+            <div className="vt-pdp-skel__trust">
+              {range(3).map((index) => (
+                <div key={index} className="vt-pdp-skel__trust-item">
+                  <Bone className="vt-pdp-skel__dot" />
+                  <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-full" />
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="product-detail-skeleton__section product-detail-skeleton__section--description">
-          <div className="product-detail-skeleton__section-heading store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__copy store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__copy store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__copy product-detail-skeleton__copy--short store-skeleton-shimmer" />
-        </div>
-
-        <div className="product-detail-skeleton__section product-detail-skeleton__section--faq">
-          <div className="product-detail-skeleton__section-heading store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__section-copy store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__faq-row store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__faq-row store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__faq-row store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__faq-support">
-            <div className="product-detail-skeleton__faq-support-item store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__faq-support-item store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__faq-support-item store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__faq-support-action store-skeleton-shimmer" />
-          </div>
-        </div>
-
-        <div className="product-detail-skeleton__section product-detail-skeleton__section--reviews">
-          <div className="product-detail-skeleton__section-heading store-skeleton-shimmer" />
-          <div className="product-detail-skeleton__review-summary">
-            <div className="product-detail-skeleton__review-score store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__review-bars">
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
-              <div className="store-skeleton-shimmer" />
+        {/* Build your combo */}
+        <div className="vt-pdp-skel__combo" aria-hidden="true">
+          <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-8" />
+          <Bone className="vt-pdp-skel__section-title" />
+          <Bone className="vt-pdp-skel__line sw-30" />
+          <div className="vt-pdp-skel__combo-body">
+            <div className="vt-pdp-skel__combo-items">
+              {range(3).map((index) => (
+                <div key={index} className="vt-pdp-skel__tile">
+                  <Bone className="vt-pdp-skel__tile-media" />
+                  <div className="vt-pdp-skel__tile-info">
+                    <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-40" />
+                    <Bone className="vt-pdp-skel__line sw-full" />
+                    <Bone className="vt-pdp-skel__line sw-50" />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="vt-pdp-skel__summary">
+              <span className="vt-pdp-skel__summary-line sw-50" />
+              <span className="vt-pdp-skel__summary-line vt-pdp-skel__summary-line--lg sw-60" />
+              <span className="vt-pdp-skel__summary-line sw-75" />
+              <span className="vt-pdp-skel__summary-cta" />
             </div>
           </div>
-          <div className="product-detail-skeleton__review-card">
-            <div className="product-detail-skeleton__review-avatar store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__review-copy">
-              <div className="product-detail-skeleton__review-title store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__copy store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__copy product-detail-skeleton__copy--short store-skeleton-shimmer" />
-            </div>
+        </div>
+
+        {/* Description */}
+        <div className="vt-pdp-skel__section vt-pdp-skel__story" aria-hidden="true">
+          <div className="vt-pdp-skel__story-head">
+            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-60" />
+            <Bone className="vt-pdp-skel__section-title" />
+            <Bone className="vt-pdp-skel__section-title sw-75" />
           </div>
-          <div className="product-detail-skeleton__review-card">
-            <div className="product-detail-skeleton__review-avatar store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__review-copy">
-              <div className="product-detail-skeleton__review-title store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__copy store-skeleton-shimmer" />
-              <div className="product-detail-skeleton__copy product-detail-skeleton__copy--short store-skeleton-shimmer" />
+          <div className="vt-pdp-skel__copy">
+            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--lg sw-60" />
+            {range(5).map((index) => (
+              <Bone
+                key={index}
+                className={`vt-pdp-skel__line ${index === 4 ? "sw-55" : "sw-full"}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Reviews */}
+        <div className="vt-pdp-skel__section" aria-hidden="true">
+          <Bone className="vt-pdp-skel__section-title" />
+          <Bone className="vt-pdp-skel__line sw-30" />
+          <div className="vt-pdp-skel__reviews">
+            <div className="vt-pdp-skel__review-summary">
+              <Bone className="vt-pdp-skel__score" />
+              {range(5).map((index) => (
+                <Bone key={index} className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-full" />
+              ))}
+            </div>
+            <div className="vt-pdp-skel__review-list">
+              {range(3).map((index) => (
+                <div key={index} className="vt-pdp-skel__review">
+                  <div className="vt-pdp-skel__row is-between">
+                    <Bone className="vt-pdp-skel__line sw-12" />
+                    <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-6" />
+                  </div>
+                  <Bone className="vt-pdp-skel__line sw-8" />
+                  <Bone className="vt-pdp-skel__line sw-75" />
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      <section className="section home-section home-product-section product-detail-skeleton__recommendations">
+      {/* Recommendations */}
+      <section className="vt-pdp-skel__related" aria-hidden="true">
         <div className="container">
-          <header className="product-detail-skeleton__recommendations-heading">
-            <div className="product-detail-skeleton__recommendations-eyebrow store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__recommendations-title store-skeleton-shimmer" />
-            <div className="product-detail-skeleton__recommendations-divider store-skeleton-shimmer" />
-          </header>
-          <div className="home-skeleton__product-grid">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div
-                key={`recommended-product-${index}`}
-                className="home-skeleton__product-card"
-              >
-                <div className="home-skeleton__product-image store-skeleton-shimmer" />
-                <div className="home-skeleton__product-body">
-                  <div className="store-skeleton-line store-skeleton-shimmer short" />
-                  <div className="store-skeleton-line store-skeleton-shimmer" />
-                  <div className="store-skeleton-line store-skeleton-shimmer medium" />
-                  <div className="home-skeleton__product-meta">
-                    <div className="store-skeleton-line store-skeleton-shimmer short" />
-                    <div className="store-skeleton-line store-skeleton-shimmer short" />
-                  </div>
-                </div>
+          <div className="vt-pdp-skel__related-head">
+            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-8" />
+            <Bone className="vt-pdp-skel__section-title" />
+          </div>
+          <div className="vt-pdp-skel__cards">
+            {range(5).map((index) => (
+              <div key={index} className="vt-pdp-skel__card">
+                <Bone className="vt-pdp-skel__card-media" />
+                <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-40" />
+                <Bone className="vt-pdp-skel__line sw-full" />
+                <Bone className="vt-pdp-skel__line sw-60" />
+                <Bone className="vt-pdp-skel__line sw-40" />
               </div>
             ))}
           </div>

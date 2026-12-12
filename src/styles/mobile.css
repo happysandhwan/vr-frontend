@@ -2236,3 +2236,59 @@
     border-radius: 14px;
   }
 }
+
+/* ==========================================================================
+   Product page — phone polish
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* Quantity gets its own labelled row (Add to cart / Buy now live in the sticky bar). */
+  .vt-pdp .product-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    border: 1px solid var(--vt-line);
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .vt-pdp .product-action-row::before {
+    content: "Quantity";
+    color: var(--vt-ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .vt-pdp .product-trust-row > li {
+    font-size: 0.7rem;
+  }
+
+  /* Rating filters: one swipeable row instead of wrapping */
+  .vt-pdp .pdp-reviews__pills {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding: 0.15rem 16px 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vt-pdp .pdp-reviews__pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vt-pdp .pdp-reviews__pill {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .vt-pdp .pdp-reviews__more {
+    width: 100%;
+  }
+
+  /* Certificates: full-width tap targets */
+  .vt-pdp .vt-cert {
+    margin-top: 1rem;
+  }
+}

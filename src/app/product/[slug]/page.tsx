@@ -4,6 +4,10 @@ import { notFound, redirect } from "next/navigation";
 import ReviewSection from "@/components/product/ReviewSection";
 import ProductDetail from "@/components/product/ProductDetail";
 import { FrequentlyBoughtTogether } from "@/components/product/FrequentlyBoughtTogether";
+import {
+  normalizeProductCertificates,
+  SAMPLE_PRODUCT_CERTIFICATE,
+} from "@/components/product/productCertificate";
 import { ProductFaqSection } from "@/components/product/ProductFaqSection";
 import { ProductSection } from "@/components/sections/ProductSection";
 import {
@@ -173,6 +177,11 @@ export default async function ProductDetailPage({
     rating: averageRating,
     reviewCount: reviewList.length,
     availableCoupons,
+    // TODO(dev team): remove the sample fallback once products carry real
+    // certificate PDFs in the API `certificate` field.
+    certificates: normalizeProductCertificates(
+      product.certificate || SAMPLE_PRODUCT_CERTIFICATE,
+    ),
   };
 
   const faqItems =

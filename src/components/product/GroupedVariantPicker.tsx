@@ -12,10 +12,13 @@ type GroupedVariantPickerProps = {
   onSelectVariant: (variant: ProductVariantView) => void;
 };
 
-function formatCurrency(value: number): string {
+function formatCurrency(amount: number): string {
+  // Round away float noise (e.g. 110.00000000000001) before display.
+  const value = Math.round(amount * 100) / 100;
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(value);
 }
@@ -183,74 +186,76 @@ export default function GroupedVariantPicker({
                   {variantTag}
                 </span>
               ) : null}
-              {isSelected ? (
+
+              <span className="product-variant-group__top">
+                {primaryAttribute?.viewOption === "code" &&
+                primaryAttribute.code ? (
+                  <span
+                    className="product-variant-group__swatch"
+                    style={{ backgroundColor: primaryAttribute.code }}
+                    aria-hidden="true"
+                  />
+                ) : primaryAttribute?.viewOption === "image" &&
+                  primaryAttribute.image ? (
+                  <Image
+                    src={primaryAttribute.image}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="product-variant-group__image"
+                  />
+                ) : null}
+                <span className="product-variant-group__option-label">
+                  {title}
+                </span>
                 <span
                   className="product-variant-group__check"
                   aria-hidden="true"
                 >
-                  <Check size={13} strokeWidth={3} />
+                  <Check size={12} strokeWidth={3.25} />
                 </span>
-              ) : null}
-
-              {primaryAttribute?.viewOption === "code" &&
-              primaryAttribute.code ? (
-                <span
-                  className="product-variant-group__swatch"
-                  style={{ backgroundColor: primaryAttribute.code }}
-                  aria-hidden="true"
-                />
-              ) : primaryAttribute?.viewOption === "image" &&
-                primaryAttribute.image ? (
-                <Image
-                  src={primaryAttribute.image}
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="product-variant-group__image"
-                />
-              ) : null}
-              <span className="product-variant-group__option-label">
-                {title}
               </span>
+
               {details ? (
                 <span className="product-variant-group__option-detail">
                   {details}
                 </span>
               ) : null}
-              {offerLabel ? (
-                <span className="product-variant-group__offer">
-                  {offerLabel}
-                </span>
-              ) : null}
 
-              <span className="product-variant-group__option-prices">
-                {finalPrice !== null ? (
-                  <strong className="product-variant-group__option-price">
-                    {formatCurrency(finalPrice)}
-                  </strong>
+              <span className="product-variant-group__body">
+                {offerLabel ? (
+                  <span className="product-variant-group__offer">
+                    {offerLabel}
+                  </span>
                 ) : null}
-                {originalPrice !== null &&
-                finalPrice !== null &&
-                originalPrice > finalPrice ? (
-                  <del className="product-variant-group__option-strike">
-                    {formatCurrency(originalPrice)}
-                  </del>
+                <span className="product-variant-group__option-prices">
+                  {finalPrice !== null ? (
+                    <strong className="product-variant-group__option-price">
+                      {formatCurrency(finalPrice)}
+                    </strong>
+                  ) : null}
+                  {originalPrice !== null &&
+                  finalPrice !== null &&
+                  originalPrice > finalPrice ? (
+                    <del className="product-variant-group__option-strike">
+                      {formatCurrency(originalPrice)}
+                    </del>
+                  ) : null}
+                </span>
+                {unitPrice ? (
+                  <span className="product-variant-group__unit-price">
+                    {unitPrice}
+                  </span>
                 ) : null}
               </span>
 
-              {unitPrice ? (
-                <span className="product-variant-group__unit-price">
-                  {unitPrice}
-                </span>
-              ) : null}
-              {savings > 0 ? (
-                <span className="product-variant-group__saving">
-                  Save {formatCurrency(savings)}
-                </span>
-              ) : null}
               {variant.stock === 0 ? (
-                <span className="product-variant-group__stock">
+                <span className="product-variant-group__foot product-variant-group__stock">
                   Out of stock
+                </span>
+              ) : savings > 0 ? (
+                <span className="product-variant-group__foot product-variant-group__saving">
+                  Save {formatCurrency(savings)}
                 </span>
               ) : null}
               {bestOffer ? (

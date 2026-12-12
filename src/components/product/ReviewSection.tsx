@@ -30,6 +30,9 @@ type ReviewSectionProps = {
   reviews?: Review[];
 };
 
+/** Reviews shown before "Show all" — keeps the page short on phones. */
+const INITIAL_REVIEWS = 4;
+
 const STAR_FILTERS = [5, 4, 3, 2, 1] as const;
 type SortKey = "recent" | "high" | "low";
 
@@ -90,6 +93,7 @@ export default function ReviewSection({
   const [draftRating, setDraftRating] = useState(0);
   const [draftComment, setDraftComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const total = reviews.length;
   const average = useMemo(() => {
@@ -311,7 +315,10 @@ export default function ReviewSection({
             </p>
           ) : (
             <ul className="pdp-reviews__list">
-              {visibleReviews.map((review) => {
+              {(showAll
+                ? visibleReviews
+                : visibleReviews.slice(0, INITIAL_REVIEWS)
+              ).map((review) => {
                 const plain = stripHtml(review.comment);
                 const rating = Math.min(
                   5,
@@ -365,6 +372,20 @@ export default function ReviewSection({
               })}
             </ul>
           )}
+
+          {visibleReviews.length > INITIAL_REVIEWS ? (
+            <button
+              type="button"
+              className="pdp-reviews__more"
+              onClick={() => setShowAll((value) => !value)}
+              aria-expanded={showAll}
+            >
+              {showAll
+                ? "Show fewer reviews"
+                : `Show all ${visibleReviews.length} reviews`}
+              <ChevronDown size={16} aria-hidden />
+            </button>
+          ) : null}
         </div>
       </div>
     </section>
