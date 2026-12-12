@@ -103,6 +103,7 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
     pathname === "/products" ||
     pathname.startsWith("/category/");
   const isAccount = /^\/(profile|orders|addresses)(\/|$)/.test(pathname);
+  const isCart = isProtectedRoute(pathname);
 
   const focusSearch = () => {
     const input = document.getElementById("header-search-desktop") as HTMLInputElement | null;
@@ -144,7 +145,12 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
           <span className="vt-tabbar__label">Account</span>
         </button>
       )}
-      <Link href="/cart" className="vt-tabbar__item" aria-label={showBadge ? `Cart, ${cartCount} items` : "Cart"}>
+      <Link
+        href="/cart"
+        className={`vt-tabbar__item${isCart ? " is-active" : ""}`}
+        aria-current={isCart ? "page" : undefined}
+        aria-label={showBadge ? `Cart, ${cartCount} items` : "Cart"}
+      >
         <span className="vt-tabbar__icon">
           <ShoppingBag aria-hidden />
           {showBadge ? (
@@ -161,9 +167,8 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
 
 export function MobileAppChrome() {
   const pathname = usePathname() ?? "";
-  const isProtected = isProtectedRoute(pathname);
-  useHeaderScrollState(!isProtected);
+  useHeaderScrollState(true);
 
-  if (isProtected || PURCHASE_BAR_ROUTE.test(pathname)) return null;
+  if (PURCHASE_BAR_ROUTE.test(pathname)) return null;
   return <MobileBottomNavigation pathname={pathname} />;
 }

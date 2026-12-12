@@ -1,30 +1,12 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { isProtectedRoute } from "@/lib/protectedRoutes";
 
 /** Existing announcement copy. Add entries here to rotate more messages. */
 const MESSAGES = ["Everyday essentials, rooted in tradition."];
 
-/** Cart and checkout keep the original static bar, untouched. */
-
 const CRUISE_SPEED = 36; // px per second, leftwards
 const EASE_RATE = 3.2; // how quickly speed eases toward its target (per second)
-
-function StaticAnnouncementBar() {
-  return (
-    <div className="announcement-bar" role="region" aria-label="Announcement">
-      <div className="container">
-        <div className="announcement-bar-content">
-          <p className="announcement-bar-message">
-            Everyday essentials, rooted in tradition.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /** Eight-petal rangoli rosette used as the separator between messages. */
 function Rosette() {
@@ -294,8 +276,7 @@ function MarqueeAnnouncementBar() {
   );
 }
 
+/** The animated announcement bar, the same on every page. */
 export function AnnouncementBar() {
-  const pathname = usePathname() ?? "";
-  if (isProtectedRoute(pathname)) return <StaticAnnouncementBar />;
   return <MarqueeAnnouncementBar />;
 }

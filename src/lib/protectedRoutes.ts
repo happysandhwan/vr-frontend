@@ -1,7 +1,7 @@
 /**
- * Cart & checkout (the place-order flow). Shared site chrome keeps its
- * original behaviour on these routes: no bottom tab bar, a static
- * announcement bar, and the header menu only when categories are loaded.
+ * Cart & checkout (the place-order flow). The header keeps its original
+ * rule here (menu only when categories are loaded); the bottom tab bar
+ * highlights its Cart tab on these routes.
  */
 const PROTECTED_ROUTE = /^\/(cart|checkout)(\/|$)/;
 

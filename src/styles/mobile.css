@@ -4,9 +4,9 @@
    Desktop is untouched: every rule here sits inside a max-width media query,
    except the "hidden by default" rules for mobile-only elements.
 
-   Cart & checkout share the app header, drawer, footer and login sheet on
-   phones (visual only). They never get the bottom tab bar, and their own
-   restyle is scoped to .place-order-flow at the end of this file. Pricing,
+   Cart & checkout share the app header, drawer, tab bar, footer and login
+   sheet on phones (visual only). Their own restyle is scoped to
+   .place-order-flow at the end of this file. Pricing,
    cart and payment logic are never touched from here.
 
    Design system (phones):
