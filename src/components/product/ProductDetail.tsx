@@ -3,15 +3,23 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  LocateFixed,
   MapPin,
+  Minus,
+  Plus,
   RefreshCw,
   Repeat2,
   Share2,
   ShieldCheck,
-  ShoppingCart,
+  ShoppingBag,
   Sparkles,
   Star,
-  Zap,
+  Truck,
+  XCircle,
 } from "lucide-react";
 import ProductImageGallery from "@/components/product/ProductImageGallery";
 import GroupedVariantPicker from "@/components/product/GroupedVariantPicker";
@@ -559,81 +567,108 @@ export default function ProductDetail({
           />
         )}
 
-        <section className="product-delivery-check" aria-label="Delivery availability">
-          <h2 className="product-delivery-check__title">Delivery availability</h2>
-
-          <div className="product-delivery-check__form">
-            <input
-              type="text"
-              inputMode="numeric"
-              maxLength={6}
-              placeholder="Enter 6-digit PIN code"
-              value={pincode}
-              onChange={(event) => setPincode(event.target.value.replace(/\D/g, "").slice(0, 6))}
-              aria-label="PIN code"
-              className="product-delivery-check__input"
-            />
-            <button
-              type="button"
-              disabled={deliveryMode === "loading"}
-              onClick={() => void checkDelivery()}
-              className="product-delivery-check__submit"
-            >
-              {deliveryMode === "loading" ? "Checking..." : "Check Delivery"}
-            </button>
+        <section className="vt-deliver" aria-labelledby="vt-deliver-title">
+          <div className="vt-deliver__head">
+            <h2 className="vt-deliver__title" id="vt-deliver-title">
+              <Truck size={17} aria-hidden="true" />
+              Check delivery
+            </h2>
             <button
               type="button"
               disabled={locationLoading}
               onClick={() => void handleUseMyLocation()}
-              className="product-delivery-check__location"
+              className="vt-deliver__locate"
             >
-              <MapPin size={16} aria-hidden="true" />
-              <span>{locationLoading ? "Locating..." : "Use My Location"}</span>
+              <LocateFixed size={14} aria-hidden="true" />
+              <span>{locationLoading ? "Locating…" : "Use my location"}</span>
             </button>
           </div>
 
-          {deliveryMode !== "idle" && (
-            <div
+          <form
+            className="vt-deliver__field"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (deliveryMode !== "loading") void checkDelivery();
+            }}
+          >
+            <MapPin size={17} className="vt-deliver__pin" aria-hidden="true" />
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              maxLength={6}
+              placeholder="Enter PIN code"
+              value={pincode}
+              onChange={(event) => setPincode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+              aria-label="PIN code"
+              className="vt-deliver__input"
+            />
+            <button
+              type="submit"
+              disabled={deliveryMode === "loading"}
+              className="vt-deliver__check"
+            >
+              {deliveryMode === "loading" ? "Checking…" : "Check"}
+            </button>
+          </form>
+
+          {/* The result card already says it all; keep the line for progress/errors. */}
+          {deliveryMode === "loading" ? (
+            <p role="status" aria-live="polite" className="vt-deliver__message is-loading">
+              <Loader2 size={15} className="vt-deliver__spinner" aria-hidden="true" />
+              Checking delivery for {pincode}…
+            </p>
+          ) : deliveryMessage && (deliveryMode === "error" || !deliveryStatus) ? (
+            <p
               role="status"
               aria-live="polite"
-              className={`product-delivery-check__message${deliveryMode === "error" ? " is-error" : ""}`}
+              className={`vt-deliver__message${deliveryMode === "error" ? " is-error" : ""}`}
             >
+              {deliveryMode === "error" ? <AlertCircle size={15} aria-hidden="true" /> : null}
               {deliveryMessage}
-            </div>
-          )}
+            </p>
+          ) : null}
 
           {deliveryStatus && (
-            <div className="product-delivery-check__summary">
-              <div className="product-delivery-check__result">
-                {deliveryStatus.serviceable ? "✓ Delivery available to this PIN code" : "✕ Delivery unavailable for this PIN code"}
-              </div>
-              <div className="product-delivery-check__detail">
-                Pre-paid shipping: <strong>{deliveryStatus.freeShipping ? "Free" : formatInr(deliveryStatus.shippingFee)}</strong>
-              </div>
-              {deliveryStatus.codAvailable && (
-                <div className="product-delivery-check__detail">
-                  COD shipping: <strong>
-                    {deliveryStatus.codShippingFee !== undefined
-                      ? formatInr(deliveryStatus.codShippingFee)
-                      : deliveryStatus.codShippingError || "Checking…"}
-                  </strong>
+            <div
+              className={`vt-deliver__result${deliveryStatus.serviceable ? " is-ok" : " is-no"}`}
+            >
+              <p className="vt-deliver__verdict">
+                {deliveryStatus.serviceable ? (
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                ) : (
+                  <XCircle size={16} aria-hidden="true" />
+                )}
+                {deliveryStatus.serviceable
+                  ? "Delivery available to this PIN code"
+                  : "Delivery unavailable for this PIN code"}
+              </p>
+              <dl className="vt-deliver__facts">
+                {deliveryStatus.estimatedDeliveryDate && (
+                  <div>
+                    <dt>Estimated delivery</dt>
+                    <dd>{deliveryStatus.estimatedDeliveryDate}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Pre-paid shipping</dt>
+                  <dd>{deliveryStatus.freeShipping ? "Free" : formatInr(deliveryStatus.shippingFee)}</dd>
                 </div>
-              )}
-              {!deliveryStatus.codAvailable && (
-                <div className="product-delivery-check__detail">
-                  COD: <strong>Not available</strong>
+                <div>
+                  <dt>Cash on delivery</dt>
+                  <dd>{deliveryStatus.codAvailable ? "Available" : "Not available"}</dd>
                 </div>
-              )}
-              {deliveryStatus.codAvailable && (
-                <div className="product-delivery-check__detail">
-                  COD: <strong>Available</strong>
-                </div>
-              )}
-              {deliveryStatus.estimatedDeliveryDate && (
-                <div className="product-delivery-check__detail">
-                  Estimated delivery: <strong>{deliveryStatus.estimatedDeliveryDate}</strong>
-                </div>
-              )}
+                {deliveryStatus.codAvailable && (
+                  <div>
+                    <dt>COD shipping</dt>
+                    <dd>
+                      {deliveryStatus.codShippingFee !== undefined
+                        ? formatInr(deliveryStatus.codShippingFee)
+                        : deliveryStatus.codShippingError || "Checking…"}
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </div>
           )}
         </section>
@@ -647,7 +682,7 @@ export default function ProductDetail({
               className="product-quantity-button"
               aria-label="Decrease quantity"
             >
-              −
+              <Minus size={16} strokeWidth={2.25} aria-hidden="true" />
             </button>
             <input
               type="number"
@@ -671,7 +706,7 @@ export default function ProductDetail({
               className="product-quantity-button"
               aria-label="Increase quantity"
             >
-              +
+              <Plus size={16} strokeWidth={2.25} aria-hidden="true" />
             </button>
           </div>
 
@@ -683,7 +718,7 @@ export default function ProductDetail({
               disabled={!inStock || !selectedVariant || isAdding}
               onClick={handleAddToCart}
             >
-              <ShoppingCart size={18} aria-hidden="true" />
+              <ShoppingBag size={18} strokeWidth={1.9} aria-hidden="true" />
               {isAdding ? "Adding…" : addedFlash ? "Added to Cart" : inStock ? "Add to Cart" : "Unavailable"}
             </button>
             <button
@@ -692,8 +727,8 @@ export default function ProductDetail({
               disabled={!inStock || !selectedVariant || isAdding}
               onClick={handleBuyNow}
             >
-              <Zap size={18} aria-hidden="true" />
               Buy Now
+              <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
         </div>

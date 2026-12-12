@@ -1700,26 +1700,6 @@
     scroll-snap-align: start;
   }
 
-  /* Delivery check: full-width PIN field, two equal actions beneath. */
-  .vt-pdp .product-delivery-check__form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  .vt-pdp .product-delivery-check__input {
-    grid-column: 1 / -1;
-  }
-
-  .vt-pdp .product-delivery-check__submit,
-  .vt-pdp .product-delivery-check__location {
-    grid-column: auto;
-    justify-self: stretch;
-    min-width: 0;
-    padding-inline: 0.6rem;
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
-
   /* Trust row: three even columns, icon above a centred label. */
   .vt-pdp .product-trust-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2241,25 +2221,6 @@
    Product page — phone polish
    ========================================================================== */
 @media (max-width: 767px) {
-  /* Quantity gets its own labelled row (Add to cart / Buy now live in the sticky bar). */
-  .vt-pdp .product-action-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.6rem 0.6rem 0.6rem 1rem;
-    border: 1px solid var(--vt-line);
-    border-radius: 16px;
-    background: #fff;
-  }
-
-  .vt-pdp .product-action-row::before {
-    content: "Quantity";
-    color: var(--vt-ink);
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-
   .vt-pdp .product-trust-row > li {
     font-size: 0.7rem;
   }
