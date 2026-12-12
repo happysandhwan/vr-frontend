@@ -3,22 +3,9 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import type { FooterLinkItem, FooterSection } from "@/services/footerService";
 
-export interface FooterMenuLinkItem {
-  id: number;
-  label: string;
-  url: string;
-  position: number;
-}
-
-export interface FooterMenuSectionData {
-  id: number;
-  title: string;
-  position: number;
-  items: FooterMenuLinkItem[];
-}
-
-function FooterLink({ item }: { item: FooterMenuLinkItem }) {
+function FooterLink({ item }: { item: FooterLinkItem }) {
   const href = item.url.trim();
   const isExternal = /^(https?:|mailto:|tel:)/i.test(href);
 
@@ -46,7 +33,7 @@ function FooterLink({ item }: { item: FooterMenuLinkItem }) {
  * Footer link group. On phones the heading becomes an accordion toggle
  * (mobile.css); on tablet/desktop it renders as the original open list.
  */
-export function FooterMenuSection({ section }: { section: FooterMenuSectionData }) {
+export function FooterMenuSection({ section }: { section: FooterSection }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 

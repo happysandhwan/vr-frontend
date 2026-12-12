@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Shared announcement marquee used throughout the application. Motion is
-   driven by components/header/AnnouncementBar.tsx; this file is the visual
-   layer.
+   Announcement marquee (every page). Messages load in
+   components/header/AnnouncementBar.tsx; motion is driven by
+   components/header/AnnouncementBarMarquee.tsx; this file is the visual layer.
    ========================================================================== */
 
 .vt-announce {

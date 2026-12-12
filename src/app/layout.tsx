@@ -7,8 +7,8 @@ import { Suspense } from "react";
 import { StoreProvider } from "@/services/redux/provider";
 import { WebsiteProgressBar } from "@/components/shared/WebsiteProgressBar";
 import AuthModals from "@/components/auth/AuthModals";
-import { WebsiteFooter } from "@/components/footer/WebsiteFooter";
-import { WebsiteHeader } from "@/components/header/WebsiteHeader";
+import { Footer } from "@/components/footer/Footer";
+import { Header } from "@/components/header/Header";
 import { MobileAppChrome } from "@/components/mobile/MobileAppChrome";
 import { CartHydrator } from "@/components/cart/CartHydrator";
 import { ToastContainer } from "react-toastify";
@@ -96,11 +96,11 @@ export default function RootLayout({
           <CartHydrator />
           <AuthModals />
           <Suspense fallback={null}>
-            <WebsiteHeader />
+            <Header />
           </Suspense>
           <main className="flex-1">{children}</main>
           <Suspense fallback={null}>
-            <WebsiteFooter />
+            <Footer />
           </Suspense>
           <MobileAppChrome />
           <ToastContainer

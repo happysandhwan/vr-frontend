@@ -8,9 +8,8 @@ import { useAppDispatch, useAppSelector } from "@/services/redux/hooks";
 import { setAuthModalOpen } from "@/services/redux/slices/modalSlice";
 import { useUserAuth } from "@/services/useUserAuth";
 import { useHydrated } from "./useHydrated";
+import { isProtectedRoute } from "@/lib/protectedRoutes";
 
-/** Cart and checkout stay exactly as they are: no mobile chrome there. */
-export const PROTECTED_ROUTE = /^\/(cart|checkout)(\/|$)/;
 /** Product pages have their own sticky purchase bar instead of the tab bar. */
 const PURCHASE_BAR_ROUTE = /^\/product\//;
 
@@ -104,6 +103,7 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
     pathname === "/products" ||
     pathname.startsWith("/category/");
   const isAccount = /^\/(profile|orders|addresses)(\/|$)/.test(pathname);
+  const isCart = isProtectedRoute(pathname);
 
   const focusSearch = () => {
     const input = document.getElementById("header-search-desktop") as HTMLInputElement | null;
@@ -145,7 +145,12 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
           <span className="vt-tabbar__label">Account</span>
         </button>
       )}
-      <Link href="/cart" className="vt-tabbar__item" aria-label={showBadge ? `Cart, ${cartCount} items` : "Cart"}>
+      <Link
+        href="/cart"
+        className={`vt-tabbar__item${isCart ? " is-active" : ""}`}
+        aria-current={isCart ? "page" : undefined}
+        aria-label={showBadge ? `Cart, ${cartCount} items` : "Cart"}
+      >
         <span className="vt-tabbar__icon">
           <ShoppingBag aria-hidden />
           {showBadge ? (
@@ -162,9 +167,8 @@ function MobileBottomNavigation({ pathname }: { pathname: string }) {
 
 export function MobileAppChrome() {
   const pathname = usePathname() ?? "";
-  const isProtected = PROTECTED_ROUTE.test(pathname);
-  useHeaderScrollState(!isProtected);
+  useHeaderScrollState(true);
 
-  if (isProtected || PURCHASE_BAR_ROUTE.test(pathname)) return null;
+  if (PURCHASE_BAR_ROUTE.test(pathname)) return null;
   return <MobileBottomNavigation pathname={pathname} />;
 }
