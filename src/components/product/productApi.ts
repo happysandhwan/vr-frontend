@@ -37,6 +37,7 @@ export type ProductVariantView = {
   id: number;
   slug?: string | null;
   name: string;
+  productVariantTags: string | null;
   price: number | null;
   stock: number | null;
   sku: string | null;
@@ -252,6 +253,7 @@ export function normalizeVariants(
     id: number;
     slug?: string | null;
     name: string;
+    productVariantTags?: string | null;
     price?: string | number | null;
     stock?: string | number | null;
     sku?: string | null;
@@ -311,6 +313,7 @@ export function normalizeVariants(
       id: variant.id,
       slug: variant.slug || null,
       name: variant.name,
+      productVariantTags: variant.productVariantTags?.trim() || null,
       price: toNumber(variant.price),
       stock: toNumber(variant.stock),
       sku: variant.sku || null,

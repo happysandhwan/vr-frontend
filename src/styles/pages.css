@@ -674,6 +674,184 @@
 }
 
 /* Variants */
+.vt-pdp .product-variant-offer-picker {
+  margin: 0.9rem 0 1.25rem;
+}
+
+.vt-pdp .product-variant-offer-picker .product-variation-head {
+  margin-bottom: 0.45rem;
+}
+
+.vt-pdp .product-variant-group__selected {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.65rem;
+  color: var(--vt-forest);
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.vt-pdp .product-variant-group__selected strong {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--vt-line);
+  border-radius: 999px;
+  background: var(--vt-paper);
+  color: var(--vt-gold-ink);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+
+.vt-pdp .product-variant-group-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+}
+
+.vt-pdp .product-variant-group__option {
+  position: relative;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-height: 150px;
+  padding: 1.3rem 0.8rem 0.75rem;
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+  color: var(--vt-ink);
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vt-pdp .product-variant-group__option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--vt-gold);
+  box-shadow: 0 10px 24px -18px rgba(16, 44, 27, 0.6);
+}
+
+.vt-pdp .product-variant-group__option.is-selected {
+  border: 2px solid var(--vt-forest);
+  background: linear-gradient(180deg, var(--vt-card), #fff5c9);
+  box-shadow: 0 12px 24px -18px rgba(16, 44, 27, 0.65);
+}
+
+.vt-pdp .product-variant-group__option.is-out-of-stock {
+  opacity: 0.65;
+}
+
+.vt-pdp .product-variant-group__badge {
+  position: absolute;
+  top: -0.55rem;
+  left: 0.75rem;
+  max-width: calc(100% - 1.5rem);
+  overflow: hidden;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: #805400;
+  color: var(--vt-ivory);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-pdp .product-variant-group__offer {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 0.12rem;
+  padding: 0.24rem 0.5rem;
+  border-radius: 0.35rem;
+  background: var(--vt-forest);
+  color: var(--vt-ivory);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.vt-pdp .product-variant-group__check {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--vt-forest);
+  color: var(--vt-ivory);
+}
+
+.vt-pdp .product-variant-group__option-label {
+  padding-right: 1.3rem;
+  color: var(--vt-ink);
+  font-family: var(--font-interface);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vt-pdp .product-variant-group__swatch,
+.vt-pdp .product-variant-group__image {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.1rem;
+  border: 1px solid var(--vt-line);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.vt-pdp .product-variant-group__option-detail {
+  color: var(--vt-muted);
+  font-size: 0.74rem;
+}
+
+.vt-pdp .product-variant-group__option-prices {
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.28rem;
+}
+
+.vt-pdp .product-variant-group__option-price {
+  color: var(--vt-ink);
+  font-size: 0.94rem;
+}
+
+.vt-pdp .product-variant-group__option-strike {
+  color: var(--vt-muted);
+  font-size: 0.7rem;
+}
+
+.vt-pdp .product-variant-group__unit-price {
+  padding: 0.27rem 0.48rem;
+  border-radius: 999px;
+  background: #fff1bd;
+  color: var(--vt-gold-ink);
+  font-size: 0.66rem;
+  font-weight: 750;
+}
+
+.vt-pdp .product-variant-group__saving {
+  color: #b42318;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.vt-pdp .product-variant-group__stock {
+  color: var(--vt-kumkum);
+  font-size: 0.65rem;
+  font-weight: 650;
+}
+
 .vt-pdp .product-variation-option {
   border: 1.5px solid var(--vt-line-strong);
   border-radius: 999px;

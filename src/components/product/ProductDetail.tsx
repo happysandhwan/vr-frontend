@@ -16,7 +16,6 @@ import {
 import ProductImageGallery from "@/components/product/ProductImageGallery";
 import GroupedVariantPicker from "@/components/product/GroupedVariantPicker";
 import ProductPriceBlock from "@/components/product/ProductPriceBlock";
-import { ProductOffersSection } from "@/components/product/ProductOffersSection";
 import { ProductCouponBanner } from "@/components/product/ProductCouponBanner";
 import type { ProductVariantView } from "@/components/product/productApi";
 import type { WebsiteCoupon } from "@/services/couponService";
@@ -546,10 +545,12 @@ export default function ProductDetail({
           />
         )}
 
-        {selectedVariant && (
-          <ProductOffersSection
-            pricing={selectedVariant.pricing}
-            coupons={product.availableCoupons ?? []}
+        {showVariantPicker && (
+          <GroupedVariantPicker
+            variants={product.variants}
+            attributeGroups={attributeGroups}
+            selectedVariantId={selectedVariantId}
+            onSelectVariant={handleVariantSelect}
           />
         )}
 
@@ -631,15 +632,6 @@ export default function ProductDetail({
             </div>
           )}
         </section>
-
-        {showVariantPicker && (
-          <GroupedVariantPicker
-            variants={product.variants}
-            attributeGroups={attributeGroups}
-            selectedVariantId={selectedVariantId}
-            onSelectVariant={handleVariantSelect}
-          />
-        )}
 
         <div className="product-action-row">
           <div className="product-quantity-stepper" aria-label="Quantity">
