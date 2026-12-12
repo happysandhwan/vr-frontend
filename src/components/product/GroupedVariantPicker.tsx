@@ -1,124 +1,104 @@
 "use client";
 
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import type { ProductVariantView } from "@/components/product/productApi";
-import {
-  buildAttributeGroups,
-  canSelectAttributeOption,
-  resolveAttributeSelections,
-  resolveVariantForSelection,
-  selectionsFromVariant,
-  splitAttributeGroups,
-  type AttributeSelectionGroup,
-  type VariantAttributeOption,
-} from "@/components/product/productVariantUtils";
+import { buildAttributeGroups } from "@/components/product/productVariantUtils";
 
 type GroupedVariantPickerProps = {
   variants: ProductVariantView[];
-  attributeGroups: AttributeSelectionGroup[];
+  attributeGroups: ReturnType<typeof buildAttributeGroups>;
   selectedVariantId: number | null;
   onSelectVariant: (variant: ProductVariantView) => void;
 };
 
-function AttributeRowHead({
-  name,
-  selectedValue,
-}: {
-  name: string;
-  selectedValue?: string;
-}) {
+function formatCurrency(value: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+function getBestOffer(variant: ProductVariantView) {
   return (
-    <div className="product-variant-attribute-row__head">
-      <span className="product-variation-label">Selected {name}</span>
-      {selectedValue && (
-        <span className="product-variation-selected">{selectedValue}</span>
-      )}
-    </div>
+    variant.pricing.appliedOffer ??
+    variant.pricing.availableOffers.find((offer) => offer.isApplied) ??
+    null
   );
 }
 
-function PrimaryAttributeOption({
-  option,
-  isSelected,
-  isDisabled,
-  onSelect,
-}: {
-  option: VariantAttributeOption;
-  isSelected: boolean;
-  isDisabled: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      disabled={isDisabled}
-      aria-pressed={isSelected}
-      aria-label={option.label}
-      title={option.label}
-      className={[
-        "product-variation-option",
-        "product-variation-option--visual",
-        "product-variant-primary-option",
-        isSelected ? "is-selected" : "",
-        isDisabled ? "is-disabled" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {option.viewOption === "code" && option.code ? (
-        <span
-          className="product-variation-option__swatch product-variant-primary-swatch"
-          style={{ backgroundColor: option.code }}
-          aria-hidden="true"
-        />
-      ) : option.viewOption === "image" && option.image ? (
-        <span className="product-variation-option__image-wrap product-variant-primary-image-wrap">
-          <Image
-            src={option.image}
-            alt={option.label}
-            width={40}
-            height={40}
-            className="product-variation-option__image"
-          />
-        </span>
-      ) : (
-        <span className="product-variation-option__label">{option.label}</span>
-      )}
-    </button>
-  );
+function getOfferLabel(variant: ProductVariantView): string | null {
+  const offer = getBestOffer(variant);
+  if (!offer) return null;
+
+  const type = offer.discountType.toLowerCase();
+  if (type === "percentage" || type === "percent") {
+    const percentage = Math.round(Number(offer.discountValue) || 0);
+    if (percentage > 0) return `FLAT ${percentage}% OFF`;
+  }
+
+  const savings =
+    variant.pricing.totalDiscount || Number(offer.discountValue) || 0;
+  return savings > 0 ? `FLAT ${formatCurrency(savings)} OFF` : "SPECIAL OFFER";
 }
 
-function SecondaryAttributeOption({
-  option,
-  isSelected,
-  isDisabled,
-  onSelect,
-}: {
-  option: VariantAttributeOption;
-  isSelected: boolean;
-  isDisabled: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      disabled={isDisabled}
-      aria-pressed={isSelected}
-      aria-label={option.label}
-      className={[
-        "product-variation-option",
-        isSelected ? "is-selected" : "",
-        isDisabled ? "is-disabled" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <span className="product-variation-option__label">{option.label}</span>
-    </button>
+function getUnitPrice(
+  variant: ProductVariantView,
+  price: number | null,
+): string | null {
+  if (price === null || price <= 0) return null;
+
+  const packageLabel = [
+    variant.name,
+    ...variant.variantAttributes.map((attribute) => attribute.value),
+  ].join(" ");
+  const match = packageLabel.match(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/i);
+
+  let quantity: number;
+  let unit: "g" | "ml";
+  if (match) {
+    quantity = Number(match[1]);
+    const matchedUnit = match[2].toLowerCase();
+    if (matchedUnit === "kg") {
+      quantity *= 1000;
+      unit = "g";
+    } else if (matchedUnit === "l") {
+      quantity *= 1000;
+      unit = "ml";
+    } else {
+      unit = matchedUnit === "g" ? "g" : "ml";
+    }
+  } else if (variant.packageWeightGrams && variant.packageWeightGrams > 0) {
+    quantity = variant.packageWeightGrams;
+    unit = "g";
+  } else {
+    return null;
+  }
+
+  return quantity > 0
+    ? `${formatCurrency((price / quantity) * 100)} / 100 ${unit}`
+    : null;
+}
+
+function getVariantLabels(
+  variant: ProductVariantView,
+  primaryAttributeId: number | undefined,
+) {
+  const primaryAttribute = variant.variantAttributes.find(
+    (attribute) => attribute.attributeId === primaryAttributeId,
   );
+  const title = primaryAttribute?.value || variant.name;
+  const details = variant.variantAttributes
+    .filter((attribute) => attribute.attributeId !== primaryAttributeId)
+    .map((attribute) => attribute.value)
+    .filter(Boolean);
+
+  if (!details.length && variant.name !== title) {
+    details.push(variant.name);
+  }
+
+  return { title, details: details.join(" · "), primaryAttribute };
 }
 
 export default function GroupedVariantPicker({
@@ -128,113 +108,160 @@ export default function GroupedVariantPicker({
   onSelectVariant,
 }: GroupedVariantPickerProps) {
   const groups =
-    attributeGroups.length > 0 ? attributeGroups : buildAttributeGroups(variants);
-  const { primaryGroups, secondaryGroups } = splitAttributeGroups(groups);
+    attributeGroups.length > 0
+      ? attributeGroups
+      : buildAttributeGroups(variants);
+  if (!groups.length) return null;
 
+  const primaryGroup = groups[0];
   const selectedVariant =
-    variants.find((variant) => variant.id === selectedVariantId) ?? variants[0] ?? null;
-  const selections = selectionsFromVariant(selectedVariant);
-
-  const isOptionCompatible = (
-    group: AttributeSelectionGroup,
-    option: VariantAttributeOption
-  ) => canSelectAttributeOption(variants, groups, selections, group, option);
-
-  if (groups.length === 0) {
-    return null;
-  }
-
-  const applySelection = (group: AttributeSelectionGroup, value: string) => {
-    const nextSelections = resolveAttributeSelections(
-      variants,
-      groups,
-      {
-        ...selections,
-        [group.attributeId]: value,
-      },
-      group.attributeId
-    );
-
-    const matchedVariant = resolveVariantForSelection(variants, groups, nextSelections);
-    if (matchedVariant) {
-      onSelectVariant(matchedVariant);
-    }
-  };
-
-  const renderSecondaryGroup = (group: AttributeSelectionGroup) => {
-    const selectedValue = selections[group.attributeId];
-
-    return (
-      <div key={group.attributeId} className="product-variant-secondary-row">
-        <AttributeRowHead name={group.name} selectedValue={selectedValue} />
-
-        <div className="product-inline-variant-row__options">
-          {group.options.map((option) => {
-            const isSelected = selectedValue === option.value;
-            const isDisabled = !isOptionCompatible(group, option);
-
-            return (
-              <SecondaryAttributeOption
-                key={`${group.attributeId}-${option.value}`}
-                option={option}
-                isSelected={isSelected}
-                isDisabled={isDisabled}
-                onSelect={() => {
-                  if (!isDisabled) applySelection(group, option.value);
-                }}
-              />
-            );
-          })}
-        </div>
-      </div>
-    );
-  };
+    variants.find((variant) => variant.id === selectedVariantId) ??
+    variants[0] ??
+    null;
+  const selectedValue = selectedVariant?.variantAttributes.find(
+    (attribute) => attribute.attributeId === primaryGroup.attributeId,
+  )?.value;
 
   return (
-    <div className="product-grouped-variants product-inline-variants">
+    <section className="product-grouped-variants product-variant-offer-picker">
       <div className="product-variation-head">
-        <Sparkles size={15} color="var(--vr-forest)" />
-        <h3 className="product-variation-title">Choose Options</h3>
+        <Sparkles size={15} aria-hidden="true" />
+        <h3 className="product-variation-title">
+          {primaryGroup.name
+            ? `Choose your ${primaryGroup.name}`
+            : "Choose Options"}
+        </h3>
       </div>
 
-      {primaryGroups.length > 0 && (
-        <div className="product-variant-primary-section">
-          {primaryGroups.map((group) => {
-            const selectedValue = selections[group.attributeId];
-
-            return (
-              <div key={group.attributeId} className="product-variant-primary-row">
-                <AttributeRowHead name={group.name} selectedValue={selectedValue} />
-
-                <div className="product-variant-primary-options">
-                  {group.options.map((option) => {
-                    const isSelected = selectedValue === option.value;
-                    const isDisabled = !isOptionCompatible(group, option);
-
-                    return (
-                      <PrimaryAttributeOption
-                        key={`${group.attributeId}-${option.value}`}
-                        option={option}
-                        isSelected={isSelected}
-                        isDisabled={isDisabled}
-                        onSelect={() => {
-                          if (!isDisabled) applySelection(group, option.value);
-                        }}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
+      {selectedValue ? (
+        <div className="product-variant-group__selected">
+          <span>Selected {primaryGroup.name}</span>
+          <strong>{selectedValue}</strong>
         </div>
-      )}
+      ) : null}
 
-      {secondaryGroups.length > 0 && (
-        <div className="product-variant-secondary-section">
-          {secondaryGroups.map((group) => renderSecondaryGroup(group))}
-        </div>
-      )}
-    </div>
+      <div className="product-variant-group-list">
+        {variants.map((variant) => {
+          const isSelected = variant.id === selectedVariantId;
+          const bestOffer = getBestOffer(variant);
+          const offerLabel = getOfferLabel(variant);
+          const finalPrice =
+            variant.pricing.finalPrice ??
+            variant.pricing.sellingPrice ??
+            variant.price;
+          const originalPrice = variant.pricing.sellingPrice;
+          const savings =
+            variant.pricing.totalDiscount > 0
+              ? variant.pricing.totalDiscount
+              : originalPrice !== null && finalPrice !== null
+                ? Math.max(0, originalPrice - finalPrice)
+                : 0;
+          const { title, details, primaryAttribute } = getVariantLabels(
+            variant,
+            primaryGroup.attributeId,
+          );
+          const variantTag = variant.productVariantTags?.trim() || null;
+          const unitPrice = getUnitPrice(variant, finalPrice);
+
+          return (
+            <button
+              key={variant.id}
+              type="button"
+              className={[
+                "product-variant-group__option",
+                isSelected ? "is-selected" : "",
+                variant.stock === 0 ? "is-out-of-stock" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onClick={() => onSelectVariant(variant)}
+              aria-pressed={isSelected}
+              title={bestOffer?.offerName}
+            >
+              {variantTag ? (
+                <span className="product-variant-group__badge">
+                  {variantTag}
+                </span>
+              ) : null}
+              {isSelected ? (
+                <span
+                  className="product-variant-group__check"
+                  aria-hidden="true"
+                >
+                  <Check size={13} strokeWidth={3} />
+                </span>
+              ) : null}
+
+              {primaryAttribute?.viewOption === "code" &&
+              primaryAttribute.code ? (
+                <span
+                  className="product-variant-group__swatch"
+                  style={{ backgroundColor: primaryAttribute.code }}
+                  aria-hidden="true"
+                />
+              ) : primaryAttribute?.viewOption === "image" &&
+                primaryAttribute.image ? (
+                <Image
+                  src={primaryAttribute.image}
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="product-variant-group__image"
+                />
+              ) : null}
+              <span className="product-variant-group__option-label">
+                {title}
+              </span>
+              {details ? (
+                <span className="product-variant-group__option-detail">
+                  {details}
+                </span>
+              ) : null}
+              {offerLabel ? (
+                <span className="product-variant-group__offer">
+                  {offerLabel}
+                </span>
+              ) : null}
+
+              <span className="product-variant-group__option-prices">
+                {finalPrice !== null ? (
+                  <strong className="product-variant-group__option-price">
+                    {formatCurrency(finalPrice)}
+                  </strong>
+                ) : null}
+                {originalPrice !== null &&
+                finalPrice !== null &&
+                originalPrice > finalPrice ? (
+                  <del className="product-variant-group__option-strike">
+                    {formatCurrency(originalPrice)}
+                  </del>
+                ) : null}
+              </span>
+
+              {unitPrice ? (
+                <span className="product-variant-group__unit-price">
+                  {unitPrice}
+                </span>
+              ) : null}
+              {savings > 0 ? (
+                <span className="product-variant-group__saving">
+                  Save {formatCurrency(savings)}
+                </span>
+              ) : null}
+              {variant.stock === 0 ? (
+                <span className="product-variant-group__stock">
+                  Out of stock
+                </span>
+              ) : null}
+              {bestOffer ? (
+                <span className="sr-only">
+                  Best offer: {bestOffer.offerName}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
