@@ -10,6 +10,10 @@ export const API_ENDPOINTS = {
     BY_SLUG: (slug: string) => `cms-pages/slug/${slug}`,
   },
 
+  ANNOUNCEMENTS: {
+    ACTIVE: "announcements/active",
+  },
+
   CONTACT_LEADS: {
     SEND_OTP: "customer/contact-us/send-otp",
     VERIFY_OTP: "customer/contact-us/verify-otp",
