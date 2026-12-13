@@ -163,9 +163,9 @@ export default async function HomePageContent() {
   return (
     <div className="vt-home">
       <JsonLd data={getWebSiteSchema()} />
+      <HeroBannerSection banners={banners} />
 
       <div className="vt-hero">
-        <HeroBannerSection banners={banners} />
         <div className="container">
           <HomePromiseStrip />
         </div>
