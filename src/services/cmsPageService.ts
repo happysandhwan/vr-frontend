@@ -18,7 +18,7 @@ type ApiEnvelope<T> = {
 /**
  * Fetches a public CMS page by slug.
  * Returns null when the page does not exist or is inactive
- * (backend `GET cms-pages/slug/:slug` uses publicOnly=true).
+ * (backend `GET customer/cms-pages/slug/:slug` uses publicOnly=true).
  */
 export async function fetchCmsPageBySlug(
   slug: string,
