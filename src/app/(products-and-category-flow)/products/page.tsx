@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { AllProducts } from "@/components/shop/AllProducts";
 import { StoreCatalogSkeleton } from "@/components/shop/StoreCatalogSkeleton";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { HeroBannerRegistration } from "@/components/layout/StoreCatalogLayout";
+import { HeroBannerSection } from "@/components/sections/HeroBannerSection";
 import {
   getBreadcrumbSchema,
   getCollectionPageSchema,
@@ -49,7 +49,9 @@ export default async function ShopPage() {
 
   return (
     <>
-      <HeroBannerRegistration banners={banners.data} />
+      <div className="vt-banner vt-shop-hero">
+        <HeroBannerSection banners={banners.data} />
+      </div>
       <JsonLd
         data={[
           getCollectionPageSchema({

@@ -1,20 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Settings } from "react-slick";
+import Slider, { type Settings } from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Banner } from "@/services/bannerService";
-import { HeroBannerSkeleton } from "@/components/shared/HeroBannerSkeleton";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-
-const Slider = dynamic(() => import("react-slick"), {
-  ssr: false,
-  loading: () => <HeroBannerSkeleton />,
-});
 
 export type HeroBannerEffect = "fade" | "slide";
 
@@ -52,8 +45,7 @@ function NextArrow({ onClick }: ArrowProps) {
   );
 }
 
-export function HeroBannerSection({banners}: HeroBannerSectionProps) {
-  const [mounted, setMounted] = useState(false);
+export function HeroBannerSection({ banners }: HeroBannerSectionProps) {
   const slides = useMemo(
     () =>
       Array.isArray(banners)
@@ -70,15 +62,11 @@ export function HeroBannerSection({banners}: HeroBannerSectionProps) {
   );
   const count = slides.length;
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const settings = useMemo<Settings>(
     () => ({
       dots: count > 1,
       infinite: count > 1,
-      speed:600,
+      speed: 600,
       fade: false,
       cssEase: "ease-in-out",
       slidesToShow: 1,
@@ -105,8 +93,7 @@ export function HeroBannerSection({banners}: HeroBannerSectionProps) {
     return null;
   }
 
-  // Avoid slick until client mount so slide widths calculate correctly
-  if (!mounted || count === 1) {
+  if (count === 1) {
     return (
       <section className="cms-hero-banner" aria-label="Featured banner">
         <div className="container">
@@ -122,7 +109,7 @@ export function HeroBannerSection({banners}: HeroBannerSectionProps) {
       aria-label="Featured banner"
     >
       <div className="container">
-        <Slider key={`hero-slick-${count}`} {...settings}>
+        <Slider {...settings}>
           {slides.map((banner, index) => (
             <div key={`${banner.id}-${index}`}>
               <HeroSlide banner={banner} />
