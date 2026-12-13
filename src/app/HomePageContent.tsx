@@ -102,31 +102,38 @@ function buildReviews(
 }
 
 export default async function HomePageContent() {
-  const banners = await fetchBanners();
-  const categoriesData = await fetchAllCategories({
-    pageNumber: 1,
-    pageSize: 8,
-  });
-  const blogsData = await fetchBlogs({ pageNumber: 1, pageSize: 10 });
-  const reviewsData = await fetchReviews({ pageNumber: 1, pageSize: 10 });
-  const newArrivalsProductsData = await fetchAllProducts({
-    pageNumber: 1,
-    pageSize: 10,
-    sortBy: "newest",
-    newArrivals: true,
-  });
-  const bestSellersProductsData = await fetchAllProducts({
-    pageNumber: 1,
-    pageSize: 10,
-    sortBy: "newest",
-    bestSellers: true,
-  });
-  const bestDealsProductsData = await fetchAllProducts({
-    pageNumber: 1,
-    pageSize: 10,
-    sortBy: "discount_desc",
-    bestDeals: true,
-  });
+  const [
+    banners,
+    categoriesData,
+    blogsData,
+    reviewsData,
+    newArrivalsProductsData,
+    bestSellersProductsData,
+    bestDealsProductsData,
+  ] = await Promise.all([
+    fetchBanners(),
+    fetchAllCategories({ pageNumber: 1, pageSize: 8 }),
+    fetchBlogs({ pageNumber: 1, pageSize: 10 }),
+    fetchReviews({ pageNumber: 1, pageSize: 10 }),
+    fetchAllProducts({
+      pageNumber: 1,
+      pageSize: 10,
+      sortBy: "newest",
+      newArrivals: true,
+    }),
+    fetchAllProducts({
+      pageNumber: 1,
+      pageSize: 10,
+      sortBy: "newest",
+      bestSellers: true,
+    }),
+    fetchAllProducts({
+      pageNumber: 1,
+      pageSize: 10,
+      sortBy: "discount_desc",
+      bestDeals: true,
+    }),
+  ]);
   const newArrivalProducts = newArrivalsProductsData.rows.map(toHomeProduct);
   const bestSellerProducts = bestSellersProductsData.rows.map(toHomeProduct);
   const bestDealProducts = bestDealsProductsData.rows.map(toHomeProduct);

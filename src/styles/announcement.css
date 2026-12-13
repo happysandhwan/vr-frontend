@@ -22,6 +22,25 @@
   contain: layout paint;
 }
 
+.vt-announce--skeleton {
+  justify-content: center;
+}
+
+.vt-announce__skeleton-line {
+  display: block;
+  width: min(32rem, 55vw);
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(251, 247, 238, 0.12) 25%,
+    rgba(251, 247, 238, 0.3) 50%,
+    rgba(251, 247, 238, 0.12) 75%
+  );
+  background-size: 200% 100%;
+  animation: vt-chrome-skeleton 1.4s ease-in-out infinite;
+}
+
 /* Hairline of gold along the bottom edge */
 .vt-announce::after {
   content: "";
@@ -48,6 +67,10 @@
 @keyframes vt-announce-sheen {
   0% { transform: translate3d(-120%, 0, 0); }
   45%, 100% { transform: translate3d(440%, 0, 0); }
+}
+
+@keyframes vt-chrome-skeleton {
+  to { background-position: -200% 0; }
 }
 
 .vt-announce__viewport {
@@ -193,6 +216,10 @@
 
 /* Reduced motion: a still, centred message with no sheen or spin */
 @media (prefers-reduced-motion: reduce) {
+  .vt-announce__skeleton-line {
+    animation: none;
+  }
+
   .vt-announce::before {
     display: none;
   }

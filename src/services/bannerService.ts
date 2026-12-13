@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
 import { getData } from "@/services/api/apiService";
 
@@ -16,8 +17,8 @@ type BannerResponse = {
     data?: Banner[]
 };
 
-export async function fetchBanners(): Promise<Banner[]> {
-    try {
+const loadBanners = unstable_cache(
+    async (): Promise<Banner[]> => {
         const response = (await getData(
             API_ENDPOINTS.CUSTOMER.HOMEPAGE_BANNERS,
             undefined,
@@ -33,6 +34,14 @@ export async function fetchBanners(): Promise<Banner[]> {
             mobileImage: banner.mobileImage || "",
             link: banner.link || "",
         }));
+    },
+    ["homepage-banners"],
+    { revalidate: 300 },
+);
+
+export async function fetchBanners(): Promise<Banner[]> {
+    try {
+        return await loadBanners();
     } catch {
         return [];
     }

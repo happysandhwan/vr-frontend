@@ -7,12 +7,13 @@ import Link from "next/link";
 import type { Settings } from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Banner } from "@/services/bannerService";
+import { HeroBannerSkeleton } from "@/components/shared/HeroBannerSkeleton";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const Slider = dynamic(() => import("react-slick"), {
   ssr: false,
-  loading: () => <div className="cms-hero-banner__skeleton" aria-hidden />,
+  loading: () => <HeroBannerSkeleton />,
 });
 
 export type HeroBannerEffect = "fade" | "slide";

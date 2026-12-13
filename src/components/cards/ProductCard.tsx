@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Minus, Plus, ShoppingCart, Star } from "lucide-react";
 import { buildProductVariantUrl } from "@/components/product/productVariantUtils";
+import { useHydrated } from "@/components/mobile/useHydrated";
 import { useAppDispatch, useAppSelector } from "@/services/redux/hooks";
 import {
   addWebsiteCartItem,
@@ -75,6 +76,7 @@ export function ProductCard({
   href,
 }: ProductCardProps) {
   const dispatch = useAppDispatch();
+  const mounted = useHydrated();
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [isUpdatingQty, setIsUpdatingQty] = useState(false);
@@ -109,7 +111,8 @@ export function ProductCard({
   const cartLine = useAppSelector((state) =>
     state.websiteCart.items.find((item) => item.variationId === variationId),
   );
-  const cartQuantity = cartLine ? Number(cartLine.quantity) || 0 : 0;
+  const cartQuantity =
+    mounted && cartLine ? Number(cartLine.quantity) || 0 : 0;
   const productHref =
     href ??
     (normalizedProduct.slug

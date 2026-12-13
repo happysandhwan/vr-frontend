@@ -2,16 +2,16 @@
 
 export const API_ENDPOINTS = {
   COUPONS: {
-    PUBLIC_LIST: "coupons/public",
+    PUBLIC_LIST: "customer/coupons/public",
   },
 
   CMS_PAGES: {
-    PUBLIC_LIST: "cms-pages/public",
-    BY_SLUG: (slug: string) => `cms-pages/slug/${slug}`,
+    PUBLIC_LIST: "customer/cms-pages/public",
+    BY_SLUG: (slug: string) => `customer/cms-pages/slug/${slug}`,
   },
 
   ANNOUNCEMENTS: {
-    ACTIVE: "announcements/active",
+    ACTIVE: "customer/announcements/active",
   },
 
   CONTACT_LEADS: {
@@ -20,7 +20,7 @@ export const API_ENDPOINTS = {
   },
 
   NEWSLETTER: {
-    SUBSCRIBE: "newsletter/subscribe",
+    SUBSCRIBE: "customer/newsletter/subscribe",
   },
 
   CUSTOMER_AUTH: {
@@ -33,9 +33,9 @@ export const API_ENDPOINTS = {
   },
 
   SHIPPING: {
-    CHECK_PIN: "shipping/serviceability",
-    REVERSE_GEOCODE: "shipping/location",
-    ESTIMATE: "shipping/estimate",
+    CHECK_PIN: "customer/shipping/serviceability",
+    REVERSE_GEOCODE: "customer/shipping/location",
+    ESTIMATE: "customer/shipping/estimate",
   },
 
   CUSTOMER: {
