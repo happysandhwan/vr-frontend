@@ -3,7 +3,6 @@ import { getOrganizationSchema } from "@/lib/schema";
 import { getSiteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { Poppins, Unna } from "next/font/google";
-import { Suspense } from "react";
 import { StoreProvider } from "@/services/redux/provider";
 import { WebsiteProgressBar } from "@/components/shared/WebsiteProgressBar";
 import AuthModals from "@/components/auth/AuthModals";
@@ -95,13 +94,9 @@ export default function RootLayout({
           <WebsiteProgressBar />
           <CartHydrator />
           <AuthModals />
-          <Suspense fallback={null}>
-            <Header />
-          </Suspense>
+          <Header />
           <main className="flex-1">{children}</main>
-          <Suspense fallback={null}>
-            <Footer />
-          </Suspense>
+          <Footer />
           <MobileAppChrome />
           <ToastContainer
             position="top-right"
