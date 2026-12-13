@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { HeroBannerSkeleton } from "./HeroBannerSkeleton";
 
 /**
  * Homepage loading state (Suspense fallback). Mirrors the homepage layout so
@@ -12,22 +12,7 @@ export function HomePageSkeleton() {
       </span>
 
       <div className="container" aria-hidden="true">
-        <div className="vt-skel__hero">
-          <div className="vt-skel__brand">
-            <Image
-              src="/logo/site-vertical-logo.svg"
-              alt=""
-              width={792}
-              height={488}
-              className="vt-skel__logo"
-              priority
-            />
-            <span className="vt-skel__progress">
-              <span />
-            </span>
-            <span className="vt-skel__caption">Preparing your pantry</span>
-          </div>
-        </div>
+        <HeroBannerSkeleton />
 
         <div className="vt-skel__promises">
           {Array.from({ length: 4 }, (_, index) => (
