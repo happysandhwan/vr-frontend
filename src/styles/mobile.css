@@ -917,10 +917,6 @@
 
   /* ---------- Homepage ---------- */
 
-  .vt-home .vt-hero {
-    padding-top: 0.75rem;
-  }
-
   .vt-home .cms-hero-banner__media,
   .vt-home .cms-hero-banner__slide-inner {
     overflow: hidden;
