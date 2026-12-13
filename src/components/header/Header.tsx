@@ -19,8 +19,8 @@ function HeaderBarSkeleton() {
           <span className="vt-header-skeleton__search" />
           <span className="vt-header-skeleton__logo" />
           <div className="vt-header-skeleton__actions">
-            <span className="vt-header-skeleton__action vt-header-skeleton__action--account" />
             <span className="vt-header-skeleton__action vt-header-skeleton__action--cart" />
+            <span className="vt-header-skeleton__action vt-header-skeleton__action--account" />
             <span className="vt-header-skeleton__action vt-header-skeleton__action--menu" />
           </div>
           <div className="vt-header-skeleton__categories">
