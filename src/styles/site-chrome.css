@@ -690,7 +690,7 @@
 .vt-skel__hero {
   display: grid;
   place-items: center;
-  aspect-ratio: 1920 / 700;
+  aspect-ratio: 3 / 1;
   border-radius: 28px;
   background:
     radial-gradient(60% 80% at 50% 50%, #fffaf0 0%, rgba(255, 250, 240, 0) 70%),
@@ -907,7 +907,7 @@
 
 @media (max-width: 767px) {
   .vt-skel__hero {
-    aspect-ratio: 3 / 1.4;
+    aspect-ratio: 2 / 1;
     border-radius: 18px;
   }
 
