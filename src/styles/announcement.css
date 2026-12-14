@@ -190,25 +190,7 @@
   opacity: 1;
 }
 
-@media (max-width: 767px) {
-  .vt-announce {
-    --announce-h: 36px;
-  }
 
-  .vt-announce__text {
-    font-size: 0.66rem;
-    letter-spacing: 0.13em;
-  }
-
-  .vt-announce__sep {
-    margin-inline: 1.5rem;
-  }
-
-  .vt-announce__toggle {
-    width: 22px;
-    height: 22px;
-  }
-}
 
 /* Reduced motion: a still, centred message with no sheen or spin */
 @media (prefers-reduced-motion: reduce) {
