@@ -69,10 +69,6 @@
   45%, 100% { transform: translate3d(440%, 0, 0); }
 }
 
-@keyframes vt-chrome-skeleton {
-  to { background-position: -200% 0; }
-}
-
 .vt-announce__viewport {
   flex: 1;
   min-width: 0;
