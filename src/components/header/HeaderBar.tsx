@@ -59,7 +59,7 @@ export function HeaderBar({ categories }: HeaderBarProps) {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 1024) {
+      if (window.innerWidth >= 768) {
         setMenuOpen(false);
       }
     };
