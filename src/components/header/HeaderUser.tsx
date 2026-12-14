@@ -46,7 +46,11 @@ export function HeaderUser() {
 
   if (!mounted) {
     return (
-      <button type="button" className="icon-button" aria-label="Login">
+      <button
+        type="button"
+        className="icon-button header-account-toggle"
+        aria-label="Login"
+      >
         <User size={20} />
       </button>
     );
@@ -57,7 +61,7 @@ export function HeaderUser() {
       <div className="profile-dropdown" ref={dropdownRef}>
         <button
           type="button"
-          className="icon-button"
+          className="icon-button header-account-toggle"
           onClick={() => setShowDropdown((open) => !open)}
           aria-label="Account"
           aria-expanded={showDropdown}
@@ -97,7 +101,7 @@ export function HeaderUser() {
   return (
     <button
       type="button"
-      className="icon-button"
+      className="icon-button header-account-toggle"
       onClick={handleLoginClick}
       aria-label="Login"
     >

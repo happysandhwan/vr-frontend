@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { HeaderLogo } from "@/components/header/HeaderLogo";
+import { HeaderFeatureBar } from "@/components/header/HeaderFeatureBar";
 import { HeaderSearch } from "@/components/header/HeaderSearch";
 import { HeaderStaticActions } from "@/components/header/HeaderStaticActions";
 import { MobileNavigation } from "@/components/header/MobileNavigation";
@@ -70,58 +70,33 @@ export function HeaderBar({ categories }: HeaderBarProps) {
 
   return (
     <>
-      <div className="container">
-        <div className={`header-content${searchOpen ? " is-search-open" : ""}`}>
-          <HeaderLogo />
+      <div className={`header-shell${searchOpen ? " is-search-open" : ""}`}>
+        <div className="container">
+          <div className={`header-content${searchOpen ? " is-search-open" : ""}`}>
+            <HeaderLogo />
 
-          <nav
-            className="header-inline-categories"
-            aria-label="Product categories"
-          >
-            <Link
-              href="/products"
-              className={`header-inline-category${pathname === "/products" ? " is-active" : ""}`}
-              aria-current={pathname === "/products" ? "page" : undefined}
-            >
-              All Products
-            </Link>
-            {menu.map((item) => {
-              const active =
-                pathname === item.url ||
-                pathname?.startsWith(`${item.url}/`);
-              return (
-                <Link
-                  key={item.id}
-                  href={item.url}
-                  className={`header-inline-category${active ? " is-active" : ""}`}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+            <div className={`header-tools${searchOpen ? " is-search-open" : ""}`}>
+              <HeaderSearch onOpenChange={setSearchOpen} />
 
-          <div className={`header-tools${searchOpen ? " is-search-open" : ""}`}>
-            <HeaderSearch onOpenChange={setSearchOpen} />
-
-            <div className="header-actions">
-              <HeaderStaticActions />
-              {showMenu ? (
-                <button
-                  type="button"
-                  className="icon-button header-menu-toggle"
-                  aria-label={menuOpen ? "Close menu" : "Open menu"}
-                  aria-expanded={menuOpen}
-                  aria-controls="mobile-navigation"
-                  onClick={() => setMenuOpen((open) => !open)}
-                >
-                  {menuOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-              ) : null}
+              <div className="header-actions">
+                <HeaderStaticActions />
+                {showMenu ? (
+                  <button
+                    type="button"
+                    className="icon-button header-menu-toggle"
+                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-navigation"
+                    onClick={() => setMenuOpen((open) => !open)}
+                  >
+                    {menuOpen ? <X size={20} /> : <Menu size={20} />}
+                  </button>
+                ) : null}
+              </div>
             </div>
           </div>
         </div>
+        <HeaderFeatureBar />
       </div>
 
       {showMenu ? (

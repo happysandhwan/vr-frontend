@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Mobile app experience (phones < 768px, drawer also on tablets ≤ 1024px).
+   Mobile app experience (phones < 768px).
 
    Desktop is untouched: every rule here sits inside a max-width media query,
    except the "hidden by default" rules for mobile-only elements.
 
-   Cart & checkout share the app header, drawer, tab bar, footer and login
+   Cart & checkout share the app header, drawer, footer and login
    sheet on phones (visual only). Their own restyle is scoped to
    .place-order-flow at the end of this file. Pricing,
    cart and payment logic are never touched from here.
@@ -17,12 +17,12 @@
 
 /* ---------- Mobile-only elements: hidden everywhere by default ---------- */
 
-.vt-tabbar, .vt-pdp-bar, .vt-shop-tools, .vt-qty, .vt-collapse__toggle, .vt-sheet {
+.vt-pdp-bar, .vt-shop-tools, .vt-qty, .vt-collapse__toggle, .vt-sheet {
   display: none;
 }
 
 /* ==========================================================================
-   Navigation drawer (phones + tablets)
+   Navigation drawer (phones)
    ========================================================================== */
 
 @media (max-width: 1024px) {
@@ -281,103 +281,6 @@
   }
 
   /* ---------- App header ---------- */
-
-  /* Account lives in the bottom navigation and the drawer on phones. */
-
-  /* ---------- Bottom navigation ---------- */
-
-  .vt-tabbar {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 90;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid rgba(19, 79, 39, 0.1);
-    background: rgba(251, 247, 238, 0.94);
-    box-shadow: 0 -12px 30px -24px rgba(16, 44, 27, 0.55);
-    backdrop-filter: saturate(1.6) blur(16px);
-    -webkit-backdrop-filter: saturate(1.6) blur(16px);
-    transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-
-  .vt-tabbar.is-hidden {
-    transform: translate3d(0, 110%, 0);
-  }
-
-  .vt-tabbar__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    min-height: 3.1rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #6d7066;
-    font-family: var(--font-interface);
-    font-size: 0.66rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .vt-tabbar__icon {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 3.1rem;
-    height: 1.8rem;
-    border-radius: 999px;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.18s ease;
-  }
-
-  .vt-tabbar__icon svg {
-    width: 21px;
-    height: 21px;
-    stroke-width: 1.75;
-  }
-
-  .vt-tabbar__item:active .vt-tabbar__icon {
-    transform: scale(0.9);
-  }
-
-  .vt-tabbar__item.is-active {
-    color: var(--vt-forest);
-    font-weight: 700;
-  }
-
-  .vt-tabbar__item.is-active .vt-tabbar__icon {
-    background: rgba(19, 79, 39, 0.11);
-  }
-
-  .vt-tabbar__item.is-active .vt-tabbar__icon svg {
-    stroke-width: 2.1;
-  }
-
-  .vt-tabbar__badge {
-    position: absolute;
-    top: -5px;
-    right: 6px;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 4px;
-    border: 2px solid #fbf7ee;
-    border-radius: 999px;
-    background: var(--vt-kumkum);
-    color: #fff;
-    font-size: 0.6rem;
-    font-weight: 800;
-    line-height: 14px;
-    text-align: center;
-    animation: vt-badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-
-  /* Keep page content and the footer clear of the tab bar. */
 
   /* ---------- Toasts: compact pills ---------- */
 
@@ -1454,9 +1357,6 @@
     flex-basis: 42%;
   }
 
-  .vt-tabbar__label {
-    font-size: 0.6rem;
-  }
 }
 
 @keyframes vt-pop-in {
@@ -1474,11 +1374,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vt-tabbar, .vt-sheet__panel, .vt-sheet__backdrop, .vt-collapse__body {
+  .vt-sheet__panel, .vt-sheet__backdrop, .vt-collapse__body {
     transition: none !important;
   }
 
-  .vt-tabbar__badge, .vt-qty, .vt-qty__value {
+  .vt-qty, .vt-qty__value {
     animation: none !important;
   }
 }

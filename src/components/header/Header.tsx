@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { AnnouncementBar } from "@/components/header/AnnouncementBar";
-import { HeaderBar } from "@/components/header/HeaderBar";
-import { fetchParentCategories } from "@/services/categoryService";
+import HeaderBarContent from "@/components/header/HeaderBarContent";
 
 function AnnouncementBarSkeleton() {
   return (
@@ -23,24 +22,14 @@ function HeaderBarSkeleton() {
             <span className="vt-header-skeleton__action vt-header-skeleton__action--account" />
             <span className="vt-header-skeleton__action vt-header-skeleton__action--menu" />
           </div>
-          <div className="vt-header-skeleton__categories">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
         </div>
       </div>
-    </header>
-  );
-}
-
-async function HeaderBarContent() {
-  const categories = await fetchParentCategories();
-  return (
-    <header className="header header--sticky">
-      <HeaderBar categories={categories} />
+      <div className="container vt-header-skeleton__features">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
     </header>
   );
 }
