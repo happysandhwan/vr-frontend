@@ -186,6 +186,12 @@
   transform: translateX(8px);
 }
 
+@media (max-width: 767px) {
+  .header-tools.is-search-open .header-actions > * {
+    display: none;
+  }
+}
+
 .header-tools.is-search-open {
   justify-content: center;
 }
@@ -462,15 +468,6 @@
 }
 
 @media (max-width: 767px) {
-  .header-content.is-search-open {
-    gap: 0;
-  }
-
-  .header-tools.is-search-open {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
   .logo {
     width: min(28vw, 105px);
     max-width: min(28vw, 105px);
@@ -479,15 +476,6 @@
 
   .header-feature {
     padding: 0.35rem 0.6rem;
-  }
-
-  .header-search.is-open {
-    flex: 1 1 auto;
-    max-width: none;
-  }
-
-  .header-search.is-open .header-search__desktop {
-    max-width: calc(100% - 2.25rem);
   }
 }
 
@@ -1045,32 +1033,6 @@
   }
 }
 
-@media (max-width: 767px) {
-
-  .header .icon-button, .header-search__toggle {
-    width: 2.3rem;
-    height: 2.3rem;
-    min-width: 2.3rem;
-    min-height: 2.3rem;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search {
-    flex-basis: 2.3rem;
-    width: 2.3rem;
-    height: 2.3rem;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__form, .header-search__field {
-    height: 42px;
-  }
-}
-
 @media (max-width: 1024px) {
   .header {
     --vt-logo-h: 64px;
@@ -1154,8 +1116,8 @@
 @media (max-width: 767px) {
 
   .vt-header-skeleton__actions .vt-header-skeleton__action {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
@@ -1172,7 +1134,6 @@
   .vt-header-skeleton__action--cart {
     grid-area: cart;
     justify-self: end;
-    margin-right: -0.45rem;
   }
 }
 
@@ -1181,7 +1142,6 @@
   .vt-header-skeleton__action--menu {
     grid-area: menu;
     justify-self: start;
-    margin-left: -0.45rem;
   }
 }
 
@@ -1190,13 +1150,6 @@
   .vt-header-skeleton__action {
     width: 2.5rem;
     height: 2.5rem;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search.is-open {
-    width: 100%;
   }
 }
 
@@ -1331,7 +1284,7 @@
 @media (max-width: 767px) {
 
   .header-content {
-    grid-template-columns: 2.75rem 2.3rem minmax(0, 1fr) 2.75rem 2.75rem;
+    grid-template-columns: 2.5rem 2.5rem minmax(0, 1fr) 2.5rem 2.5rem;
     grid-template-areas: "menu left logo cart account";
     column-gap: 0.25rem;
     row-gap: 0;
@@ -1361,10 +1314,9 @@
     justify-self: start;
     display: grid;
     place-items: center;
-    flex: 0 0 2.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-left: -0.45rem;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
@@ -1373,10 +1325,9 @@
   .header-actions > a.icon-button {
     grid-area: cart;
     justify-self: end;
-    flex: 0 0 2.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-right: -0.45rem;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
@@ -1385,80 +1336,14 @@
   .header-actions > .header-account-toggle {
     grid-area: account;
     justify-self: end;
-    flex: 0 0 2.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   .header-actions > .profile-dropdown .header-account-toggle {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__field, .header-search__form {
-    height: 46px;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__form {
-    padding: 0 0.35rem 0 1rem;
-    border: 1px solid rgba(19, 79, 39, 0.14);
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 8px 20px -18px rgba(16, 44, 27, 0.7);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__form:focus-within {
-    border-color: var(--vt-forest);
-    box-shadow: 0 0 0 4px rgba(14, 123, 62, 0.12);
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__input {
-    font-size: 16px; /* prevents iOS zoom on focus */
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__clear {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__results {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 0;
-    z-index: 30;
-    width: auto;
-    max-height: min(62vh, 30rem);
-    overflow-y: auto;
-    border-radius: 18px;
-    box-shadow: 0 26px 50px -24px rgba(16, 44, 27, 0.55);
-    animation: vt-pop-in 0.2s ease both;
-  }
-}
-
-@media (max-width: 767px) {
-
-  .header-search__result {
-    min-height: 3.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
