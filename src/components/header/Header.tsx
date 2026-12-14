@@ -24,11 +24,13 @@ function HeaderBarSkeleton() {
           </div>
         </div>
       </div>
-      <div className="container vt-header-skeleton__features">
-        <span />
-        <span />
-        <span />
-        <span />
+      <div className="container">
+        <div className="vt-header-skeleton__features">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
       </div>
     </header>
   );
