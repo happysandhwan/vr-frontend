@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .vt-announce {
-  --announce-h: 40px;
+  --announce-h: 30px;
   --announce-bg: #0c351b;
   --announce-text: rgba(251, 247, 238, 0.94);
   --announce-gold: #ebbd3a;

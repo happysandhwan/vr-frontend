@@ -851,7 +851,6 @@
   grid-area: nav;
   justify-content: center;
   width: 100%;
-  min-height: 2.9rem;
   border-top: 1px solid rgba(19, 79, 39, 0.08);
 }
 
@@ -883,7 +882,7 @@
 }
 
 .header-inline-category {
-  padding: 0.55rem 0.7rem;
+  padding: 0.25rem 0.7rem;
   border-bottom: 0;
   border-radius: 999px;
   color: #34433a;
