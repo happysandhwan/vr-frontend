@@ -589,13 +589,6 @@
     font-size: 0.66rem;
   }
 
-  /* ---------- Homepage ---------- */
-
-  .vt-home .cms-hero-banner__media, .vt-home .cms-hero-banner__slide-inner {
-    overflow: hidden;
-    border-radius: 18px;
-  }
-
   /* Promise strip: same 2x2 card grid as tablet, compact type. */
   .vt-home .vt-promises__inner {
     align-items: flex-start;

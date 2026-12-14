@@ -207,75 +207,6 @@
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-:is(.vt-home, .vt-banner) .cms-hero-banner {
-  margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
-  background: transparent;
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner__media {
-  border-radius: var(--vt-radius-lg);
-  background: var(--vt-paper);
-  box-shadow: 0 30px 60px -40px rgba(16, 44, 27, 0.55);
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-list {
-  border-radius: var(--vt-radius-lg);
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner__nav {
-  width: 2.9rem;
-  height: 2.9rem;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(251, 247, 238, 0.92);
-  color: var(--vt-forest);
-  box-shadow: 0 8px 20px -8px rgba(16, 44, 27, 0.45);
-  opacity: 0;
-  transition: opacity 0.25s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner:hover .cms-hero-banner__nav, :is(.vt-home, .vt-banner) .cms-hero-banner__nav:focus-visible {
-  opacity: 1;
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner__nav:hover {
-  background: var(--vt-forest);
-  color: var(--vt-ivory);
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner__nav--prev {
-  left: 1.25rem;
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner__nav--next {
-  right: 1.25rem;
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots {
-  bottom: 1rem;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  gap: 0.4rem;
-  padding: 0.45rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(251, 247, 238, 0.82);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots li button {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: rgba(19, 79, 39, 0.3);
-}
-
-:is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots li.slick-active button {
-  width: 1.4rem;
-  background: var(--vt-forest);
-}
-
 /* ---------- Promise strip ---------- */
 
 .vt-promises {
@@ -1701,30 +1632,6 @@
   .vt-home {
     --vt-radius-lg: 22px;
     --vt-radius: 16px;
-  }
-
-  :is(.vt-home, .vt-banner) .cms-hero-banner__media, :is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-list {
-    border-radius: 18px;
-  }
-
-  :is(.vt-home, .vt-banner) .cms-hero-banner__nav {
-    display: none !important;
-  }
-
-  /* Same overlaid pill as tablet, scaled down for phones. */
-  :is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots {
-    bottom: 0.35rem;
-    gap: 0.28rem;
-    padding: 0.26rem 0.45rem;
-  }
-
-  :is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots li button {
-    width: 0.38rem;
-    height: 0.38rem;
-  }
-
-  :is(.vt-home, .vt-banner) .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots li.slick-active button {
-    width: 1.1rem;
   }
 
   .vt-promises__inner {

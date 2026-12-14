@@ -22,7 +22,7 @@ input, select, textarea, button {
 
 /* ---------- Editorial: hero headings ---------- */
 
-.about-hero h1, .cms-hero-banner__title, .not-found-content h1 {
+.about-hero h1, .not-found-content h1 {
   font-family: var(--font-editorial);
   font-size: var(--fs-hero);
   font-weight: 400;
@@ -143,7 +143,7 @@ input, select, textarea, button {
 
 /* ---------- Buttons and CTAs ---------- */
 
-.vt-button, .vt-deal__cta, .product-cta-button, .commerce-checkout-btn, .cms-hero-banner__cta, .pdp-reviews__write-btn, .product-faq-contact-btn {
+.vt-button, .vt-deal__cta, .product-cta-button, .commerce-checkout-btn, .pdp-reviews__write-btn, .product-faq-contact-btn {
   font-family: var(--font-interface);
   font-size: var(--fs-button);
   letter-spacing: 0.005em;

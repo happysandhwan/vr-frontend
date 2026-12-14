@@ -104,12 +104,6 @@
   }
 }
 
-/* ---------- Banners outside the homepage (catalog, categories) ---------- */
-
-.vt-banner {
-  padding-top: clamp(0.75rem, 2vw, 1.25rem);
-}
-
 /* ==========================================================================
    Catalog: /products and /category/[slug]
    ========================================================================== */
