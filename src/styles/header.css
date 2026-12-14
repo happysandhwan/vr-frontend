@@ -819,6 +819,45 @@
 
 .header-feature-bar {
   border-top: 1px solid rgba(19, 79, 39, 0.08);
+  max-height: 3rem;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+@supports (animation-timeline: scroll()) {
+  .header-feature-bar {
+    animation: header-feature-bar-scroll 1s linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 80px;
+  }
+
+  @keyframes header-feature-bar-scroll {
+    from {
+      max-height: 3rem;
+      border-top-width: 1px;
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    to {
+      max-height: 0;
+      border-top-width: 0;
+      opacity: 0;
+      transform: translateY(-0.5rem);
+      visibility: hidden;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @supports (animation-timeline: scroll()) {
+    .header-feature-bar {
+      animation-timing-function: steps(1, end);
+    }
+  }
 }
 
 .header-search.is-open {
