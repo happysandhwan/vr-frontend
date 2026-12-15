@@ -2,63 +2,68 @@
 
 import { useEffect } from "react";
 
-/** Below this scroll position the header always stays visible. */
-const SCROLL_THRESHOLD = 140;
-/** Ignore tiny scroll jitter (trackpads, momentum) before switching state. */
-const SCROLL_DELTA = 8;
+/** Extra scroll past the header's bottom edge before the docked bar slides in. */
+const DOCK_OFFSET = 24;
 
 /**
- * Header hide-on-scroll (all screen sizes): scrolling down slides the header
- * away, scrolling up brings it back. Exposed as html[data-vt-scroll] =
- * "top" | "down" | "up" for the CSS in header.css. The header stays put while
- * search is open/focused or anything inside it has keyboard focus.
+ * Docking header (all screen sizes): at the top of the page the header
+ * scrolls away with the content. Once it has fully left the viewport it docks
+ * to the top and slides in; scrolling back to its original spot undocks it.
+ * Exposed as html[data-vt-head] = "top" | "docked" for the CSS in header.css.
  */
-function useHeaderScrollState() {
+function useHeaderDockState() {
   useEffect(() => {
     const root = document.documentElement;
-    let lastY = window.scrollY;
+    let naturalTop = 0;
+    let naturalBottom = 0;
     let frame = 0;
 
-    const headerBusy = () => {
-      const header = document.querySelector<HTMLElement>(".header:not(.vt-header-skeleton)");
-      if (!header) return false;
-      return Boolean(
-        header.querySelector(".header-search.is-open, .mobile-nav-overlay.is-open") ||
-          header.contains(document.activeElement)
-      );
-    };
+    const getHeader = () =>
+      document.querySelector<HTMLElement>(".header:not(.vt-header-skeleton)");
 
     const update = () => {
       frame = 0;
+      const header = getHeader();
+      if (!header) return;
       const y = window.scrollY;
-      const delta = y - lastY;
+      const docked = root.dataset.vtHead === "docked";
 
-      if (y < SCROLL_THRESHOLD || headerBusy()) {
-        root.dataset.vtScroll = "top";
-        lastY = y;
+      if (!docked) {
+        // Measure in normal flow only; once docked the header sits at top: 0.
+        const rect = header.getBoundingClientRect();
+        naturalTop = rect.top + y;
+        naturalBottom = rect.bottom + y;
+        if (y > naturalBottom + DOCK_OFFSET) root.dataset.vtHead = "docked";
+        else root.dataset.vtHead = "top";
         return;
       }
-      if (Math.abs(delta) < SCROLL_DELTA) return;
 
-      root.dataset.vtScroll = delta > 0 ? "down" : "up";
-      lastY = y;
+      // Undock only where the docked and in-flow positions coincide, so the
+      // switch back is seamless.
+      if (y <= naturalTop) root.dataset.vtHead = "top";
     };
 
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const onResize = () => {
+      delete root.dataset.vtHead;
+      onScroll();
+    };
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      delete root.dataset.vtScroll;
+      window.removeEventListener("resize", onResize);
+      delete root.dataset.vtHead;
     };
   }, []);
 }
 
 export function MobileAppChrome() {
-  useHeaderScrollState();
+  useHeaderDockState();
   return null;
 }

@@ -1516,31 +1516,39 @@
   padding: 0 5px;
 }
 
-/* ---------- Hide on scroll down, reveal on scroll up (all sizes) ----------
-   State comes from html[data-vt-scroll], set by MobileAppChrome. The header
-   never hides while the drawer or search is open, or while it has focus. */
+/* ---------- Docking header (all sizes) ----------
+   At the top the header scrolls away with the page. Once it has left the
+   viewport, html[data-vt-head="docked"] (set by MobileAppChrome) makes it
+   sticky and it slides down into view; it stays docked until the page is
+   back at the top. Sticky keeps it in flow, so nothing below it jumps. */
 
-.header {
-  transition:
-    transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1),
-    box-shadow 0.3s ease;
+.header.header--sticky {
+  position: relative;
 }
 
-html[data-vt-scroll="down"] .header:not(:has(.mobile-nav-overlay.is-open, .header-search.is-open, :focus-visible)) {
-  transform: translate3d(0, calc(-100% - 12px), 0);
-  box-shadow: none;
-  transition:
-    transform 0.34s cubic-bezier(0.4, 0, 1, 1),
-    box-shadow 0.2s ease;
+html[data-vt-head="docked"] .header.header--sticky:not(.vt-header-skeleton) {
+  position: sticky;
+  top: 0;
+  background: rgba(251, 247, 238, 0.97);
+  box-shadow:
+    0 1px 0 rgba(19, 79, 39, 0.08),
+    0 10px 24px -14px rgba(16, 44, 27, 0.35);
+  animation: vt-head-dock-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-html[data-vt-scroll="up"] .header {
-  box-shadow: 0 12px 28px -20px rgba(16, 44, 27, 0.5);
+@keyframes vt-head-dock-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header,
-  html[data-vt-scroll="down"] .header:not(:has(.mobile-nav-overlay.is-open, .header-search.is-open, :focus-visible)) {
-    transition: none;
+  html[data-vt-head="docked"] .header.header--sticky:not(.vt-header-skeleton) {
+    animation: none;
   }
 }
