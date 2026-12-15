@@ -11,7 +11,7 @@ const AVERAGE_GLYPH_WIDTH_EM = 0.6;
 const LETTER_SPACING_EM = 0.16;
 
 /** Eight-petal rangoli rosette used as the separator between messages. */
-function Rosette() {
+export function AnnouncementRosette() {
   return (
     <svg
       className="vt-announce__rosette"
@@ -52,7 +52,7 @@ function MessageGroup({
         <span className="vt-announce__item" key={announcement.id}>
           <span className="vt-announce__text">{announcement.message}</span>
           <span className="vt-announce__sep">
-            <Rosette />
+            <AnnouncementRosette />
           </span>
         </span>
       ))}

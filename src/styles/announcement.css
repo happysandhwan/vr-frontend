@@ -23,12 +23,13 @@
 }
 
 .vt-announce--skeleton {
+  --announce-text-width: 45rem;
+  --announce-message-count: 4;
   justify-content: center;
 }
 
 .vt-announce__skeleton-line {
   display: block;
-  width: min(32rem, 55vw);
   height: 0.55rem;
   border-radius: 999px;
   background: linear-gradient(
