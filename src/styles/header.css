@@ -489,10 +489,6 @@
     max-width: min(28vw, 105px);
     flex: 0 1 min(28vw, 105px);
   }
-
-  .header-feature {
-    padding: 0.35rem 0.6rem;
-  }
 }
 
 .icon-button {
