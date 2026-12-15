@@ -2,8 +2,10 @@
 
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
+import Link from "next/link";
 import { useHydrated } from "@/components/mobile/useHydrated";
-import { Star, X } from "lucide-react";
+import { Grid2X2, Leaf, Star, X } from "lucide-react";
 import {
   RATING_FILTER_OPTIONS,
   type StoreFilterState,
@@ -16,6 +18,19 @@ type MobileFilterSheetProps = {
   value: StoreFilterState;
   priceBounds: { min: number; max: number };
   onApply: (next: Pick<StoreFilterState, "minPrice" | "maxPrice" | "minRating" | "minDiscount">) => void;
+  /** Top-level categories shown as a 4-column grid of links at the top of the sheet. */
+  categories?: FilterSheetCategory[];
+  /** Slug of the category page being viewed ("" on /products). */
+  activeCategorySlug?: string;
+  /** True when no category is selected ("All products" is active). */
+  allCategoriesActive?: boolean;
+};
+
+export type FilterSheetCategory = {
+  id: number;
+  name: string;
+  slug: string;
+  categoryIcon?: string | null;
 };
 
 type Draft = {
@@ -57,6 +72,9 @@ export function MobileFilterSheet({
   value,
   priceBounds,
   onApply,
+  categories = [],
+  activeCategorySlug = "",
+  allCategoriesActive = false,
 }: MobileFilterSheetProps) {
   const titleId = useId();
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -185,6 +203,48 @@ export function MobileFilterSheet({
         </div>
 
         <div className="vt-sheet__body">
+          {categories.length > 0 ? (
+            <section className="vt-sheet__group" aria-labelledby={`${titleId}-cats`}>
+              <h3 id={`${titleId}-cats`} className="vt-sheet__legend">Categories</h3>
+              <nav className="vt-sheet__cats" aria-label="Browse product categories">
+                <Link
+                  href="/products"
+                  className={`vt-sheet__cat${allCategoriesActive ? " is-active" : ""}`}
+                  aria-current={allCategoriesActive ? "page" : undefined}
+                  tabIndex={open ? 0 : -1}
+                  onClick={onClose}
+                >
+                  <span className="vt-sheet__cat-icon" aria-hidden>
+                    <Grid2X2 />
+                  </span>
+                  <span className="vt-sheet__cat-label">All Products</span>
+                </Link>
+                {categories.map((category) => {
+                  const active = category.slug.trim().toLowerCase() === activeCategorySlug;
+                  return (
+                    <Link
+                      key={category.id}
+                      href={`/category/${encodeURIComponent(category.slug)}`}
+                      className={`vt-sheet__cat${active ? " is-active" : ""}`}
+                      aria-current={active ? "page" : undefined}
+                      tabIndex={open ? 0 : -1}
+                      onClick={onClose}
+                    >
+                      <span className="vt-sheet__cat-icon" aria-hidden>
+                        {category.categoryIcon ? (
+                          <Image src={category.categoryIcon} alt="" fill sizes="56px" />
+                        ) : (
+                          <Leaf />
+                        )}
+                      </span>
+                      <span className="vt-sheet__cat-label">{category.name}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </section>
+          ) : null}
+
           <fieldset className="vt-sheet__group">
             <legend>Price (Rs.)</legend>
             <div className="vt-sheet__price">

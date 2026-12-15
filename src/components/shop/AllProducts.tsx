@@ -548,6 +548,9 @@ export function AllProducts({
         value={filters}
         priceBounds={priceBounds}
         onApply={applySheetFilters}
+        categories={topCategories}
+        activeCategorySlug={pathCategorySlug}
+        allCategoriesActive={filters.categoryIds.length === 0}
       />
 
       <div className="store-catalog__layout">
