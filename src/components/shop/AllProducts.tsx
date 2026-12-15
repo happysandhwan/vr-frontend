@@ -697,7 +697,7 @@ export function AllProducts({
 
   return (
     <section className="store-catalog vt-shop vt-cards">
-      <div className="container store-catalog__inner">{catalogBody}</div>
+      <div className="container">{catalogBody}</div>
     </section>
   );
 }
