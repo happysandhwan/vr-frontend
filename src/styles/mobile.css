@@ -676,7 +676,8 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin-top: 0.8rem;
+    flex: none;
+    margin-top: 0;
   }
 
   .vt-shop-tools__back {
@@ -707,7 +708,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     padding: 0 1.1rem;
     border: 1px solid var(--vt-line-strong);
     border-radius: 999px;

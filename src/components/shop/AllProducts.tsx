@@ -383,9 +383,9 @@ export function AllProducts({
             ? filters.categoryIds
             : []
           : parseShopSearchParams(
-              new URLSearchParams(searchParamsKey),
-              categories
-            ).filters.categoryIds;
+            new URLSearchParams(searchParamsKey),
+            categories
+          ).filters.categoryIds;
         if (categoryIds.length) {
           query.set("categoryIds", categoryIds.join(","));
         }
@@ -507,66 +507,33 @@ export function AllProducts({
       <style dangerouslySetInnerHTML={{ __html: STORE_GRID_STYLES }} />
 
       <header className="vt-shop-head">
-        <nav className="vt-crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          {isCategoryPage ? (
-            <>
-              <Link href="/products">Shop</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">{categoryTitle}</span>
-            </>
-          ) : (
-            <span aria-current="page">Shop</span>
-          )}
-        </nav>
         <div className="vt-shop-head__row">
-          <div>
-            <p className="vt-eyebrow">
-              <FeatherEye className="vt-eyebrow__mark" />
-              {isCategoryPage ? "Shop by category" : "The pantry"}
-            </p>
-            <h1 className="vt-title vt-shop-head__title">
-              {isCategoryPage ? (
-                categoryTitle
-              ) : (
-                <>
-                  All <em>products</em>
-                </>
-              )}
-            </h1>
+          <h1 className="vt-title vt-shop-head__title">
+            {isCategoryPage ? (
+              categoryTitle
+            ) : (
+              <>
+                All <em>products</em>
+              </>
+            )}
+          </h1>
+          <div className="vt-shop-tools">
+            <button
+              type="button"
+              className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
+              onClick={() => setFilterSheetOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={filterSheetOpen}
+            >
+              <SlidersHorizontal aria-hidden />
+              Filters
+              {activeFilterCount ? (
+                <span className="vt-shop-tools__badge">{activeFilterCount}</span>
+              ) : null}
+            </button>
           </div>
-          <p className="vt-shop-head__count" aria-live="polite">
-            {catalogLoading && products.length === 0
-              ? "Loading products…"
-              : count > 0
-                ? `Showing ${products.length} of ${count} ${count === 1 ? "product" : "products"}`
-                : null}
-          </p>
         </div>
-        <div className="vt-shop-tools">
-          <button type="button" className="vt-shop-tools__back" onClick={goBack} aria-label="Go back">
-            <ArrowLeft aria-hidden />
-          </button>
-          <p className="vt-shop-tools__count" aria-hidden>
-            {catalogLoading && products.length === 0
-              ? "Loading…"
-              : `${count} ${count === 1 ? "item" : "items"}`}
-          </p>
-          <button
-            type="button"
-            className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
-            onClick={() => setFilterSheetOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={filterSheetOpen}
-          >
-            <SlidersHorizontal aria-hidden />
-            Filters
-            {activeFilterCount ? (
-              <span className="vt-shop-tools__badge">{activeFilterCount}</span>
-            ) : null}
-          </button>
-        </div>
+
         {hasSearch ? (
           <p className="vt-shop-head__search">
             Results for <strong>&ldquo;{search.trim()}&rdquo;</strong>
