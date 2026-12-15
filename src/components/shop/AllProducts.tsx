@@ -510,41 +510,6 @@ export function AllProducts({
               </>
             )}
           </h1>
-          <div className="vt-shop-tools">
-            <button
-              type="button"
-              className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
-              onClick={() => setFilterSheetOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={filterSheetOpen}
-            >
-              <SlidersHorizontal aria-hidden />
-              Filters
-              {activeFilterCount ? (
-                <span className="vt-shop-tools__badge">{activeFilterCount}</span>
-              ) : null}
-            </button>
-          </div>
-        </div>
-
-        {hasSearch ? (
-          <p className="vt-shop-head__search">
-            Results for <strong>&ldquo;{search.trim()}&rdquo;</strong>
-            <Link href={pathname}>Clear search</Link>
-          </p>
-        ) : null}
-      </header>
-
-      <MobileFilterSheet
-        open={filterSheetOpen}
-        onClose={closeFilterSheet}
-        categories={topCategories}
-        activeCategorySlug={pathCategorySlug}
-        allCategoriesActive={filters.categoryIds.length === 0}
-      />
-
-      <div className="store-catalog__layout">
-        <div className="store-catalog__main">
           <div className="store-category-icon-nav-wrap">
             {categoryNavError ? (
               <p className="store-category-icon-nav__error" role="alert">
@@ -606,7 +571,41 @@ export function AllProducts({
               </nav>
             )}
           </div>
+          <div className="vt-shop-tools">
+            <button
+              type="button"
+              className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
+              onClick={() => setFilterSheetOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={filterSheetOpen}
+            >
+              <SlidersHorizontal aria-hidden />
+              Filters
+              {activeFilterCount ? (
+                <span className="vt-shop-tools__badge">{activeFilterCount}</span>
+              ) : null}
+            </button>
+          </div>
+        </div>
 
+        {hasSearch ? (
+          <p className="vt-shop-head__search">
+            Results for <strong>&ldquo;{search.trim()}&rdquo;</strong>
+            <Link href={pathname}>Clear search</Link>
+          </p>
+        ) : null}
+      </header>
+
+      <MobileFilterSheet
+        open={filterSheetOpen}
+        onClose={closeFilterSheet}
+        categories={topCategories}
+        activeCategorySlug={pathCategorySlug}
+        allCategoriesActive={filters.categoryIds.length === 0}
+      />
+
+      <div className="store-catalog__layout">
+        <div className="store-catalog__main">
           {catalogLoading && products.length === 0 && (
             <StoreProductGridSkeleton />
           )}

@@ -396,6 +396,93 @@
   }
 }
 
+/* Desktop/tablet: title and category chips share one row. The chip rail
+   scrolls sideways when it runs out of room. */
+@media (min-width: 768px) {
+  .vt-shop .vt-shop-head__row {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .vt-shop .vt-shop-head__title {
+    flex: none;
+    margin: 0;
+  }
+
+  .vt-shop .vt-shop-head__row > .store-category-icon-nav-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .vt-shop .vt-shop-head__row .store-category-icon-nav {
+    flex-wrap: nowrap;
+    width: auto;
+    min-width: 0;
+    padding: 0.2rem 0.1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .vt-shop .vt-shop-head__row .store-category-icon-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Right-aligned when it fits; an auto margin (unlike justify-content)
+     keeps the start reachable once the rail overflows. */
+  .vt-shop .vt-shop-head__row .store-category-icon-nav > :first-child {
+    margin-left: auto;
+  }
+
+  .vt-shop .vt-shop-head__row .store-category-icon-nav__item {
+    flex: none;
+  }
+}
+
+/* Edge fades on the chip rail, driven by its own scroll position: only
+   present when it actually overflows, and only on the side with more chips. */
+@property --vt-rail-fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --vt-rail-fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 768px) {
+    .vt-shop .vt-shop-head__row .store-category-icon-nav {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--vt-rail-fade-l), #000 calc(100% - var(--vt-rail-fade-r)), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 var(--vt-rail-fade-l), #000 calc(100% - var(--vt-rail-fade-r)), transparent 100%);
+      animation: vt-rail-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+
+@keyframes vt-rail-fade {
+  0% {
+    --vt-rail-fade-l: 0px;
+    --vt-rail-fade-r: 48px;
+  }
+  10% {
+    --vt-rail-fade-l: 48px;
+  }
+  90% {
+    --vt-rail-fade-r: 48px;
+  }
+  100% {
+    --vt-rail-fade-l: 48px;
+    --vt-rail-fade-r: 0px;
+  }
+}
+
 /* ==========================================================================
    Product detail page
    ========================================================================== */
