@@ -1,7 +1,7 @@
 /* ==========================================================================
    Announcement marquee (every page). Messages load in
    components/header/AnnouncementBar.tsx; motion is driven by
-   components/header/AnnouncementBarMarquee.tsx; this file is the visual layer.
+   components/header/AnnouncementBarMarquee.tsx; motion is CSS-only.
    ========================================================================== */
 
 .vt-announce {
@@ -74,16 +74,12 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  cursor: grab;
+  cursor: default;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
-}
-
-.vt-announce__viewport.is-dragging {
-  cursor: grabbing;
 }
 
 .vt-announce__track {
@@ -92,6 +88,18 @@
   height: 100%;
   will-change: transform;
   backface-visibility: hidden;
+  animation: vt-announce-marquee 40s linear infinite;
+  animation-duration: calc(
+    (
+        var(--announce-text-width) +
+          var(--announce-message-count) *
+          (14px + 2 * clamp(1.75rem, 3.4vw, 3rem))
+      ) / 36px * 1s
+  );
+}
+
+@keyframes vt-announce-marquee {
+  to { transform: translateX(-12.5%); }
 }
 
 .vt-announce__group,
@@ -144,53 +152,13 @@
   animation-duration: 6s;
 }
 
-.vt-announce__viewport:hover .vt-announce__text {
-  color: #fff8e4;
-}
-
-.vt-announce.is-paused .vt-announce__rosette {
+.vt-announce__viewport:hover .vt-announce__track {
   animation-play-state: paused;
 }
 
-/* Pause / play control */
-.vt-announce__toggle {
-  position: relative;
-  z-index: 2;
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin: 0 clamp(0.6rem, 2vw, 1.25rem) 0 0.25rem;
-  padding: 0;
-  border: 1px solid rgba(251, 247, 238, 0.22);
-  border-radius: 50%;
-  background: transparent;
-  color: rgba(251, 247, 238, 0.75);
-  cursor: pointer;
-  opacity: 0.7;
-  transition: opacity 0.25s ease, border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+.vt-announce__viewport:hover .vt-announce__text {
+  color: #fff8e4;
 }
-
-.vt-announce__toggle:hover,
-.vt-announce__toggle:focus-visible {
-  border-color: var(--announce-gold);
-  color: var(--announce-gold);
-  opacity: 1;
-}
-
-.vt-announce__toggle:focus-visible {
-  outline: 2px solid var(--announce-gold);
-  outline-offset: 2px;
-}
-
-.vt-announce__toggle[aria-pressed="true"] {
-  border-color: rgba(235, 189, 58, 0.6);
-  color: var(--announce-gold);
-  opacity: 1;
-}
-
-
 
 /* Reduced motion: a still, centred message with no sheen or spin */
 @media (prefers-reduced-motion: reduce) {
@@ -211,11 +179,11 @@
   .vt-announce__track {
     justify-content: center;
     width: 100%;
+    animation: none;
     transform: none !important;
   }
 
-  .vt-announce__group:not(:first-child),
-  .vt-announce__toggle {
+  .vt-announce__group:not(:first-child) {
     display: none;
   }
 
