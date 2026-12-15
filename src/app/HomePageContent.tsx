@@ -10,6 +10,7 @@ import type { SectionHeadingProps } from "@/components/shared/SectionHeading";
 import { getWebSiteSchema } from "@/lib/schema";
 import { HomePromiseStrip } from "@/components/home/HomePromiseStrip";
 import { HomeCategoryShelf } from "@/components/home/HomeCategoryShelf";
+import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { HomeSectionHeader } from "@/components/home/HomeSectionHeader";
 import {
   HomeFeaturedProducts,
@@ -172,6 +173,8 @@ export default async function HomePageContent() {
       </div>
 
       <HomeCategoryShelf categories={categories} />
+
+      <HomeMarquee />
 
       {featuredTabs.length ? (
         <section className="vt-section vt-featured-section" aria-labelledby="vt-featured-title">
