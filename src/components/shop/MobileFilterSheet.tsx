@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { useHydrated } from "@/components/mobile/useHydrated";
-import { Grid2X2, Leaf, X } from "lucide-react";
+import { ChevronRight, Grid2X2, Leaf, X } from "lucide-react";
 import { type StoreFilterState } from "@/components/shop/StoreFiltersSidebar";
 
 type MobileFilterSheetProps = {
@@ -147,7 +147,12 @@ export function MobileFilterSheet({
           <span />
         </div>
         <div className="vt-sheet__head">
-          <h2 id={titleId} className="vt-sheet__title">Categories</h2>
+          <div className="vt-sheet__heading">
+            <h2 id={titleId} className="vt-sheet__title">Filters</h2>
+            <p className="vt-sheet__subtitle">
+              Browse all products or choose a category.
+            </p>
+          </div>
           <button type="button" className="vt-sheet__close" onClick={onClose} aria-label="Close categories" data-autofocus tabIndex={open ? 0 : -1}>
             <X aria-hidden />
           </button>
@@ -159,7 +164,7 @@ export function MobileFilterSheet({
               <nav className="vt-sheet__cats" aria-label="Browse product categories">
                 <Link
                   href="/products"
-                  className={`vt-sheet__cat${allCategoriesActive ? " is-active" : ""}`}
+                  className={`vt-sheet__cat vt-sheet__cat--all-products${allCategoriesActive ? " is-active" : ""}`}
                   aria-current={allCategoriesActive ? "page" : undefined}
                   tabIndex={open ? 0 : -1}
                   onClick={onClose}
@@ -167,7 +172,13 @@ export function MobileFilterSheet({
                   <span className="vt-sheet__cat-icon" aria-hidden>
                     <Grid2X2 />
                   </span>
-                  <span className="vt-sheet__cat-label">All Products</span>
+                  <span className="vt-sheet__cat-copy">
+                    <span className="vt-sheet__cat-label">All Products</span>
+                    <span className="vt-sheet__cat-description">Explore the complete collection</span>
+                  </span>
+                  <span className="vt-sheet__cat-arrow" aria-hidden>
+                    <ChevronRight />
+                  </span>
                 </Link>
                 {categories.map((category) => {
                   const active = category.slug.trim().toLowerCase() === activeCategorySlug;
