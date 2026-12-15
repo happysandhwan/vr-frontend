@@ -460,13 +460,6 @@ export function AllProducts({
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const activeFilterCount = countActiveFilters(filters, priceBounds);
   const closeFilterSheet = useCallback(() => setFilterSheetOpen(false), []);
-  const applySheetFilters = useCallback(
-    (next: Pick<StoreFilterState, "minPrice" | "maxPrice" | "minRating" | "minDiscount">) => {
-      setFilters((current) => ({ ...current, ...next }));
-      setPageNumber(1);
-    },
-    []
-  );
   const goBack = () => {
     if (window.history.length > 1) router.back();
     else router.push("/");
@@ -545,9 +538,6 @@ export function AllProducts({
       <MobileFilterSheet
         open={filterSheetOpen}
         onClose={closeFilterSheet}
-        value={filters}
-        priceBounds={priceBounds}
-        onApply={applySheetFilters}
         categories={topCategories}
         activeCategorySlug={pathCategorySlug}
         allCategoriesActive={filters.categoryIds.length === 0}

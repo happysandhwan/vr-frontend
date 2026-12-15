@@ -5,19 +5,12 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { useHydrated } from "@/components/mobile/useHydrated";
-import { Grid2X2, Leaf, Star, X } from "lucide-react";
-import {
-  RATING_FILTER_OPTIONS,
-  type StoreFilterState,
-} from "@/components/shop/StoreFiltersSidebar";
-import { DISCOUNT_FILTER_OPTIONS } from "@/utils/shopFilterUrl";
+import { Grid2X2, Leaf, X } from "lucide-react";
+import { type StoreFilterState } from "@/components/shop/StoreFiltersSidebar";
 
 type MobileFilterSheetProps = {
   open: boolean;
   onClose: () => void;
-  value: StoreFilterState;
-  priceBounds: { min: number; max: number };
-  onApply: (next: Pick<StoreFilterState, "minPrice" | "maxPrice" | "minRating" | "minDiscount">) => void;
   /** Top-level categories shown as a 4-column grid of links at the top of the sheet. */
   categories?: FilterSheetCategory[];
   /** Slug of the category page being viewed ("" on /products). */
@@ -33,22 +26,6 @@ export type FilterSheetCategory = {
   categoryIcon?: string | null;
 };
 
-type Draft = {
-  minPrice: string;
-  maxPrice: string;
-  minRating: number | null;
-  minDiscount: number | null;
-};
-
-function toDraft(value: StoreFilterState, bounds: { min: number; max: number }): Draft {
-  return {
-    minPrice: value.minPrice > bounds.min ? String(value.minPrice) : "",
-    maxPrice: value.maxPrice < bounds.max ? String(value.maxPrice) : "",
-    minRating: value.minRating,
-    minDiscount: value.minDiscount,
-  };
-}
-
 /** Number of filters (price, rating, discount) currently applied. */
 export function countActiveFilters(
   value: StoreFilterState,
@@ -62,16 +39,12 @@ export function countActiveFilters(
 }
 
 /**
- * Bottom sheet for the existing catalog filters (price, rating, discount).
- * It only edits a draft and hands the result to the catalog's own filter
- * state on Apply, so URL sync and fetching stay exactly as before.
+ * Bottom sheet listing the store categories as a 4-column grid of links
+ * (phones). Tapping a category closes the sheet and opens its page.
  */
 export function MobileFilterSheet({
   open,
   onClose,
-  value,
-  priceBounds,
-  onApply,
   categories = [],
   activeCategorySlug = "",
   allCategoriesActive = false,
@@ -80,17 +53,8 @@ export function MobileFilterSheet({
   const sheetRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const dragRef = useRef<{ startY: number; dy: number } | null>(null);
-  const [draft, setDraft] = useState<Draft>(() => toDraft(value, priceBounds));
   const mounted = useHydrated();
   const [dragOffset, setDragOffset] = useState(0);
-
-  // Fresh draft each time the sheet opens (state adjusted during render,
-  // not in an effect, so there is no extra render pass).
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) setDraft(toDraft(value, priceBounds));
-  }
 
   // Scroll lock, Escape to close, focus in and back out, simple focus trap.
   useEffect(() => {
@@ -153,19 +117,6 @@ export function MobileFilterSheet({
     if (dy > 90) onClose();
   };
 
-  const apply = () => {
-    const min = Number(draft.minPrice);
-    const max = Number(draft.maxPrice);
-    let minPrice = draft.minPrice && Number.isFinite(min) ? Math.max(priceBounds.min, min) : priceBounds.min;
-    let maxPrice = draft.maxPrice && Number.isFinite(max) ? Math.min(priceBounds.max, max) : priceBounds.max;
-    if (minPrice > maxPrice) [minPrice, maxPrice] = [maxPrice, minPrice];
-    onApply({ minPrice, maxPrice, minRating: draft.minRating, minDiscount: draft.minDiscount });
-    onClose();
-  };
-
-  const clear = () =>
-    setDraft({ minPrice: "", maxPrice: "", minRating: null, minDiscount: null });
-
   if (!mounted) return null;
 
   return createPortal(
@@ -173,7 +124,7 @@ export function MobileFilterSheet({
       <button
         type="button"
         className="vt-sheet__backdrop"
-        aria-label="Close filters"
+        aria-label="Close categories"
         tabIndex={-1}
         onClick={onClose}
       />
@@ -196,16 +147,15 @@ export function MobileFilterSheet({
           <span />
         </div>
         <div className="vt-sheet__head">
-          <h2 id={titleId} className="vt-sheet__title">Filters</h2>
-          <button type="button" className="vt-sheet__close" onClick={onClose} aria-label="Close filters" data-autofocus tabIndex={open ? 0 : -1}>
+          <h2 id={titleId} className="vt-sheet__title">Categories</h2>
+          <button type="button" className="vt-sheet__close" onClick={onClose} aria-label="Close categories" data-autofocus tabIndex={open ? 0 : -1}>
             <X aria-hidden />
           </button>
         </div>
 
         <div className="vt-sheet__body">
           {categories.length > 0 ? (
-            <section className="vt-sheet__group" aria-labelledby={`${titleId}-cats`}>
-              <h3 id={`${titleId}-cats`} className="vt-sheet__legend">Categories</h3>
+            <section className="vt-sheet__group">
               <nav className="vt-sheet__cats" aria-label="Browse product categories">
                 <Link
                   href="/products"
@@ -244,90 +194,6 @@ export function MobileFilterSheet({
               </nav>
             </section>
           ) : null}
-
-          <fieldset className="vt-sheet__group">
-            <legend>Price (Rs.)</legend>
-            <div className="vt-sheet__price">
-              <label>
-                <span>Min</span>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={priceBounds.min}
-                  placeholder="0"
-                  value={draft.minPrice}
-                  tabIndex={open ? 0 : -1}
-                  onChange={(event) => setDraft((d) => ({ ...d, minPrice: event.target.value }))}
-                />
-              </label>
-              <span className="vt-sheet__dash" aria-hidden>–</span>
-              <label>
-                <span>Max</span>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={priceBounds.min}
-                  placeholder="Any"
-                  value={draft.maxPrice}
-                  tabIndex={open ? 0 : -1}
-                  onChange={(event) => setDraft((d) => ({ ...d, maxPrice: event.target.value }))}
-                />
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset className="vt-sheet__group">
-            <legend>Customer rating</legend>
-            <div className="vt-sheet__chips">
-              {RATING_FILTER_OPTIONS.map((rating) => {
-                const active = draft.minRating === rating;
-                return (
-                  <button
-                    key={rating}
-                    type="button"
-                    className={`vt-sheet__chip${active ? " is-active" : ""}`}
-                    aria-pressed={active}
-                    tabIndex={open ? 0 : -1}
-                    onClick={() => setDraft((d) => ({ ...d, minRating: active ? null : rating }))}
-                  >
-                    {rating}
-                    <Star aria-hidden />
-                    &amp; up
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          <fieldset className="vt-sheet__group">
-            <legend>Discount</legend>
-            <div className="vt-sheet__chips">
-              {[...DISCOUNT_FILTER_OPTIONS].reverse().map((percent) => {
-                const active = draft.minDiscount === percent;
-                return (
-                  <button
-                    key={percent}
-                    type="button"
-                    className={`vt-sheet__chip${active ? " is-active" : ""}`}
-                    aria-pressed={active}
-                    tabIndex={open ? 0 : -1}
-                    onClick={() => setDraft((d) => ({ ...d, minDiscount: active ? null : percent }))}
-                  >
-                    {percent}% or more
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-        </div>
-
-        <div className="vt-sheet__foot">
-          <button type="button" className="vt-sheet__clear" onClick={clear} tabIndex={open ? 0 : -1}>
-            Clear all
-          </button>
-          <button type="button" className="vt-sheet__apply" onClick={apply} tabIndex={open ? 0 : -1}>
-            Show results
-          </button>
         </div>
       </div>
     </div>,
