@@ -24,6 +24,7 @@ export function HeaderBar({ categories }: HeaderBarProps) {
     label: category.name,
     url: `/category/${category.slug}`,
     children: [],
+    categoryIcon: category.categoryIcon,
   }));
   // The drawer also carries account & explore links, so keep it reachable
   // even when categories fail to load (cart & checkout keep the old rule).

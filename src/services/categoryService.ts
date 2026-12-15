@@ -61,6 +61,7 @@ export type HeaderParentCategory = {
     id: number;
     name: string;
     slug: string;
+    categoryIcon?: string | null;
 };
 
 async function loadParentCategories(): Promise<HeaderParentCategory[]> {
@@ -88,6 +89,7 @@ async function loadParentCategories(): Promise<HeaderParentCategory[]> {
                     id: row.id,
                     name: row.name.trim(),
                     slug,
+                    categoryIcon: row.categoryIcon ?? null,
                 };
             });
     } catch {

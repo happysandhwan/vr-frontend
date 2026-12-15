@@ -7,11 +7,12 @@ import {
   BookOpen,
   ChevronRight,
   Clock3,
+  Grid2X2,
   Info,
+  Leaf,
   LogOut,
   Mail,
   Package,
-  ShoppingBasket,
   UserRound,
   X,
 } from "lucide-react";
@@ -25,6 +26,7 @@ type MenuItemNode = {
   label: string;
   url: string;
   children: MenuItemNode[];
+  categoryIcon?: string | null;
 };
 
 type MobileNavigationProps = {
@@ -109,24 +111,47 @@ function AppDrawerNavigation({ items, isOpen, onClose }: MobileNavigationProps) 
 
       <div className="vt-drawer__scroll">
         <p className="vt-drawer__group">Shop</p>
-        <ul className="vt-drawer__list">
-          <li style={{ ["--nav-i" as string]: 0 }}>
-            <Link href="/products" onClick={onClose} tabIndex={tab} className={`vt-drawer__link vt-drawer__link--feature${isActive("/products") ? " is-active" : ""}`}>
-              <ShoppingBasket aria-hidden />
-              <span>Shop all products</span>
-              <ChevronRight aria-hidden className="vt-drawer__chev" />
-            </Link>
-          </li>
+        <nav className="vt-drawer__category-grid" aria-label="Shop categories">
+          <Link
+            href="/products"
+            onClick={onClose}
+            tabIndex={tab}
+            aria-current={isActive("/products") ? "page" : undefined}
+            style={{ ["--nav-i" as string]: 0 }}
+            className={`vt-sheet__cat vt-sheet__cat--all-products${isActive("/products") ? " is-active" : ""}`}
+          >
+            <span className="vt-sheet__cat-icon" aria-hidden>
+              <Grid2X2 />
+            </span>
+            <span className="vt-sheet__cat-copy">
+              <span className="vt-sheet__cat-label">All Products</span>
+              <span className="vt-sheet__cat-description">Explore the complete collection</span>
+            </span>
+            <span className="vt-sheet__cat-arrow" aria-hidden>
+              <ChevronRight />
+            </span>
+          </Link>
           {items.map((item, index) => (
-            <li key={item.id} style={{ ["--nav-i" as string]: index + 1 }}>
-              <Link href={item.url} onClick={onClose} tabIndex={tab} className={`vt-drawer__link${isActive(item.url) ? " is-active" : ""}`}>
-                <span className="vt-drawer__initial" aria-hidden>{item.label.charAt(0)}</span>
-                <span>{item.label}</span>
-                <ChevronRight aria-hidden className="vt-drawer__chev" />
-              </Link>
-            </li>
+            <Link
+              key={item.id}
+              href={item.url}
+              onClick={onClose}
+              tabIndex={tab}
+              aria-current={isActive(item.url) ? "page" : undefined}
+              style={{ ["--nav-i" as string]: index + 1 }}
+              className={`vt-sheet__cat${isActive(item.url) ? " is-active" : ""}`}
+            >
+              <span className="vt-sheet__cat-icon" aria-hidden>
+                {item.categoryIcon ? (
+                  <Image src={item.categoryIcon} alt="" fill sizes="56px" />
+                ) : (
+                  <Leaf />
+                )}
+              </span>
+              <span className="vt-sheet__cat-label">{item.label}</span>
+            </Link>
           ))}
-        </ul>
+        </nav>
 
         <p className="vt-drawer__group">Explore</p>
         <ul className="vt-drawer__list">

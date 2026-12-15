@@ -1371,6 +1371,11 @@
       animation: vt-drawer-in 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
       animation-delay: calc(var(--nav-i, 0) * 25ms + 80ms);
     }
+
+    .mobile-nav-overlay.is-open .vt-drawer__category-grid > a {
+      animation: vt-drawer-in 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-delay: calc(var(--nav-i, 0) * 25ms + 80ms);
+    }
   }
 }
 
