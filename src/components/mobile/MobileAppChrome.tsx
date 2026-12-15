@@ -2,12 +2,16 @@
 
 import { useEffect } from "react";
 
+/** Below this scroll position the header always stays visible. */
 const SCROLL_THRESHOLD = 140;
+/** Ignore tiny scroll jitter (trackpads, momentum) before switching state. */
+const SCROLL_DELTA = 8;
 
 /**
- * Mobile header behaviour: once the page scrolls down, the logo row slides
- * away and only the search bar stays pinned; scrolling up reveals it again.
- * Exposed as html[data-vt-scroll] + --vt-head-hide for the CSS in mobile.css.
+ * Header hide-on-scroll (all screen sizes): scrolling down slides the header
+ * away, scrolling up brings it back. Exposed as html[data-vt-scroll] =
+ * "top" | "down" | "up" for the CSS in header.css. The header stays put while
+ * search is open/focused or anything inside it has keyboard focus.
  */
 function useHeaderScrollState() {
   useEffect(() => {
@@ -15,45 +19,41 @@ function useHeaderScrollState() {
     let lastY = window.scrollY;
     let frame = 0;
 
-    const measure = () => {
-      const header = document.querySelector<HTMLElement>(".header");
-      const search = header?.querySelector<HTMLElement>(".header-search");
-      if (!header || !search) return;
-      const offset =
-        search.getBoundingClientRect().top - header.getBoundingClientRect().top - 8;
-      root.style.setProperty("--vt-head-hide", `${Math.max(0, Math.round(offset))}px`);
+    const headerBusy = () => {
+      const header = document.querySelector<HTMLElement>(".header:not(.vt-header-skeleton)");
+      if (!header) return false;
+      return Boolean(
+        header.querySelector(".header-search.is-open, .mobile-nav-overlay.is-open") ||
+          header.contains(document.activeElement)
+      );
     };
 
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      const searchFocused = Boolean(
-        document.activeElement?.closest?.(".header-search")
-      );
-      if (y < SCROLL_THRESHOLD || searchFocused) {
+      const delta = y - lastY;
+
+      if (y < SCROLL_THRESHOLD || headerBusy()) {
         root.dataset.vtScroll = "top";
-      } else if (y - lastY > 6) {
-        root.dataset.vtScroll = "down";
-      } else if (lastY - y > 6) {
-        root.dataset.vtScroll = "up";
+        lastY = y;
+        return;
       }
-      if (Math.abs(y - lastY) > 6 || y < SCROLL_THRESHOLD) lastY = y;
+      if (Math.abs(delta) < SCROLL_DELTA) return;
+
+      root.dataset.vtScroll = delta > 0 ? "down" : "up";
+      lastY = y;
     };
 
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
       delete root.dataset.vtScroll;
-      root.style.removeProperty("--vt-head-hide");
     };
   }, []);
 }
