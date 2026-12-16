@@ -17,15 +17,6 @@
   margin: 0 auto 0.35rem;
 }
 
-.categories-page__eyebrow {
-  margin: 0 0 0.45rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--vr-gold-dark);
-}
-
 .categories-page__title {
   margin: 0 0 0.55rem;
   font-family: var(--font-display);
@@ -52,8 +43,4 @@
   margin: 1rem auto;
   text-align: center;
   color: var(--vr-text-muted);
-}
-
-.categories-page__message--error {
-  color: #b42318;
 }

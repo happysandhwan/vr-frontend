@@ -59,7 +59,6 @@
   border-radius: 0;
 }
 
-.auth_container .imgBx,
 .auth_container .formBx,
 .auth_container .auth-brand-panel {
   position: relative;
@@ -133,30 +132,6 @@
   height: 64px;
   max-width: 280px;
   object-fit: contain;
-}
-
-.auth-brand-logo-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-xs);
-}
-
-.auth-brand-name {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--vr-forest, #0a2a1b);
-  letter-spacing: 0.01em;
-}
-
-.auth-brand-tagline {
-  font-family: var(--font-ui, Inter, sans-serif);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--vr-gold-dark, #a67c3d);
 }
 
 .auth-brand-heading {
@@ -277,11 +252,6 @@
   margin-bottom: 0.85rem;
 }
 
-.auth-modal-form.is-profile-step .auth-form-logo {
-  height: 40px;
-  margin-bottom: 0.55rem;
-}
-
 .auth-modal-form.is-profile-step .auth-form-title {
   font-size: 1.2rem;
 }
@@ -289,15 +259,6 @@
 .auth-modal-form.is-profile-step .auth-form-subtitle {
   margin-top: 0.3rem;
   font-size: 0.82rem;
-}
-
-.auth-form-logo {
-  display: block;
-  width: auto;
-  height: 48px;
-  max-width: 180px;
-  margin: 0 auto 0.85rem;
-  object-fit: contain;
 }
 
 .auth-form-shield {
@@ -623,45 +584,6 @@
   border-color: #ccc6bc;
 }
 
-.auth-or-divider {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-s);
-  color: #a39e96;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.auth-or-divider::before,
-.auth-or-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e6e2dc;
-}
-
-.auth-create-account {
-  margin: 0.15rem 0 0;
-  text-align: center;
-  font-size: 0.88rem;
-  color: var(--vr-text-muted, #666);
-}
-
-.auth-create-account button {
-  border: none;
-  background: none;
-  padding: 0;
-  font-size: inherit;
-  font-weight: 700;
-  color: var(--vr-forest, #0a2a1b);
-  cursor: pointer;
-}
-
-.auth-create-account button:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 .auth-trust-bar {
   display: flex;
   align-items: center;
@@ -743,26 +665,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.8s ease-out forwards;
-}
-
-.custom-modal-overlay {
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(8px);
-  z-index: 101;
-}
-
-.blur-header {
-  backdrop-filter: blur(8px);
-  transition: backdrop-filter 0.2s;
-}
-
-.modal-blur-wrapper {
-  backdrop-filter: blur(8px);
-  transition: backdrop-filter 0.2s;
 }
 
 @keyframes scale-in {

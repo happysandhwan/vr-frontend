@@ -49,7 +49,7 @@ export default async function ShopPage() {
 
   return (
     <>
-      <div className="vt-banner vt-shop-hero">
+      <div>
         <HeroBannerSection banners={banners.data} />
       </div>
       <JsonLd

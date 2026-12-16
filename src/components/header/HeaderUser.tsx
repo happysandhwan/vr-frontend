@@ -69,7 +69,7 @@ export function HeaderUser() {
           <User size={20} />
         </button>
         {showDropdown ? (
-          <div className="dropdown-menu profile-dropdown-menu">
+          <div className="profile-dropdown-menu">
             <div className="profile-dropdown-name">{user.name}</div>
             <Link
               href="/profile"

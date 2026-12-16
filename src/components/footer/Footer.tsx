@@ -72,7 +72,7 @@ export async function Footer() {
           </p>
         </div>
         <section className="footer-newsletter" aria-labelledby="footer-newsletter-title">
-          <div className="footer-newsletter__copy">
+          <div>
             <p className="footer-newsletter__eyebrow">Stay connected</p>
             <h2 id="footer-newsletter-title" className="footer-newsletter__title">
               A little goodness in your inbox

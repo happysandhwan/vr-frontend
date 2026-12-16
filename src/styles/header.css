@@ -73,7 +73,6 @@
   font-weight: 400;
 }
 
-
 .logo {
   display: flex;
   align-items: center;
@@ -120,33 +119,6 @@
   filter: none;
   transform: none;
   opacity: 1;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-s);
-}
-
-.dropdown {
-  position: absolute;
-  top: calc(100% + 0.35rem);
-  left: 0;
-  border: 1px solid rgba(10, 42, 27, 0.12);
-  background-color: var(--vr-white);
-  border-radius: 0;
-  box-shadow: 0 12px 30px rgba(10, 42, 27, 0.12);
-  min-width: 200px;
-  z-index: 1000;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-8px) scale(0.98);
-  transform-origin: top left;
-  transition:
-    opacity 0.22s ease,
-    transform 0.22s ease,
-    visibility 0.22s ease;
-  pointer-events: none;
 }
 
 .dropdown-item {
@@ -659,9 +631,6 @@
 }
 
 @media (max-width: 767px) {
-  .nav {
-    display: none;
-  }
 
   .header-menu-toggle {
     display: inline-flex;
@@ -1181,7 +1150,6 @@
   }
 }
 
-
 @media (max-width: 767px) {
   .header {
     --vt-logo-h: 50px;
@@ -1398,7 +1366,6 @@
     --vt-logo-h-condensed: 42px;
   }
 }
-
 
 @media (max-width: 767px) {
 

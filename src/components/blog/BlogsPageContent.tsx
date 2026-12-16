@@ -134,7 +134,7 @@ export function BlogsPageContent() {
     <section className="blogs-page vt-blogs">
       <div className="container blogs-page__inner">
         <header className="blogs-page__hero">
-          <div className="blogs-page__intro">
+          <div>
             <nav className="vt-crumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>

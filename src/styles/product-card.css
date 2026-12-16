@@ -89,15 +89,6 @@
   border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
-.product-card .badge__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
-  flex-shrink: 0;
-}
-
 .product-card .badge__value {
   font-size: 0.72rem;
   font-weight: 900;
@@ -111,14 +102,12 @@
   opacity: 0.95;
 }
 
-.product-card .badge--new,
 .product-card .badge.new {
   background: linear-gradient(135deg, #0d5c4d 0%, #147a68 48%, #1a8f7a 100%);
   color: #f4fff9;
 }
 
-.product-card .badge--sale,
-.product-card .badge.sale {
+.product-card .badge--sale {
   gap: 0.25rem;
   padding: 0.35rem 0.55rem;
   background: var(--primary-background, #024224);
@@ -326,12 +315,6 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
-  .product-card .badge__dot {
-    width: 5px;
-    height: 5px;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
-  }
-
   .product-card .badge__value {
     font-size: 0.66rem;
   }
@@ -340,8 +323,7 @@
     font-size: 0.52rem;
   }
 
-  .product-card .badge--sale,
-  .product-card .badge.sale {
+  .product-card .badge--sale {
     padding: 0.3rem 0.52rem 0.3rem 0.48rem;
   }
 

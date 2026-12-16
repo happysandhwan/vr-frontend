@@ -405,13 +405,13 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
 
   return (
     <PlaceOrderContext.Provider value={value}>
-      <div className="commerce-page commerce-surface place-order-flow chec-out-page">
-        <div className="commerce-container checkout-inner-content">
+      <div className="commerce-page commerce-surface place-order-flow">
+        <div className="commerce-container">
           <div className="add-cart-sec place-order-grid">
             <div className="productcards place-order-main cart-main">
               {children}
             </div>
-            <aside className="price-details cart-detail sticky-summary place-order-summary">
+            <aside className="price-details sticky-summary place-order-summary">
               <OrderSummary />
             </aside>
           </div>

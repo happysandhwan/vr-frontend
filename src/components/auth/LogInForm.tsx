@@ -343,7 +343,7 @@ const LogInForm = ({
         : "Get access to your Orders and Recommendations.";
 
   const formBody = (
-    <div className={isInline ? "checkout-login-form-body" : "auth-form-body"}>
+    <div className={isInline ? undefined : "auth-form-body"}>
       {step === "phone" ? (
         <form onSubmit={phoneFormik.handleSubmit} className="auth-form-fields">
           <PhoneInput

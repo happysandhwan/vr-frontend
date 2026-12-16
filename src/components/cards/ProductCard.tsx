@@ -254,10 +254,10 @@ export function ProductCard({
             aria-label={isAddingToCart ? "Adding to cart" : "Add to cart"}
           >
             <ShoppingCart />
-            <span className="add-to-cart-btn__label add-to-cart-btn__label--full">
+            <span className="add-to-cart-btn__label--full">
               {isAddingToCart ? "Adding..." : "Add to Cart"}
             </span>
-            <span className="add-to-cart-btn__label add-to-cart-btn__label--short">
+            <span className="add-to-cart-btn__label--short">
               {isAddingToCart ? "…" : "Add"}
             </span>
           </button>

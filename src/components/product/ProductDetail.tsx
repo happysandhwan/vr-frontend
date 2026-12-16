@@ -491,7 +491,7 @@ export default function ProductDetail({
         />
       </div>
 
-      <div className="product-detail-content product-detail-panel">
+      <div className="product-detail-panel">
         <div className="product-detail-meta-row">
           <div className="product-detail-meta-chips">
             {product.categoryName && (
@@ -615,7 +615,7 @@ export default function ProductDetail({
 
           {/* The result card already says it all; keep the line for progress/errors. */}
           {deliveryMode === "loading" ? (
-            <p role="status" aria-live="polite" className="vt-deliver__message is-loading">
+            <p role="status" aria-live="polite" className="vt-deliver__message">
               <Loader2 size={15} className="vt-deliver__spinner" aria-hidden="true" />
               Checking delivery for {pincode}…
             </p>

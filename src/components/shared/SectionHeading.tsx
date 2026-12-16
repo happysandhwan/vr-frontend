@@ -30,7 +30,7 @@ export function SectionHeading({
 
   return (
     <header
-      className={`section-header section-header--center`}
+      className="section-header"
     >
       {showEyebrow ? (
         <div className="section-eyebrow">

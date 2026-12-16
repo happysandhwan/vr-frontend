@@ -45,7 +45,7 @@ export default async function CategoryShopPage({
 
   return (
     <>
-      <div className="vt-banner vt-shop-hero">
+      <div>
         <HeroBannerSection banners={[categoryRes.data]} />
       </div>
       <JsonLd data={[

@@ -61,7 +61,7 @@ export function CommerceLayout({
 
   return (
     <>
-      <header className="commerce-header cart-header">
+      <header className="commerce-header">
         <div>
           <p className="commerce-eyebrow commerce-eyebrow--blog">{eyebrow}</p>
           <h1 className="vr-page-title">{title}</h1>

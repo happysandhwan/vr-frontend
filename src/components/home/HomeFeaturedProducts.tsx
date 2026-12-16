@@ -34,7 +34,7 @@ export function HomeFeaturedProducts({ tabs }: { tabs: FeaturedTab[] }) {
   }
 
   return (
-    <div className="vt-featured">
+    <div>
       {tabs.length > 1 ? (
         <div className="vt-tabs" role="tablist" aria-label="Featured product collections">
           {tabs.map((tab, index) => {

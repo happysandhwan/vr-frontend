@@ -73,7 +73,7 @@ function AppDrawerNavigation({ items, isOpen, onClose }: MobileNavigationProps) 
   return (
     <nav className="vt-drawer" aria-label="Mobile navigation">
       <div className="vt-drawer__head">
-        <Link href="/" className="vt-drawer__brand" onClick={onClose} tabIndex={tab} aria-label="Vrindavan Tattva home">
+        <Link href="/" onClick={onClose} tabIndex={tab} aria-label="Vrindavan Tattva home">
           <Image src="/logo/site-vertical-logo.svg" alt="Vrindavan Tattva" width={792} height={488} className="vt-drawer__logo" />
         </Link>
         <button type="button" className="vt-drawer__close" onClick={onClose} tabIndex={tab} aria-label="Close menu">

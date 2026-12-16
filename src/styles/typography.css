@@ -33,7 +33,7 @@ input, select, textarea, button {
 
 /* ---------- Editorial: section headings ---------- */
 
-.vt-title, .vt-journal__title, .section-title, .blog-section-title, .blogs-page__title, .categories-page__title, .product-reviews-title, .about-section h2, .about-cta h2, :is(.vt-home, .vt-cards) .home-product-section .section-title {
+.vt-title, .vt-journal__title, .section-title, .blogs-page__title, .categories-page__title, .product-reviews-title, .about-section h2, .about-cta h2, :is(.vt-home, .vt-cards) .home-product-section .section-title {
   font-family: var(--font-editorial);
   font-size: var(--fs-section);
   font-weight: 400;
@@ -59,7 +59,7 @@ input, select, textarea, button {
 
 /* ---------- Editorial: subheadings ---------- */
 
-.product-section-heading, .product-faq-heading, .blog-detail__faqs h2, .blog-detail__related h2, .account-profile-hero-copy h2, .store-empty-state h2, .home-story-copy h3 {
+.product-section-heading, .product-faq-heading, .blog-detail__faqs h2, .blog-detail__related h2, .account-profile-hero-copy h2, .store-empty-state h2 {
   font-family: var(--font-editorial);
   font-size: var(--fs-subheading);
   font-weight: 400;
@@ -107,7 +107,7 @@ input, select, textarea, button {
 
 /* ---------- Interface: text that previously used a heading font ---------- */
 
-.product-detail-title, .commerce-line-title, .commerce-surface .commerce-line-title, .category-card-title, .about-collection__label, .accordion-index, .accordion-question, .product-faq-accordion .accordion-header, .product-faq-accordion .accordion-index, .product-faq-accordion .accordion-question, .product-faq-support-item strong, .pdp-reviews__average, .account-profile-avatar, .checkout-login-advantages h4, .quality-promise-title, .why-choose-card-title, .home-story-highlight h3, .vt-deal__figure {
+.product-detail-title, .commerce-line-title, .commerce-surface .commerce-line-title, .category-card-title, .about-collection__label, .accordion-index, .accordion-question, .product-faq-accordion .accordion-header, .product-faq-accordion .accordion-index, .product-faq-accordion .accordion-question, .product-faq-support-item strong, .pdp-reviews__average, .account-profile-avatar, .checkout-login-advantages h4, .vt-deal__figure {
   font-family: var(--font-interface);
   letter-spacing: -0.005em;
 }
@@ -143,7 +143,7 @@ input, select, textarea, button {
 
 /* ---------- Buttons and CTAs ---------- */
 
-.vt-button, .vt-deal__cta, .product-cta-button, .commerce-checkout-btn, .pdp-reviews__write-btn, .product-faq-contact-btn {
+.vt-button, .vt-deal__cta, .product-cta-button, .pdp-reviews__write-btn, .product-faq-contact-btn {
   font-family: var(--font-interface);
   font-size: var(--fs-button);
   letter-spacing: 0.005em;

@@ -163,7 +163,7 @@ export function OrderSuccessContent() {
             </p>
           </section>
 
-          <aside className="thankyou-panel thankyou-summary">
+          <aside className="thankyou-panel">
             <h2>Order summary</h2>
             <ul className="commerce-summary-items">
               {order.items.map((item) => {

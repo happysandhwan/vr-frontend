@@ -32,16 +32,6 @@
   line-height: 0;
 }
 
-.cms-hero-banner--slide.cms-hero-banner--slick .slick-track {
-  display: flex;
-  align-items: stretch;
-}
-
-.cms-hero-banner--slide.cms-hero-banner--slick .slick-slide {
-  float: none;
-  height: auto;
-}
-
 .cms-hero-banner__slide-inner {
   position: relative;
   width: 100%;
@@ -78,77 +68,11 @@
   vertical-align: top;
 }
 
-.cms-hero-banner__variant--mobile {
-  display: block;
-}
-
-.cms-hero-banner__variant--desktop {
-  display: none;
-}
-
 .cms-hero-banner__fallback {
   width: 100%;
   min-height: 180px;
   aspect-ratio: 21 / 8;
   background: linear-gradient(135deg, var(--vr-forest-light), var(--vr-gold-dark));
-}
-
-.cms-hero-banner__shade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    90deg,
-    rgba(5, 26, 16, 0.62) 0%,
-    rgba(5, 26, 16, 0.28) 48%,
-    rgba(5, 26, 16, 0.08) 100%
-  );
-  pointer-events: none;
-}
-
-.cms-hero-banner__content {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-
-.cms-hero-banner__inner {
-  max-width: 40rem;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-  pointer-events: auto;
-}
-
-.cms-hero-banner__eyebrow {
-  margin: 0 0 0.65rem;
-  color: var(--vr-gold-light);
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.cms-hero-banner__title {
-  margin: 0 0 1.25rem;
-  color: #fff;
-  font-family: var(--font-editorial);
-  font-size: var(--fs-hero);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: var(--ls-display);
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-.cms-hero-banner__cta {
-  pointer-events: auto;
-  font-family: var(--font-interface);
-  font-size: var(--fs-button);
-  letter-spacing: 0.005em;
 }
 
 .cms-hero-banner__nav {
@@ -241,16 +165,6 @@
 .cms-hero-banner--slick .slick-dots.cms-hero-banner__dots li.slick-active button {
   width: 1.4rem;
   background: var(--vt-forest);
-}
-
-@media (min-width: 900px) {
-  .cms-hero-banner__variant--mobile {
-    display: none;
-  }
-
-  .cms-hero-banner__variant--desktop {
-    display: block;
-  }
 }
 
 @media (max-width: 899px) {

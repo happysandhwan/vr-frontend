@@ -145,7 +145,7 @@ export function AccountAddressesContent() {
   return loading ? (
     <AccountAddressesSkeleton />
   ) : (
-      <div className="account-addresses">
+      <div>
         <div className="account-addresses-toolbar">
           <p className="commerce-muted">
             Save multiple delivery addresses. Each can have a different name,

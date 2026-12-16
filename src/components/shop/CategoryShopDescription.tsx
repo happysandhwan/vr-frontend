@@ -21,7 +21,7 @@ export function CategoryShopDescription({
       aria-label={`${name} description`}
     >
       {isHtml ? (
-        <div className="ql-snow rich-html store-catalog__category-description">
+        <div className="rich-html store-catalog__category-description">
           <div
             className="ql-editor rich-html store-catalog__category-description-body"
             dangerouslySetInnerHTML={{ __html: normalizeSpaces(text) }}

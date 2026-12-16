@@ -13,7 +13,7 @@ export function HomeBestSellers({ products }: { products: HomeProduct[] }) {
   );
 
   return (
-    <section className="vt-section vt-bestsellers" aria-labelledby="vt-bestsellers-title">
+    <section className="vt-section" aria-labelledby="vt-bestsellers-title">
       <div className="container vt-bestsellers__layout">
         <div className="vt-bestsellers__lead">
           <p className="vt-eyebrow vt-eyebrow--on-dark">

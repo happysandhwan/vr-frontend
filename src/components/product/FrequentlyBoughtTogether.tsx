@@ -120,7 +120,7 @@ export function FrequentlyBoughtTogether({
       <div className="container">
         <div className="vt-fbt">
           <header className="vt-fbt__header">
-            <div className="vt-fbt__heading">
+            <div>
               <p className="vt-fbt__eyebrow">Build your combo</p>
               <h2 className="vt-fbt__title" id="vt-fbt-title">
                 Complete your <em>combo</em>

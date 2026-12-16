@@ -13,11 +13,6 @@
 
 /* ---------- Shared page primitives ---------- */
 
-.vt-page {
-  background: var(--vt-ivory);
-  color: var(--vt-ink);
-}
-
 .vt-crumbs {
   display: flex;
   flex-wrap: wrap;
@@ -2162,13 +2157,6 @@
 
 .vt-categories-page .categories-page__hero {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.vt-categories-page .categories-page__eyebrow {
-  color: var(--vt-gold-ink);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
 }
 
 .vt-categories-page .categories-page__title {

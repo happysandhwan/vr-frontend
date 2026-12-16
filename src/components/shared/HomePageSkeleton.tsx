@@ -32,7 +32,7 @@ export function HomePageSkeleton() {
         </div>
         <div className="vt-skel__arches">
           {Array.from({ length: 8 }, (_, index) => (
-            <div key={index} className="vt-skel__arch-item">
+            <div key={index}>
               <span className="vt-skel__arch vt-skel__shine" />
               <span className="vt-skel__line vt-skel__line--center vt-skel__shine" />
             </div>

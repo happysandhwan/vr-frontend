@@ -374,26 +374,6 @@
     stroke-width: 1.75;
   }
 
-  .vt-drawer__link--feature {
-    margin-bottom: 0.25rem;
-    background: var(--vt-paper);
-    font-weight: 600;
-  }
-
-  .vt-drawer__initial {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--vt-card);
-    border: 1px solid var(--vt-line);
-    color: var(--vt-forest);
-    font-family: var(--font-editorial);
-    font-size: 0.95rem;
-  }
-
   .vt-drawer__link > span:not(.vt-drawer__initial) {
     flex: 1;
     min-width: 0;

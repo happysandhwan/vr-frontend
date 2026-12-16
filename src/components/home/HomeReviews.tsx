@@ -78,7 +78,7 @@ export function HomeReviews({ reviews }: { reviews: HomeReview[] }) {
   const [featured, ...rest] = reviews;
 
   return (
-    <section className="vt-section vt-reviews" aria-labelledby="vt-reviews-title">
+    <section className="vt-section" aria-labelledby="vt-reviews-title">
       <div className="container">
         <HomeSectionHeader
           id="vt-reviews-title"

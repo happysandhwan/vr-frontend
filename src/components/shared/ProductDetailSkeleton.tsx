@@ -49,22 +49,22 @@ export function ProductDetailSkeleton() {
               <Bone className="sw-85" />
               <Bone className="sw-55" />
             </div>
-            <Bone className="vt-pdp-skel__line sw-12" />
+            <Bone className="sw-12" />
 
             <div className="vt-pdp-skel__copy">
-              <Bone className="vt-pdp-skel__line sw-full" />
-              <Bone className="vt-pdp-skel__line sw-90" />
-              <Bone className="vt-pdp-skel__line sw-60" />
+              <Bone className="sw-full" />
+              <Bone className="sw-90" />
+              <Bone className="sw-60" />
             </div>
 
             <hr className="vt-pdp-skel__rule" />
 
             <div className="vt-pdp-skel__row">
               <Bone className="vt-pdp-skel__price" />
-              <Bone className="vt-pdp-skel__line sw-5" />
+              <Bone className="sw-5" />
               <Bone className="vt-pdp-skel__pill sw-5" />
             </div>
-            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-6" />
+            <Bone className="vt-pdp-skel__line--sm sw-6" />
 
             <hr className="vt-pdp-skel__rule" />
 
@@ -76,16 +76,16 @@ export function ProductDetailSkeleton() {
                     <Bone className="vt-pdp-skel__variant-title" />
                     <Bone className="vt-pdp-skel__dot" />
                   </div>
-                  <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-60" />
-                  <Bone className="vt-pdp-skel__line sw-75" />
-                  <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-50" />
+                  <Bone className="vt-pdp-skel__line--sm sw-60" />
+                  <Bone className="sw-75" />
+                  <Bone className="vt-pdp-skel__line--sm sw-50" />
                   <span className="vt-pdp-skel__variant-foot" />
                 </div>
               ))}
             </div>
 
             <div className="vt-pdp-skel__delivery">
-              <Bone className="vt-pdp-skel__line sw-40" />
+              <Bone className="sw-40" />
               <div className="vt-pdp-skel__delivery-form">
                 <Bone className="vt-pdp-skel__field" />
                 <Bone className="vt-pdp-skel__button" />
@@ -103,7 +103,7 @@ export function ProductDetailSkeleton() {
               {range(3).map((index) => (
                 <div key={index} className="vt-pdp-skel__trust-item">
                   <Bone className="vt-pdp-skel__dot" />
-                  <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-full" />
+                  <Bone className="vt-pdp-skel__line--sm sw-full" />
                 </div>
               ))}
             </div>
@@ -112,18 +112,18 @@ export function ProductDetailSkeleton() {
 
         {/* Build your combo */}
         <div className="vt-pdp-skel__combo" aria-hidden="true">
-          <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-8" />
+          <Bone className="vt-pdp-skel__line--sm sw-8" />
           <Bone className="vt-pdp-skel__section-title" />
-          <Bone className="vt-pdp-skel__line sw-30" />
+          <Bone className="sw-30" />
           <div className="vt-pdp-skel__combo-body">
             <div className="vt-pdp-skel__combo-items">
               {range(3).map((index) => (
                 <div key={index} className="vt-pdp-skel__tile">
                   <Bone className="vt-pdp-skel__tile-media" />
                   <div className="vt-pdp-skel__tile-info">
-                    <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-40" />
-                    <Bone className="vt-pdp-skel__line sw-full" />
-                    <Bone className="vt-pdp-skel__line sw-50" />
+                    <Bone className="vt-pdp-skel__line--sm sw-40" />
+                    <Bone className="sw-full" />
+                    <Bone className="sw-50" />
                   </div>
                 </div>
               ))}
@@ -140,16 +140,16 @@ export function ProductDetailSkeleton() {
         {/* Description */}
         <div className="vt-pdp-skel__section vt-pdp-skel__story" aria-hidden="true">
           <div className="vt-pdp-skel__story-head">
-            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-60" />
+            <Bone className="vt-pdp-skel__line--sm sw-60" />
             <Bone className="vt-pdp-skel__section-title" />
             <Bone className="vt-pdp-skel__section-title sw-75" />
           </div>
           <div className="vt-pdp-skel__copy">
-            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--lg sw-60" />
+            <Bone className="vt-pdp-skel__line--lg sw-60" />
             {range(5).map((index) => (
               <Bone
                 key={index}
-                className={`vt-pdp-skel__line ${index === 4 ? "sw-55" : "sw-full"}`}
+                className={index === 4 ? "sw-55" : "sw-full"}
               />
             ))}
           </div>
@@ -158,23 +158,23 @@ export function ProductDetailSkeleton() {
         {/* Reviews */}
         <div className="vt-pdp-skel__section" aria-hidden="true">
           <Bone className="vt-pdp-skel__section-title" />
-          <Bone className="vt-pdp-skel__line sw-30" />
+          <Bone className="sw-30" />
           <div className="vt-pdp-skel__reviews">
             <div className="vt-pdp-skel__review-summary">
               <Bone className="vt-pdp-skel__score" />
               {range(5).map((index) => (
-                <Bone key={index} className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-full" />
+                <Bone key={index} className="vt-pdp-skel__line--sm sw-full" />
               ))}
             </div>
             <div className="vt-pdp-skel__review-list">
               {range(3).map((index) => (
                 <div key={index} className="vt-pdp-skel__review">
                   <div className="vt-pdp-skel__row is-between">
-                    <Bone className="vt-pdp-skel__line sw-12" />
-                    <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-6" />
+                    <Bone className="sw-12" />
+                    <Bone className="vt-pdp-skel__line--sm sw-6" />
                   </div>
-                  <Bone className="vt-pdp-skel__line sw-8" />
-                  <Bone className="vt-pdp-skel__line sw-75" />
+                  <Bone className="sw-8" />
+                  <Bone className="sw-75" />
                 </div>
               ))}
             </div>
@@ -186,17 +186,17 @@ export function ProductDetailSkeleton() {
       <section className="vt-pdp-skel__related" aria-hidden="true">
         <div className="container">
           <div className="vt-pdp-skel__related-head">
-            <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-8" />
+            <Bone className="vt-pdp-skel__line--sm sw-8" />
             <Bone className="vt-pdp-skel__section-title" />
           </div>
           <div className="vt-pdp-skel__cards">
             {range(5).map((index) => (
               <div key={index} className="vt-pdp-skel__card">
                 <Bone className="vt-pdp-skel__card-media" />
-                <Bone className="vt-pdp-skel__line vt-pdp-skel__line--sm sw-40" />
-                <Bone className="vt-pdp-skel__line sw-full" />
-                <Bone className="vt-pdp-skel__line sw-60" />
-                <Bone className="vt-pdp-skel__line sw-40" />
+                <Bone className="vt-pdp-skel__line--sm sw-40" />
+                <Bone className="sw-full" />
+                <Bone className="sw-60" />
+                <Bone className="sw-40" />
               </div>
             ))}
           </div>

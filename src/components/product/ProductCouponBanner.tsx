@@ -45,7 +45,7 @@ function CouponBannerCard({
   return (
     <button
       type="button"
-      className="product-coupon-banner product-coupon-banner--image-only"
+      className="product-coupon-banner--image-only"
       onClick={() => void handleClick()}
       aria-label={`Apply coupon ${coupon.couponCode}`}
     >

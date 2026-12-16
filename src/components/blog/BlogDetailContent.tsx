@@ -133,7 +133,7 @@ export function BlogDetailContent({ blog }: { blog: BlogDetail }) {
         )}
 
         <div className="blog-detail__back">
-          <Link href="/blogs" className="vt-button vt-button--ghost blog-detail__back-link">
+          <Link href="/blogs" className="vt-button vt-button--ghost">
             <ArrowLeft size={16} strokeWidth={1.9} aria-hidden="true" />
             Back to all articles
           </Link>

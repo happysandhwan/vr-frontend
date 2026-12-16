@@ -125,16 +125,6 @@
   border: 1px solid rgba(10, 42, 27, 0.08);
 }
 
-.account-empty-icon {
-  width: 3rem;
-  height: 3rem;
-  display: grid;
-  place-items: center;
-  border-radius: 0;
-  background: rgba(10, 42, 27, 0.06);
-  color: var(--vr-forest);
-}
-
 .account-empty h2 {
   margin: 0;
   color: var(--vr-forest);
@@ -314,17 +304,6 @@
 
 /* Orders */
 
-.account-orders {
-  display: grid;
-  gap: var(--gap-s);
-}
-
-.account-orders-summary {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--vr-text-light, #667066);
-}
-
 .account-order-list {
   list-style: none;
   margin: 0;
@@ -352,36 +331,10 @@
   color: inherit;
 }
 
-.account-order-card-top,
 .account-order-footer {
   display: flex;
   justify-content: space-between;
   gap: var(--gap-s);
-  align-items: center;
-}
-
-.account-order-number {
-  margin: 0;
-  font-weight: 700;
-  color: var(--vr-forest);
-  font-size: 0.98rem;
-}
-
-.account-order-date {
-  margin: 0.2rem 0 0;
-  font-size: 0.84rem;
-  color: var(--vr-text-light, #667066);
-}
-
-.account-order-mid {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--gap-m);
-  align-items: center;
-}
-
-.account-order-thumbs {
-  display: flex;
   align-items: center;
 }
 
@@ -413,19 +366,6 @@
   background: rgba(10, 42, 27, 0.08);
 }
 
-.account-order-title {
-  margin: 0;
-  color: var(--vr-ink, #1a1a1a);
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.account-order-meta-line {
-  margin: 0.3rem 0 0;
-  font-size: 0.86rem;
-  color: var(--vr-text-light, #667066);
-}
-
 .account-order-footer em {
   font-style: normal;
   font-weight: 700;
@@ -433,23 +373,11 @@
   color: var(--vr-forest);
 }
 
-.account-order-totals {
-  display: grid;
-  gap: var(--gap-xs);
-}
-
 .account-order-list-price {
   display: block;
   font-size: 0.82rem;
   color: var(--vr-text-light, #667066);
   text-decoration: line-through;
-}
-
-.account-order-saved {
-  display: block;
-  font-size: 0.78rem;
-  color: #1f6b35;
-  font-weight: 600;
 }
 
 .account-line-price {
@@ -475,14 +403,6 @@
   margin: 0.4rem 0 0;
   padding-left: 1.1rem;
   color: var(--vr-forest);
-}
-
-.account-order-view {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-xs);
-  font-size: 0.88rem;
-  color: var(--vr-gold-dark, #9a6f2e);
 }
 
 .account-status {
@@ -912,14 +832,6 @@
 
   .account-profile-hero {
     align-items: flex-start;
-  }
-
-  .account-order-card-top {
-    align-items: flex-start;
-  }
-
-  .account-order-mid {
-    grid-template-columns: 1fr;
   }
 }
 

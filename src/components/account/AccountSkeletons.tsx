@@ -108,7 +108,7 @@ export function AccountOrderDetailSkeleton() {
 
 export function AccountAddressesSkeleton({ count = 3 }: SkeletonProps) {
   return (
-    <div className="account-addresses" aria-busy="true" aria-live="polite">
+    <div aria-busy="true" aria-live="polite">
       <div className="account-addresses-toolbar account-addresses-toolbar--skeleton">
         <div className="account-skeleton-lines" style={{ flex: 1 }}>
           <div className="skeleton-line sk-w-70" />

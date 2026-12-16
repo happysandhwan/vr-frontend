@@ -48,7 +48,7 @@ function OrderSummarySkeleton({
 }) {
   return (
     <aside
-      className="commerce-summary cart-summary order-summary orderbg"
+      className="commerce-summary cart-summary order-summary"
       aria-busy="true"
       aria-label="Loading order summary"
     >
@@ -253,7 +253,7 @@ export function OrderSummary() {
   if (!hasItems) {
     return (
       <div className="order-summary-stack">
-        <aside className="commerce-summary cart-summary order-summary orderbg">
+        <aside className="commerce-summary cart-summary order-summary">
           <h2>Order Summary</h2>
           <div className="order-summary-empty">
             <Package size={40} strokeWidth={1.5} aria-hidden />
@@ -275,7 +275,7 @@ export function OrderSummary() {
 
   return (
     <div className="order-summary-stack">
-      <aside className="commerce-summary cart-summary order-summary orderbg">
+      <aside className="commerce-summary cart-summary order-summary">
         <h2>Order Summary</h2>
 
         <div className="commerce-summary-row">
@@ -404,12 +404,12 @@ export function OrderSummary() {
         ) : null}
 
         {checkoutError && isCheckout ? (
-          <p className="commerce-error checkout-summary-error" role="alert">
+          <p className="checkout-summary-error" role="alert">
             {checkoutError}
           </p>
         ) : null}
 
-        <div className="payment-summary-actions order-summary-actions">
+        <div>
           {isCheckout ? (
             <>
               <button

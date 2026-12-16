@@ -498,9 +498,3 @@
 .blog-detail__back {
   margin-top: 2.5rem;
 }
-
-.blog-section__view-all {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-}
