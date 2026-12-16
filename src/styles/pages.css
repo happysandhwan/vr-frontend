@@ -355,11 +355,6 @@
   padding: 0;
 }
 
-/* Skeletons pick up brand tones */
-.vt-shop :is(.store-skeleton, [class*="skeleton"]) {
-  border-radius: var(--vt-radius-sm);
-}
-
 @media (max-width: 767px) {
   .vt-shop .store-category-icon-nav {
     flex-wrap: nowrap;
