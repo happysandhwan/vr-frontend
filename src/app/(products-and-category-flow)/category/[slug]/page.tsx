@@ -63,7 +63,9 @@ export default async function CategoryShopPage({
       <JsonLd data={schemas} />
       <section className="store-catalog vt-shop vt-cards">
         <div className="container">
-          <Suspense fallback={<StoreCatalogSkeleton />}>
+          <Suspense
+            fallback={<StoreCatalogSkeleton title={categoryName || "Products"} />}
+          >
             <AllProducts
               key={category.slug}
               slug={slug}

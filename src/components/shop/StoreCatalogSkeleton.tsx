@@ -1,11 +1,19 @@
 "use client";
 
+import { SlidersHorizontal } from "lucide-react";
+
 type StoreProductGridSkeletonProps = {
   count?: number;
 };
 
 type StoreCatalogSkeletonProps = {
   fullPage?: boolean;
+  title?: string;
+};
+
+type StoreCatalogHeadingSkeletonProps = {
+  fullPage?: boolean;
+  title?: string;
 };
 
 export function StoreCategoryNavigationSkeleton() {
@@ -27,6 +35,40 @@ export function StoreCategoryNavigationSkeleton() {
         ))}
       </div>
     </div>
+  );
+}
+
+export function StoreCatalogHeadingSkeleton({
+  fullPage = false,
+  title = "Products",
+}: StoreCatalogHeadingSkeletonProps) {
+  return (
+    <h1
+      className="vt-title vt-shop-head__title store-catalog-skeleton__title store-skeleton-shimmer"
+      aria-hidden="true"
+    >
+      {fullPage ? (
+        <>
+          All <em>products</em>
+        </>
+      ) : (
+        title
+      )}
+    </h1>
+  );
+}
+
+export function StoreCatalogFilterSkeleton() {
+  return (
+    <span
+      className="vt-shop-tools__filter store-catalog-skeleton__filter"
+      aria-hidden="true"
+    >
+      <SlidersHorizontal className="store-catalog-skeleton__filter-icon" />
+      <span className="store-catalog-skeleton__filter-label store-skeleton-shimmer">
+        Filters
+      </span>
+    </span>
   );
 }
 
@@ -78,21 +120,32 @@ export function StoreProductGridSkeleton({
 
 export function StoreCatalogSkeleton({
   fullPage = false,
+  title = "Products",
 }: StoreCatalogSkeletonProps) {
   const content = (
-    <div className="store-catalog__layout" aria-busy="true">
-      <div className="store-catalog__main">
-        <StoreCategoryNavigationSkeleton />
-        <StoreProductGridSkeleton />
+    <>
+      <header className="vt-shop-head">
+        <div className="vt-shop-head__row">
+          <StoreCatalogHeadingSkeleton fullPage={fullPage} title={title} />
+          <StoreCategoryNavigationSkeleton />
+          <div className="vt-shop-tools" aria-hidden="true">
+            <StoreCatalogFilterSkeleton />
+          </div>
+        </div>
+      </header>
+      <div className="store-catalog__layout" aria-busy="true">
+        <div className="store-catalog__main">
+          <StoreProductGridSkeleton />
+        </div>
       </div>
-    </div>
+    </>
   );
 
   if (!fullPage) return content;
 
   return (
-    <section className="store-catalog" aria-busy="true">
-      <div className="container store-catalog__inner">{content}</div>
+    <section className="store-catalog vt-shop vt-cards" aria-busy="true">
+      <div className="container">{content}</div>
     </section>
   );
 }

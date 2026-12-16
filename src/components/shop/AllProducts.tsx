@@ -21,6 +21,8 @@ import {
   StoreProductCard,
 } from "@/components/shop/StoreProductCard";
 import {
+  StoreCatalogFilterSkeleton,
+  StoreCatalogHeadingSkeleton,
   StoreCategoryNavigationSkeleton,
   StoreProductGridSkeleton,
 } from "@/components/shop/StoreCatalogSkeleton";
@@ -501,15 +503,22 @@ export function AllProducts({
 
       <header className="vt-shop-head">
         <div className="vt-shop-head__row">
-          <h1 className="vt-title vt-shop-head__title">
-            {isCategoryPage ? (
-              categoryTitle
-            ) : (
-              <>
-                All <em>products</em>
-              </>
-            )}
-          </h1>
+          {catalogLoading && products.length === 0 ? (
+            <StoreCatalogHeadingSkeleton
+              fullPage={!isCategoryPage}
+              title={categoryTitle}
+            />
+          ) : (
+            <h1 className="vt-title vt-shop-head__title">
+              {isCategoryPage ? (
+                categoryTitle
+              ) : (
+                <>
+                  All <em>products</em>
+                </>
+              )}
+            </h1>
+          )}
           <div className="store-category-icon-nav-wrap">
             {categoryNavError ? (
               <p className="store-category-icon-nav__error" role="alert">
@@ -572,19 +581,23 @@ export function AllProducts({
             )}
           </div>
           <div className="vt-shop-tools">
-            <button
-              type="button"
-              className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
-              onClick={() => setFilterSheetOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={filterSheetOpen}
-            >
-              <SlidersHorizontal aria-hidden />
-              Filters
-              {activeFilterCount ? (
-                <span className="vt-shop-tools__badge">{activeFilterCount}</span>
-              ) : null}
-            </button>
+            {catalogLoading && products.length === 0 ? (
+              <StoreCatalogFilterSkeleton />
+            ) : (
+              <button
+                type="button"
+                className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
+                onClick={() => setFilterSheetOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={filterSheetOpen}
+              >
+                <SlidersHorizontal aria-hidden />
+                Filters
+                {activeFilterCount ? (
+                  <span className="vt-shop-tools__badge">{activeFilterCount}</span>
+                ) : null}
+              </button>
+            )}
           </div>
         </div>
 

@@ -169,7 +169,7 @@
 
 /* Category navigation: pill chips, a swipe rail on small screens. */
 .vt-shop .store-category-icon-nav-wrap {
-  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  /* margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); */
 }
 
 .vt-shop .store-category-icon-nav {
