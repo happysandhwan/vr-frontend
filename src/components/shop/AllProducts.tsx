@@ -696,10 +696,6 @@ export function AllProducts({
     </>
   );
 
-  if (isCategoryPage) {
-    return catalogBody;
-  }
-
   return (
     <section className="store-catalog vt-shop vt-cards">
       <div className="container">{catalogBody}</div>

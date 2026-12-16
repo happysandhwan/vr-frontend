@@ -42,42 +42,39 @@ export default async function CategoryShopPage({
     .replace(/\s+/g, " ")
     .trim();
   const categoryPath = `/category/${category.slug}`;
-  const schemas = [
-    getCollectionPageSchema({
-      name: category.name,
-      path: categoryPath,
-      description: plainDescription || undefined,
-    }),
-    getBreadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Shop", path: "/products" },
-      { name: category.name, path: categoryPath },
-    ]),
-  ];
 
   return (
     <>
       <div className="vt-banner vt-shop-hero">
         <HeroBannerSection banners={[categoryRes.data]} />
       </div>
-      <JsonLd data={schemas} />
-      <section className="store-catalog vt-shop vt-cards">
-        <div className="container">
-          <Suspense
-            fallback={<StoreCatalogSkeleton title={categoryName || "Products"} />}
-          >
-            <AllProducts
-              key={category.slug}
-              slug={slug}
-              initialCategory={category}
-            />
-          </Suspense>
-          <CategoryShopDescription
-            name={categoryName}
-            description={category.description}
-          />
-        </div>
-      </section>
+      <JsonLd data={[
+        getCollectionPageSchema({
+          name: category.name,
+          path: categoryPath,
+          description: plainDescription || undefined,
+        }),
+        getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Shop", path: "/products" },
+          { name: category.name, path: categoryPath },
+        ]),
+      ]} />
+      <Suspense
+        fallback={<StoreCatalogSkeleton title={categoryName || "Products"} />}
+      >
+        <AllProducts
+          key={category.slug}
+          slug={slug}
+          initialCategory={category}
+        />
+      </Suspense>
+      <Suspense>
+        <CategoryShopDescription
+          name={categoryName}
+          description={category.description}
+        />
+      </Suspense>
     </>
   );
 }

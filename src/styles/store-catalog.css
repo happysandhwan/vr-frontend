@@ -149,10 +149,6 @@
   }
 }
 
-.store-catalog__category-description-shell {
-  width: 100%;
-}
-
 .store-catalog__category-description .ql-editor,
 .store-catalog__category-description-body {
   height: auto;
