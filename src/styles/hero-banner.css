@@ -63,6 +63,10 @@
   width: 100%;
   height: auto;
   max-width: 100%;
+  /* Reserve the banner's space before the image loads (CMS banners are
+     1920x640 / 1200x400 = 3:1, mobile 800x400 = 2:1), so content below
+     does not jump. */
+  aspect-ratio: 3 / 1;
   object-fit: contain;
   object-position: center;
   vertical-align: top;
@@ -187,6 +191,10 @@
 }
 
 @media (max-width: 767px) {
+  .cms-hero-banner__image {
+    aspect-ratio: 2 / 1;
+  }
+
   .cms-hero-banner__media,
   .cms-hero-banner__slide-inner,
   .cms-hero-banner--slick .slick-list {

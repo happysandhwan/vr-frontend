@@ -122,30 +122,26 @@ export function StoreCatalogSkeleton({
   fullPage = false,
   title = "Products",
 }: StoreCatalogSkeletonProps) {
-  const content = (
-    <>
-      <header className="vt-shop-head">
-        <div className="vt-shop-head__row">
-          <StoreCatalogHeadingSkeleton fullPage={fullPage} title={title} />
-          <StoreCategoryNavigationSkeleton />
-          <div className="vt-shop-tools" aria-hidden="true">
-            <StoreCatalogFilterSkeleton />
-          </div>
-        </div>
-      </header>
-      <div className="store-catalog__layout" aria-busy="true">
-        <div className="store-catalog__main">
-          <StoreProductGridSkeleton />
-        </div>
-      </div>
-    </>
-  );
-
-  if (!fullPage) return content;
-
+  // Always inside the same section/container as the real catalog
+  // (AllProducts), so the heading does not jump when data arrives.
   return (
     <section className="store-catalog vt-shop vt-cards" aria-busy="true">
-      <div className="container">{content}</div>
+      <div className="container">
+        <header className="vt-shop-head">
+          <div className="vt-shop-head__row">
+            <StoreCatalogHeadingSkeleton fullPage={fullPage} title={title} />
+            <StoreCategoryNavigationSkeleton />
+            <div className="vt-shop-tools" aria-hidden="true">
+              <StoreCatalogFilterSkeleton />
+            </div>
+          </div>
+        </header>
+        <div className="store-catalog__layout" aria-busy="true">
+          <div className="store-catalog__main">
+            <StoreProductGridSkeleton />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

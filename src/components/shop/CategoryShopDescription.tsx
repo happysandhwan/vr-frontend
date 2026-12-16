@@ -16,20 +16,21 @@ export function CategoryShopDescription({
   const isHtml = /<[a-z][\s\S]*>/i.test(text);
 
   return (
-    <article
-      className="container"
-      aria-label={`${name} description`}
-    >
-      {isHtml ? (
-        <div className="rich-html store-catalog__category-description">
-          <div
-            className="ql-editor rich-html store-catalog__category-description-body"
-            dangerouslySetInnerHTML={{ __html: normalizeSpaces(text) }}
-          />
-        </div>
-      ) : (
-        <p className="store-catalog__category-description-copy">{text}</p>
-      )}
-    </article>
+    <section className="vt-shop-desc" aria-label={`${name} description`}>
+      <div className="container">
+        {isHtml ? (
+          <div className="rich-html store-catalog__category-description">
+            <div
+              className="ql-editor rich-html store-catalog__category-description-body"
+              dangerouslySetInnerHTML={{ __html: normalizeSpaces(text) }}
+            />
+          </div>
+        ) : (
+          <p className="store-catalog__category-description store-catalog__category-description-copy">
+            {text}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

@@ -148,7 +148,7 @@ function HeroSlide({ banner }: { banner: Banner }) {
             src={desktopSrc}
             alt={alt}
             width={1920}
-            height={700}
+            height={640}
             className="cms-hero-banner__image"
             sizes="100vw"
             priority

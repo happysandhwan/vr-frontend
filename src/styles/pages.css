@@ -103,10 +103,13 @@
    Catalog: /products and /category/[slug]
    ========================================================================== */
 
+/* Page rhythm: banner -> heading gets room to breathe; grid -> description
+   and description -> footer share one section gap. */
 .vt-shop {
   background: var(--vt-ivory);
   color: var(--vt-ink);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .vt-shop-head {
@@ -318,9 +321,15 @@
   transform: translateY(-2px);
 }
 
-/* Category description below the grid */
-.vt-shop .store-catalog__category-description {
-  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+/* Category description below the grid (its own full-width band, same
+   background as the catalog so there is no seam). */
+.vt-shop-desc {
+  background: var(--vt-ivory);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.vt-shop-desc .store-catalog__category-description {
+  margin: 0;
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   border: 1px solid var(--vt-line);
   border-radius: var(--vt-radius-lg);
@@ -329,8 +338,16 @@
   line-height: 1.75;
 }
 
-.vt-shop .store-catalog__category-description .ql-editor {
+.vt-shop-desc .store-catalog__category-description .ql-editor {
   padding: 0;
+}
+
+.vt-shop-desc .store-catalog__category-description-body > :first-child {
+  margin-top: 0;
+}
+
+.vt-shop-desc .store-catalog__category-description-body > :last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 767px) {
