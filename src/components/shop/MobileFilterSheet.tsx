@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useHydrated } from "@/components/mobile/useHydrated";
 import { ChevronRight, Grid2X2, Leaf, X } from "lucide-react";
-import { type StoreFilterState } from "@/components/shop/StoreFiltersSidebar";
 
 type MobileFilterSheetProps = {
   open: boolean;
@@ -25,18 +24,6 @@ export type FilterSheetCategory = {
   slug: string;
   categoryIcon?: string | null;
 };
-
-/** Number of filters (price, rating, discount) currently applied. */
-export function countActiveFilters(
-  value: StoreFilterState,
-  bounds: { min: number; max: number }
-) {
-  let total = 0;
-  if (value.minPrice > bounds.min || value.maxPrice < bounds.max) total += 1;
-  if (value.minRating) total += 1;
-  if (value.minDiscount) total += 1;
-  return total;
-}
 
 /**
  * Bottom sheet listing the store categories as a 4-column grid of links

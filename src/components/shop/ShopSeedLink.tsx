@@ -14,7 +14,7 @@ type ShopSeedLinkProps = {
   children: ReactNode;
 };
 
-/** Link to /products with filter query params in the URL. */
+/** Link to products or a category using URL state. */
 export function ShopSeedLink({
   href,
   seed,

@@ -1,7 +1,3 @@
-import type { StoreFilterState } from "@/components/shop/StoreFiltersSidebar";
-
-/** Shared by URL parsing (server) and the shop sidebar (client). */
-export const DISCOUNT_FILTER_OPTIONS = [50, 40, 30, 20, 10] as const;
 import {
   categoryIdsToTopLevelSlugs,
   categorySlugsToExpandedIds,
@@ -9,16 +5,14 @@ import {
   type FlatCategoryOption,
 } from "@/utils/categoryFilterHelpers";
 
+export type ShopFilterState = {
+  categoryIds: number[];
+};
+
 export type ShopUrlState = {
-  filters: Partial<StoreFilterState> & {
-    categoryIds: number[];
-    minRating: number | null;
-    minDiscount: number | null;
-  };
+  filters: ShopFilterState;
   search: string;
   pageNumber: number;
-  minPrice?: number;
-  maxPrice?: number;
 };
 
 export type ShopFilterSeed = {
@@ -28,10 +22,6 @@ export type ShopFilterSeed = {
   categoryIds?: number[];
   search?: string;
   page?: number;
-  minPrice?: number;
-  maxPrice?: number;
-  minRating?: number;
-  minDiscount?: number;
 };
 
 function parseNumberList(raw: string | null): number[] {
@@ -80,50 +70,19 @@ export function parseShopSearchParams(
   const pageNumber =
     Number.isFinite(pageRaw) && pageRaw > 0 ? Math.floor(pageRaw) : 1;
 
-  const minPriceRaw = searchParams.get("minPrice");
-  const maxPriceRaw = searchParams.get("maxPrice");
-  const minPrice =
-    minPriceRaw != null && minPriceRaw !== ""
-      ? Number(minPriceRaw)
-      : undefined;
-  const maxPrice =
-    maxPriceRaw != null && maxPriceRaw !== ""
-      ? Number(maxPriceRaw)
-      : undefined;
-
-  const minRatingRaw = Number(searchParams.get("minRating"));
-  const minRating =
-    Number.isFinite(minRatingRaw) && minRatingRaw >= 1 && minRatingRaw <= 5
-      ? Math.floor(minRatingRaw)
-      : null;
-
-  const minDiscountRaw = Number(searchParams.get("minDiscount"));
-  const minDiscount = (DISCOUNT_FILTER_OPTIONS as readonly number[]).includes(
-    minDiscountRaw
-  )
-    ? minDiscountRaw
-    : null;
-
   return {
     filters: {
       categoryIds,
-      minRating,
-      minDiscount,
     },
     search,
     pageNumber,
-    minPrice:
-      minPrice != null && Number.isFinite(minPrice) ? minPrice : undefined,
-    maxPrice:
-      maxPrice != null && Number.isFinite(maxPrice) ? maxPrice : undefined,
   };
 }
 
 type BuildShopQueryArgs = {
-  filters: StoreFilterState;
+  filters: ShopFilterState;
   search: string;
   pageNumber: number;
-  priceBounds: { min: number; max: number };
   categories: FlatCategoryOption[];
   /** When true, category lives in the path (`/category/[slug]`) — omit from query */
   omitCategory?: boolean;
@@ -134,7 +93,6 @@ export function buildShopQueryString({
   filters,
   search,
   pageNumber,
-  priceBounds,
   categories,
   omitCategory = false,
 }: BuildShopQueryArgs): string {
@@ -150,21 +108,6 @@ export function buildShopQueryString({
     }
   }
 
-  const priceActive =
-    filters.minPrice > priceBounds.min || filters.maxPrice < priceBounds.max;
-  if (priceActive) {
-    params.set("minPrice", String(filters.minPrice));
-    params.set("maxPrice", String(filters.maxPrice));
-  }
-
-  if (filters.minRating) {
-    params.set("minRating", String(filters.minRating));
-  }
-
-  if (filters.minDiscount) {
-    params.set("minDiscount", String(filters.minDiscount));
-  }
-
   if (search.trim()) {
     params.set("search", search.trim());
   }
@@ -176,7 +119,7 @@ export function buildShopQueryString({
 }
 
 /**
- * Build shop href from a filter seed.
+ * Build a shop href from a category/search seed.
  * Single category → `/category/{slug}` (tid-web style).
  * Multi / no category → `/products?...`
  */
@@ -195,19 +138,6 @@ export function buildShopHref(seed?: ShopFilterSeed): string {
   if (seed.page && seed.page > 1) {
     params.set("page", String(seed.page));
   }
-  if (seed.minPrice != null && Number.isFinite(seed.minPrice)) {
-    params.set("minPrice", String(seed.minPrice));
-  }
-  if (seed.maxPrice != null && Number.isFinite(seed.maxPrice)) {
-    params.set("maxPrice", String(seed.maxPrice));
-  }
-  if (seed.minRating != null && Number.isFinite(seed.minRating) && seed.minRating >= 1) {
-    params.set("minRating", String(Math.floor(seed.minRating)));
-  }
-  if (seed.minDiscount != null && Number.isFinite(seed.minDiscount) && seed.minDiscount > 0) {
-    params.set("minDiscount", String(Math.floor(seed.minDiscount)));
-  }
-
   const qs = params.toString();
 
   // Dedicated category page (same layout as store)

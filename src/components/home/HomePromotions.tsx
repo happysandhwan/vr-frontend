@@ -25,7 +25,7 @@ export function HomePromotions({ tiles, dealDiscount, dealCount }: HomePromotion
     <section className="vt-section vt-promos" aria-label="Promotions">
       <div className="container vt-promos__grid">
         {dealDiscount > 0 ? (
-          <Link href={buildShopHref({ minDiscount: 1 })} className="vt-deal">
+          <Link href={buildShopHref()} className="vt-deal">
             <span className="vt-deal__icon" aria-hidden="true">
               <BadgePercent size={22} strokeWidth={1.6} />
             </span>
@@ -40,7 +40,7 @@ export function HomePromotions({ tiles, dealDiscount, dealCount }: HomePromotion
               favourites{dealCount > 1 ? `, across ${dealCount} products on offer` : ""}.
             </span>
             <span className="vt-deal__cta">
-              Shop the offers
+              Browse products
               <ArrowRight size={16} strokeWidth={1.9} aria-hidden="true" />
             </span>
           </Link>

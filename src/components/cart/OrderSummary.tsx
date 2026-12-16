@@ -8,7 +8,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ShopSeedLink } from "@/components/shop/ShopSeedLink";
 import {
   ArrowLeft,
   Heart,
@@ -263,13 +262,9 @@ export function OrderSummary() {
               <Link href="/products" className="cart-btn cart-btn-secondary">
                 New Arrivals
               </Link>
-              <ShopSeedLink
-                href="/products"
-                seed={{ minDiscount: 10 }}
-                className="cart-btn cart-btn-secondary"
-              >
-                Best Deals
-              </ShopSeedLink>
+              <Link href="/products" className="cart-btn cart-btn-secondary">
+                Browse Products
+              </Link>
             </div>
           </div>
         </aside>

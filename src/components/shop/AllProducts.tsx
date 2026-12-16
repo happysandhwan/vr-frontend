@@ -14,10 +14,6 @@ import { ArrowLeft, ArrowRight, Grid2X2, Leaf, ShoppingBag, SlidersHorizontal, S
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
 import { getData } from "@/services/api/apiService";
 import {
-  type StoreCategoryOption,
-  type StoreFilterState,
-} from "@/components/shop/StoreFiltersSidebar";
-import {
   StoreProductCard,
 } from "@/components/shop/StoreProductCard";
 import {
@@ -31,14 +27,12 @@ import {
   buildShopQueryString,
   normalizeQueryString,
   parseShopSearchParams,
+  type ShopFilterState,
 } from "@/utils/shopFilterUrl";
 import { categorySlugsToExpandedIds } from "@/utils/categoryFilterHelpers";
 import { Product } from "@/services/productService";
 import { FeatherEye } from "@/components/home/HomeSectionHeader";
-import {
-  MobileFilterSheet,
-  countActiveFilters,
-} from "@/components/shop/MobileFilterSheet";
+import { MobileFilterSheet } from "@/components/shop/MobileFilterSheet";
 
 const STORE_GRID_STYLES = `
 .store-catalog__grid {
@@ -98,6 +92,15 @@ type StoreCategoryNavItem = {
   categoryIcon?: string | null;
 };
 
+type StoreCategoryOption = {
+  id: number;
+  name: string;
+  slug: string;
+  parentId?: number | null;
+  description?: string | null;
+  image?: string | null;
+};
+
 type CategoryListApiResponse = {
   success?: boolean;
   message?: string;
@@ -154,18 +157,11 @@ function getTopCategories(): Promise<StoreCategoryNavItem[]> {
   return topCategoriesRequest;
 }
 
-const DEFAULT_PRICE_BOUNDS = { min: 0, max: 100000 };
-
 function buildDefaultFilters(
-  bounds: { min: number; max: number },
-  overrides: Partial<StoreFilterState> = {}
-): StoreFilterState {
+  overrides: Partial<ShopFilterState> = {}
+): ShopFilterState {
   return {
-    minPrice: bounds.min,
-    maxPrice: bounds.max,
     categoryIds: [],
-    minRating: null,
-    minDiscount: null,
     ...overrides,
   };
 }
@@ -210,15 +206,12 @@ export function AllProducts({
     () => topCategoriesCache === null
   );
   const [categoryNavError, setCategoryNavError] = useState("");
-  const priceBounds = DEFAULT_PRICE_BOUNDS;
-  const [filters, setFilters] = useState<StoreFilterState>(() =>
-    buildDefaultFilters(priceBounds, {
+  const [filters, setFilters] = useState<ShopFilterState>(() =>
+    buildDefaultFilters({
       ...initialUrlState.filters,
       categoryIds: initialCategory
         ? [initialCategory.id]
         : initialUrlState.filters.categoryIds,
-      minPrice: initialUrlState.minPrice ?? priceBounds.min,
-      maxPrice: initialUrlState.maxPrice ?? priceBounds.max,
     })
   );
   const loadedCategorySlug =
@@ -231,8 +224,7 @@ export function AllProducts({
   const applyUrlToState = useCallback(
     (
       params: URLSearchParams,
-      nextCategories: StoreCategoryOption[],
-      bounds: { min: number; max: number }
+      nextCategories: StoreCategoryOption[]
     ) => {
       const parsed = parseShopSearchParams(params, nextCategories);
 
@@ -241,19 +233,11 @@ export function AllProducts({
           ? categorySlugsToExpandedIds([pathCategorySlug], nextCategories)
           : [];
 
-      const nextFilters = buildDefaultFilters(bounds, {
+      const nextFilters = buildDefaultFilters({
         ...parsed.filters,
         categoryIds: isCategoryPage
           ? pathCategoryIds
           : parsed.filters.categoryIds,
-        minPrice:
-          parsed.minPrice != null
-            ? Math.max(bounds.min, parsed.minPrice)
-            : bounds.min,
-        maxPrice:
-          parsed.maxPrice != null
-            ? Math.min(bounds.max, parsed.maxPrice)
-            : bounds.max,
       });
 
       skipUrlWriteRef.current = true;
@@ -300,14 +284,12 @@ export function AllProducts({
     }
     applyUrlToState(
       new URLSearchParams(searchParamsKey),
-      categories,
-      priceBounds
+      categories
     );
   }, [
     searchParamsKey,
     categoryReady,
     categories,
-    priceBounds,
     applyUrlToState,
   ]);
 
@@ -317,9 +299,23 @@ export function AllProducts({
     if (skipUrlWriteRef.current) {
       skipUrlWriteRef.current = false;
       const initialParams = new URLSearchParams(searchParamsKey);
-      if (initialParams.has("sortBy") || initialParams.has("sort")) {
+      const removedFilterParams = [
+        "minPrice",
+        "maxPrice",
+        "minRating",
+        "minDiscount",
+      ];
+      const hasRemovedFilters = removedFilterParams.some((key) =>
+        initialParams.has(key)
+      );
+      if (
+        initialParams.has("sortBy") ||
+        initialParams.has("sort") ||
+        hasRemovedFilters
+      ) {
         initialParams.delete("sortBy");
         initialParams.delete("sort");
+        removedFilterParams.forEach((key) => initialParams.delete(key));
         const cleanedQuery = normalizeQueryString(initialParams.toString());
         router.replace(
           cleanedQuery ? `${pathname}?${cleanedQuery}` : pathname,
@@ -333,7 +329,6 @@ export function AllProducts({
       filters,
       search,
       pageNumber: 1,
-      priceBounds,
       categories,
       omitCategory: isCategoryPage,
     });
@@ -347,7 +342,6 @@ export function AllProducts({
   }, [
     filters,
     search,
-    priceBounds,
     categories,
     categoryReady,
     pathname,
@@ -371,14 +365,6 @@ export function AllProducts({
           pageSize: String(pageSize),
         });
 
-        const priceFilterActive =
-          filters.minPrice > priceBounds.min ||
-          filters.maxPrice < priceBounds.max;
-        if (priceFilterActive) {
-          query.set("minPrice", String(filters.minPrice));
-          query.set("maxPrice", String(filters.maxPrice));
-        }
-
         if (search.trim()) query.set("search", search.trim());
         const categoryIds = isCategoryPage
           ? categoryReady
@@ -390,12 +376,6 @@ export function AllProducts({
           ).filters.categoryIds;
         if (categoryIds.length) {
           query.set("categoryIds", categoryIds.join(","));
-        }
-        if (filters.minRating) {
-          query.set("minRating", String(filters.minRating));
-        }
-        if (filters.minDiscount) {
-          query.set("minDiscount", String(filters.minDiscount));
         }
 
         const response = (await getData(
@@ -435,8 +415,6 @@ export function AllProducts({
       pageSize,
       search,
       filters,
-      priceBounds.min,
-      priceBounds.max,
       isCategoryPage,
       categoryReady,
       searchParamsKey,
@@ -460,7 +438,6 @@ export function AllProducts({
 
   const hasMore = products.length < count;
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
-  const activeFilterCount = countActiveFilters(filters, priceBounds);
   const closeFilterSheet = useCallback(() => setFilterSheetOpen(false), []);
   const goBack = () => {
     if (window.history.length > 1) router.back();
@@ -586,16 +563,13 @@ export function AllProducts({
             ) : (
               <button
                 type="button"
-                className={`vt-shop-tools__filter${activeFilterCount ? " is-active" : ""}`}
+                className="vt-shop-tools__filter"
                 onClick={() => setFilterSheetOpen(true)}
                 aria-haspopup="dialog"
                 aria-expanded={filterSheetOpen}
               >
                 <SlidersHorizontal aria-hidden />
                 Filters
-                {activeFilterCount ? (
-                  <span className="vt-shop-tools__badge">{activeFilterCount}</span>
-                ) : null}
               </button>
             )}
           </div>
