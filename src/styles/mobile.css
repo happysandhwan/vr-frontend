@@ -469,22 +469,24 @@
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    border: 1px solid rgba(19, 79, 39, 0.08);
+    /* Same colours as desktop (home.css); only shape/spacing differ on phones. */
+    border: 1px solid var(--vt-line);
     border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 10px 22px -20px rgba(16, 44, 27, 0.55);
+    background: var(--vt-card);
+    box-shadow: none;
   }
 
   :is(.vt-home, .vt-cards) .product-card .image-container {
     margin: 6px 6px 0;
     border-radius: 12px;
-    background: #f8f3e7;
+    background: radial-gradient(80% 70% at 50% 55%, #ffffff 0%, #f6efe1 100%);
   }
 
   :is(.vt-home, .vt-cards) .product-card .badge--sale {
     padding: 0.2rem 0.45rem;
     border-radius: 8px;
     font-size: 0.62rem;
+    box-shadow: none;
   }
 
   :is(.vt-home, .vt-cards) .product-card .add-to-cart-container {
@@ -500,14 +502,14 @@
     min-width: 0;
     height: 34px;
     padding: 0 0.8rem 0 0.7rem;
-    border: 1.5px solid var(--vt-forest);
+    border: 0;
     border-radius: 999px;
-    background: #fff;
-    color: var(--vt-forest);
+    background: var(--vt-forest);
+    color: var(--vt-ivory);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    box-shadow: 0 6px 14px -10px rgba(16, 44, 27, 0.7);
+    box-shadow: 0 10px 20px -10px rgba(16, 44, 27, 0.7);
     transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
@@ -529,8 +531,7 @@
   }
 
   :is(.vt-home, .vt-cards) .product-card .add-to-cart-btn:disabled {
-    border-color: #c9c3b3;
-    color: #9a958a;
+    opacity: 0.7;
     box-shadow: none;
   }
 
