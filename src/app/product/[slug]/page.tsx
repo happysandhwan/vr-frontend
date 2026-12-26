@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 import ReviewSection from "@/components/product/ReviewSection";
 import ProductDetail from "@/components/product/ProductDetail";
 import { FrequentlyBoughtTogether } from "@/components/product/FrequentlyBoughtTogether";
@@ -11,6 +12,7 @@ import {
 } from "@/components/product/productCertificate";
 import { ProductFaqSection } from "@/components/product/ProductFaqSection";
 import { ProductSection } from "@/components/sections/ProductSection";
+import { ProductDetailSkeleton } from "@/components/shared/ProductDetailSkeleton";
 import {
   fetchProductBySlug,
   fetchSameCategoryProducts,
@@ -83,7 +85,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function ProductDetailPage({
+async function ProductDetailContent({
   params,
   searchParams,
 }: PageProps) {
@@ -393,5 +395,13 @@ export default async function ProductDetailPage({
         />
       )}
     </div>
+  );
+}
+
+export default function ProductDetailPage(props: PageProps) {
+  return (
+    <Suspense fallback={<ProductDetailSkeleton />}>
+      <ProductDetailContent {...props} />
+    </Suspense>
   );
 }
