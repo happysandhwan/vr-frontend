@@ -159,17 +159,20 @@ export const fetchProductBySlug = cache(async function fetchProductBySlug(
   } catch (error) {
     const statusCode = getErrorStatusCode(error);
     const message = getErrorMessage(error);
+
+    if (statusCode === 404) {
+      console.warn("Product API did not find an active product for slug", {
+        slug: normalizedSlug,
+        message,
+      });
+      return null;
+    }
+
     console.error("Product details API request failed", {
       slug: normalizedSlug,
       statusCode,
       message,
     });
-
-    if (statusCode === 404) {
-      throw new Error(
-        `Product details endpoint returned HTTP 404 for "${normalizedSlug}"`,
-      );
-    }
 
     throw new Error(
       `Unable to load product "${normalizedSlug}": ${message}`,
