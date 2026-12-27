@@ -33,84 +33,97 @@ type SeoEntry = {
 };
 
 /** Static page SEO metadata, keyed by route. */
+
 export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
   home: {
-    title: "Vrindavan Tattva | Premium Groceries, Puja & Daily Essentials",
+    title: "Vrindavan Tattva | Premium Indian Food & Groceries",
     description:
-      "Shop quality groceries, spices, dry fruits, puja essentials, sweets, and daily needs at Vrindavan Tattva, with secure checkout and delivery across India.",
+      "Shop premium Indian food products, spices, dry fruits, rice, pulses, ghee, edible oils, sweets and healthy snacks at Vrindavan Tattva. Quality food delivered across India.",
     keywords:
-      "Vrindavan Tattva, online grocery, grocery shopping India, puja items, spices, dry fruits, sweets, daily essentials, pooja products, Indian food brand",
+      "Vrindavan Tattva, premium Indian food, online grocery India, spices, dry fruits, rice, pulses, ghee, edible oils, Indian sweets, healthy snacks, food products",
     path: "/",
   },
+
   shop: {
-    title: "Shop Groceries, Spices & Daily Essentials | Vrindavan Tattva",
+    title: "Shop Premium Food Products & Groceries | Vrindavan Tattva",
     description:
-      "Browse groceries, spices, dry fruits, sweets, puja essentials, personal care, and everyday products at Vrindavan Tattva.",
+      "Explore premium spices, dry fruits, rice, pulses, ghee, edible oils, traditional sweets, healthy snacks and everyday food essentials at Vrindavan Tattva.",
     path: "/products",
   },
+
   categories: {
-    title: "Grocery & Puja Categories | Vrindavan Tattva",
+    title: "Food & Grocery Categories | Vrindavan Tattva",
     description:
-      "Explore grocery, spice, dry fruit, puja, sweets, health food, and kitchen essential categories at Vrindavan Tattva.",
+      "Explore food categories including spices, dry fruits, nuts, rice, grains, pulses, ghee, edible oils, sweets, snacks and healthy food products.",
     path: "/categories",
   },
+
   about: {
-    title: "About Vrindavan Tattva | Quality Indian Food",
+    title: "About Vrindavan Tattva | Premium Indian Food Brand",
     description:
-      "Discover Vrindavan Tattva, an Indian food brand offering carefully selected spices, grains, pulses, dry fruits, ghee, oils and traditional food essentials.",
+      "Discover Vrindavan Tattva, an Indian food brand offering carefully selected spices, grains, pulses, dry fruits, ghee, edible oils and traditional food products.",
     keywords:
-      "Vrindavan Tattva, Indian food brand, quality food products, traditional Indian food, premium grocery brand, Indian spices and groceries",
+      "Vrindavan Tattva, Indian food brand, premium food products, quality groceries, traditional Indian food, premium spices, dry fruits and nuts",
     path: "/about-us",
   },
+
   contact: {
     title: "Contact Vrindavan Tattva | Customer Support",
     description:
-      "Contact Vrindavan Tattva for product questions, order support, delivery information, and customer assistance.",
+      "Contact Vrindavan Tattva for food product enquiries, order assistance, delivery information and customer support.",
     path: "/contact-us",
   },
+
   blog: {
-    title: "Recipes, Grocery Tips & Healthy Living | Vrindavan Tattva",
+    title: "Food Recipes, Nutrition & Grocery Tips | Vrindavan Tattva",
     description:
-      "Explore recipes, healthy living advice, ingredient guides, and practical tips for everyday food and wellness.",
+      "Explore Indian recipes, food guides, ingredient benefits, nutrition tips, cooking ideas and helpful grocery shopping advice.",
     path: "/blogs",
   },
+
   faq: {
     title: "Frequently Asked Questions | Vrindavan Tattva",
     description:
-      "Find answers about orders, shipping, payments, returns, products, and customer support.",
+      "Find answers about food products, orders, shipping, payments, returns, refunds and customer support at Vrindavan Tattva.",
     path: "/faq",
   },
+
   privacy: {
     title: "Privacy Policy | Vrindavan Tattva",
     description:
-      "Learn how Vrindavan Tattva collects, uses, and protects your personal information.",
+      "Learn how Vrindavan Tattva collects, uses and protects your personal information.",
     path: "/privacy-policy",
   },
+
   terms: {
     title: "Terms & Conditions | Vrindavan Tattva",
     description:
-      "Review the terms governing your use of Vrindavan Tattva and its products and services.",
+      "Review the terms and conditions governing your use of Vrindavan Tattva and its products and services.",
     path: "/terms-and-conditions",
   },
+
   shipping: {
     title: "Shipping Policy | Vrindavan Tattva",
     description:
-      "Review delivery areas, shipping methods, order processing, and delivery timelines at Vrindavan Tattva.",
+      "Learn about delivery areas, shipping methods, order processing and delivery timelines at Vrindavan Tattva.",
     path: "/shipping-policy",
   },
+
   returnRefund: {
     title: "Return & Refund Policy | Vrindavan Tattva",
     description:
-      "Check return eligibility, replacement options, and refund timelines for Vrindavan Tattva orders.",
+      "Understand return eligibility, replacement options and refund timelines for Vrindavan Tattva food product orders.",
     path: "/return-refund-policy",
   },
+
   cancellation: {
     title: "Cancellation Policy | Vrindavan Tattva",
     description:
-      "Learn when and how you can cancel an order placed with Vrindavan Tattva.",
+      "Learn how and when you can cancel an order placed with Vrindavan Tattva.",
     path: "/cancellation-policy",
   },
 };
+
 
 /** CMS slug → SEO page key (supports common slug variants). */
 const CMS_SLUG_SEO: Record<string, SeoPageKey> = {
