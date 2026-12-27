@@ -6,6 +6,11 @@ import { Check, Plus, ShoppingCart } from "lucide-react";
 import type { WebsiteProductCardData } from "@/components/cards/ProductCard";
 import { useAppDispatch } from "@/services/redux/hooks";
 import { addWebsiteCartItem } from "@/services/redux/slices/cartSlice";
+import {
+  ga4ItemsValue,
+  toGa4Item,
+  trackEcommerceEvent,
+} from "@/lib/analytics";
 
 interface FrequentlyBoughtTogetherProps {
   products: WebsiteProductCardData[];
@@ -83,6 +88,20 @@ export function FrequentlyBoughtTogether({
         await dispatch(
           addWebsiteCartItem({ variationId, quantity: 1 }),
         ).unwrap();
+        const item = toGa4Item({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          quantity: 1,
+          category: product.category,
+        });
+        if (item) {
+          trackEcommerceEvent("add_to_cart", {
+            currency: "INR",
+            value: ga4ItemsValue([item]),
+            items: [item],
+          });
+        }
         addedCount += 1;
       }
 

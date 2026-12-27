@@ -6,6 +6,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -25,6 +26,12 @@ import {
   type AppliedCoupon,
 } from "@/services/couponService";
 import { getOrderSummaryTotals } from "@/components/cart/commerceUtils";
+import {
+  cartItemToGa4Item,
+  ga4ItemsValue,
+  trackPlacedOrderPurchase,
+  trackEcommerceEvent,
+} from "@/lib/analytics";
 
 export type OrderSummaryShippingMode = "threshold" | "free";
 
@@ -106,6 +113,40 @@ function configForPath(pathname: string | null): OrderSummaryConfig {
   return { shippingMode: "threshold", secureNote: false };
 }
 
+function cartAnalyticsItems(items: CartItemData[]) {
+  return items
+    .map((item) => cartItemToGa4Item(item))
+    .filter((item) => item !== null);
+}
+
+function trackCartLineChange(
+  eventName: "add_to_cart" | "remove_from_cart",
+  item: CartItemData,
+  quantity: number,
+) {
+  const analyticsItem = cartItemToGa4Item(item, quantity);
+  if (!analyticsItem) return;
+  trackEcommerceEvent(eventName, {
+    currency: "INR",
+    value: ga4ItemsValue([analyticsItem]),
+    items: [analyticsItem],
+  });
+}
+
+function trackPaymentInformation(
+  items: CartItemData[],
+  method: "cod" | "online",
+) {
+  const analyticsItems = cartAnalyticsItems(items);
+  if (!analyticsItems.length) return false;
+  return trackEcommerceEvent("add_payment_info", {
+    currency: "INR",
+    value: ga4ItemsValue(analyticsItems),
+    payment_type: method,
+    items: analyticsItems,
+  });
+}
+
 function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -130,6 +171,10 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
   );
   /** False until first client fetch finishes — keeps SSR + hydrate on loading UI. */
   const [cartReady, setCartReady] = useState(false);
+  const trackedCommercePathRef = useRef<string | null>(null);
+  const shippingInfoTrackedRef = useRef(false);
+  const paymentInfoTrackedRef = useRef(false);
+  const paymentMethodRef = useRef<"cod" | "online">("cod");
 
   const isCheckout = Boolean(pathname?.startsWith("/checkout"));
   const cartLoading = !cartReady || cart.loading;
@@ -153,6 +198,8 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
     if (!pathname?.startsWith("/checkout")) {
       setConfirmDeliveryAddress(null);
       setCheckoutError(null);
+      shippingInfoTrackedRef.current = false;
+      paymentInfoTrackedRef.current = false;
     }
   }, [pathname]);
 
@@ -165,6 +212,63 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, [cart.fetchCart]);
+
+  useEffect(() => {
+    if (pathname !== "/cart" && pathname !== "/checkout") {
+      trackedCommercePathRef.current = null;
+      return;
+    }
+    if (
+      !cartReady ||
+      cart.loading ||
+      trackedCommercePathRef.current === pathname
+    ) {
+      return;
+    }
+
+    trackedCommercePathRef.current = pathname;
+    const items = cartAnalyticsItems(cart.items);
+    if (pathname === "/cart") {
+      trackEcommerceEvent("view_cart", {
+        currency: "INR",
+        value: ga4ItemsValue(items),
+        items,
+      });
+    } else if (items.length) {
+      trackEcommerceEvent("begin_checkout", {
+        currency: "INR",
+        value: ga4ItemsValue(items),
+        items,
+      });
+    }
+  }, [pathname, cartReady, cart.loading, cart.items]);
+
+  useEffect(() => {
+    if (
+      !pathname?.startsWith("/checkout") ||
+      !confirmDeliveryAddress ||
+      !cartReady ||
+      cart.loading ||
+      shippingInfoTrackedRef.current
+    ) {
+      return;
+    }
+
+    const items = cartAnalyticsItems(cart.items);
+    if (!items.length) return;
+    shippingInfoTrackedRef.current = true;
+    trackEcommerceEvent("add_shipping_info", {
+      currency: "INR",
+      value: ga4ItemsValue(items),
+      items,
+    });
+  }, [
+    pathname,
+    confirmDeliveryAddress,
+    cartReady,
+    cart.loading,
+    cart.items,
+  ]);
 
   useEffect(() => {
     const code = searchParams?.get("coupon")?.trim();
@@ -292,6 +396,15 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
         ...(appliedCoupon?.id ? { couponId: appliedCoupon.id } : {}),
       });
 
+      if (!paymentInfoTrackedRef.current) {
+        trackPaymentInformation(cart.items, paymentMethod);
+        paymentInfoTrackedRef.current = true;
+      }
+
+      if (paymentMethod === "cod") {
+        trackPlacedOrderPurchase(order);
+      }
+
       if (paymentMethod === "online") {
         if (!order.razorpay?.orderId || !order.razorpay.keyId) {
           throw new Error("Razorpay checkout details missing from server");
@@ -300,12 +413,13 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
         const payment = await openRazorpayCheckout(order.razorpay);
 
         try {
-          await verifyRazorpayPayment({
+          const verifiedOrder = await verifyRazorpayPayment({
             orderNumber: order.orderNumber,
             razorpay_order_id: payment.razorpay_order_id,
             razorpay_payment_id: payment.razorpay_payment_id,
             razorpay_signature: payment.razorpay_signature,
           });
+          trackPlacedOrderPurchase(verifiedOrder);
         } catch (verifyErr) {
           console.error("Razorpay verify failed after payment:", verifyErr);
         }
@@ -347,13 +461,43 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
         void cart.fetchCart();
       },
       updateQuantity: async (cartItemId, quantity) => {
-        await cart.updateQuantity(cartItemId, quantity);
+        const item = cart.items.find((line) => line.id === cartItemId);
+        if (quantity <= 0) {
+          const result = await cart.removeItem(cartItemId);
+          if (result.meta.requestStatus === "fulfilled" && item) {
+            trackCartLineChange("remove_from_cart", item, item.quantity);
+          }
+          return;
+        }
+
+        const result = await cart.updateQuantity(cartItemId, quantity);
+        if (result.meta.requestStatus !== "fulfilled" || !item) return;
+        const quantityChange = quantity - item.quantity;
+        if (quantityChange > 0) {
+          trackCartLineChange("add_to_cart", item, quantityChange);
+        } else if (quantityChange < 0) {
+          trackCartLineChange(
+            "remove_from_cart",
+            item,
+            Math.abs(quantityChange),
+          );
+        }
       },
       removeItem: async (cartItemId) => {
-        await cart.removeItem(cartItemId);
+        const item = cart.items.find((line) => line.id === cartItemId);
+        const result = await cart.removeItem(cartItemId);
+        if (result.meta.requestStatus === "fulfilled" && item) {
+          trackCartLineChange("remove_from_cart", item, item.quantity);
+        }
       },
       clearCart: async () => {
-        await cart.clearCart();
+        const items = cart.items;
+        const result = await cart.clearCart();
+        if (result.meta.requestStatus === "fulfilled") {
+          items.forEach((item) =>
+            trackCartLineChange("remove_from_cart", item, item.quantity),
+          );
+        }
       },
       setItems: (nextItems) => {
         cart.setItems(nextItems);
@@ -361,7 +505,14 @@ function PlaceOrderFlowWrapper({ children }: { children: ReactNode }) {
       confirmDeliveryAddress,
       setConfirmDeliveryAddress,
       paymentMethod,
-      setPaymentMethod,
+      setPaymentMethod: (method) => {
+        if (paymentMethodRef.current === method) return;
+        paymentMethodRef.current = method;
+        setPaymentMethod(method);
+        if (trackPaymentInformation(cart.items, method)) {
+          paymentInfoTrackedRef.current = true;
+        }
+      },
       appliedCoupon,
       couponDiscount,
       couponInput,

@@ -15,6 +15,7 @@ import {
   getOrderItemMoney,
   getOrderMoney,
 } from "@/components/account/orderMoney";
+import { trackPlacedOrderPurchase } from "@/lib/analytics";
 
 function paymentLabel(order: PlacedOrder) {
   if (order.paymentMethod === "cod") return "Cash on delivery";
@@ -60,6 +61,11 @@ export function OrderSuccessContent() {
       cancelled = true;
     };
   }, [orderNumber]);
+
+  useEffect(() => {
+    if (!order) return;
+    trackPlacedOrderPurchase(order);
+  }, [order]);
 
   if (!orderNumber) {
     return (

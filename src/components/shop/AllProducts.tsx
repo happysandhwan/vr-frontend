@@ -31,6 +31,11 @@ import {
 } from "@/utils/shopFilterUrl";
 import { categorySlugsToExpandedIds } from "@/utils/categoryFilterHelpers";
 import { Product } from "@/services/productService";
+import { mapStoreListProduct } from "@/services/shopProductMapper";
+import {
+  toGa4Item,
+  trackEcommerceEvent,
+} from "@/lib/analytics";
 import { FeatherEye } from "@/components/home/HomeSectionHeader";
 import { MobileFilterSheet } from "@/components/shop/MobileFilterSheet";
 
@@ -183,6 +188,8 @@ export function AllProducts({
     new URLSearchParams(searchParamsKey)
   );
   const skipUrlWriteRef = useRef(true);
+  const listRequestSequenceRef = useRef(0);
+  const trackedListPagesRef = useRef(new Set<string>());
   const isCategoryPage = Boolean(slug?.trim());
   const pathCategorySlug = slug?.trim().toLowerCase() || "";
 
@@ -352,6 +359,7 @@ export function AllProducts({
 
   const fetchStoreProducts = useCallback(
     async (page: number, append: boolean) => {
+      const requestSequence = ++listRequestSequenceRef.current;
       try {
         if (append) {
           setLoadingMore(true);
@@ -396,6 +404,38 @@ export function AllProducts({
         const rows = response.data.rows || [];
         setCount(response.data.count || 0);
         setProducts((prev) => (append ? [...prev, ...rows] : rows));
+
+        const listName = isCategoryPage
+          ? initialCategory?.name?.trim() || "Products"
+          : "All products";
+        const listPageKey = `${pathname}|${searchParamsKey}|${listName}|${page}`;
+        if (
+          requestSequence === listRequestSequenceRef.current &&
+          !trackedListPagesRef.current.has(listPageKey)
+        ) {
+          const items = rows
+            .map((product, index) => {
+              const card = mapStoreListProduct(product);
+              return toGa4Item({
+                id: card.id,
+                name: card.name,
+                price: card.price,
+                category: card.category,
+                quantity: 1,
+                listName,
+                index: (page - 1) * pageSize + index,
+              });
+            })
+            .filter((item) => item !== null);
+
+          if (items.length) {
+            trackedListPagesRef.current.add(listPageKey);
+            trackEcommerceEvent("view_item_list", {
+              item_list_name: listName,
+              items,
+            });
+          }
+        }
       } catch (err: unknown) {
         if (!append) {
           setProducts([]);
@@ -419,6 +459,8 @@ export function AllProducts({
       categoryReady,
       searchParamsKey,
       categories,
+      pathname,
+      initialCategory,
     ]
   );
 
@@ -643,10 +685,14 @@ export function AllProducts({
 
           {products.length > 0 && (
             <div className="store-catalog__grid">
-              {products.map((item) => (
+              {products.map((item, index) => (
                 <StoreProductCard
                   key={`${item.productId}-${item.variantId}`}
                   product={item}
+                  itemListName={
+                    isCategoryPage ? categoryTitle : "All products"
+                  }
+                  itemIndex={index}
                 />
               ))}
             </div>

@@ -13,6 +13,11 @@ import {
   removeWebsiteCartItem,
   updateWebsiteCartItem,
 } from "@/services/redux/slices/cartSlice";
+import {
+  ga4ItemsValue,
+  toGa4Item,
+  trackEcommerceEvent,
+} from "@/lib/analytics";
 
 export interface WebsiteProductCardData {
   id: string;
@@ -51,6 +56,8 @@ export interface ProductCardProps {
   isNew?: boolean;
   className?: string;
   href?: string;
+  itemListName?: string;
+  itemIndex?: number;
 }
 
 function resolveCardImage(value: string | { src?: string } | undefined): string {
@@ -74,6 +81,8 @@ export function ProductCard({
   isNew,
   className,
   href,
+  itemListName,
+  itemIndex,
 }: ProductCardProps) {
   const dispatch = useAppDispatch();
   const mounted = useHydrated();
@@ -146,7 +155,7 @@ export function ProductCard({
   );
 
   const handleAddToCart = async () => {
-    if (!Number.isFinite(variationId) || variationId <= 0) {
+    if (!Number.isInteger(variationId) || variationId <= 0 || isAddingToCart) {
       return;
     }
 
@@ -155,6 +164,7 @@ export function ProductCard({
       await dispatch(
         addWebsiteCartItem({ variationId, quantity: 1 }),
       ).unwrap();
+      trackCartEvent("add_to_cart", 1);
       void dispatch(fetchWebsiteCart());
     } catch (error) {
       console.error("Failed to add item to cart", error);
@@ -169,16 +179,62 @@ export function ProductCard({
       setIsUpdatingQty(true);
       if (nextQuantity <= 0) {
         await dispatch(removeWebsiteCartItem(cartLine.id)).unwrap();
+        trackCartEvent("remove_from_cart", cartLine.quantity);
       } else {
         await dispatch(
           updateWebsiteCartItem({ cartItemId: cartLine.id, quantity: nextQuantity }),
         ).unwrap();
+        const quantityChange = nextQuantity - cartLine.quantity;
+        if (quantityChange > 0) {
+          trackCartEvent("add_to_cart", quantityChange);
+        } else if (quantityChange < 0) {
+          trackCartEvent("remove_from_cart", Math.abs(quantityChange));
+        }
       }
     } catch (error) {
       console.error("Failed to update cart quantity", error);
     } finally {
       setIsUpdatingQty(false);
     }
+  };
+
+  const trackCartEvent = (
+    eventName: "add_to_cart" | "remove_from_cart",
+    quantity: number,
+  ) => {
+    const item = toGa4Item({
+      id: variationId,
+      name: normalizedProduct.name,
+      price: currentPrice,
+      quantity,
+      category: normalizedProduct.category,
+    });
+    if (!item) return;
+    trackEcommerceEvent(eventName, {
+      currency: "INR",
+      value: ga4ItemsValue([item]),
+      items: [item],
+    });
+  };
+
+  const trackProductSelection = () => {
+    if (!Number.isInteger(variationId) || variationId <= 0) return;
+    const listName =
+      itemListName?.trim() || normalizedProduct.category || "Product listing";
+    const item = toGa4Item({
+      id: variationId,
+      name: normalizedProduct.name,
+      price: currentPrice,
+      quantity: 1,
+      category: normalizedProduct.category,
+      listName,
+      index: itemIndex,
+    });
+    if (!item) return;
+    trackEcommerceEvent("select_item", {
+      item_list_name: listName,
+      items: [item],
+    });
   };
 
   const imageElement = normalizedProduct.image ? (
@@ -198,7 +254,11 @@ export function ProductCard({
     <article className={`product-card ${className || ""}`.trim()}>
       <div className="image-container">
         {productHref ? (
-          <Link href={productHref} aria-label={normalizedProduct.name}>
+          <Link
+            href={productHref}
+            aria-label={normalizedProduct.name}
+            onClick={trackProductSelection}
+          >
             {imageElement}
           </Link>
         ) : (
@@ -270,7 +330,9 @@ export function ProductCard({
         ) : null}
         <h3 className="product-name">
           {productHref ? (
-            <Link href={productHref}>{normalizedProduct.name}</Link>
+            <Link href={productHref} onClick={trackProductSelection}>
+              {normalizedProduct.name}
+            </Link>
           ) : (
             normalizedProduct.name
           )}

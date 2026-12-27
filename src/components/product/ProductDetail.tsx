@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import {
   AlertCircle,
@@ -43,6 +43,11 @@ import { trackRecentlyViewedProduct } from "@/services/recentlyViewedService";
 import { useRouter } from "next/navigation";
 import { getData } from "@/services/api/apiService";
 import { API_ENDPOINTS } from "@/services/api/API_ENDPOINT";
+import {
+  ga4ItemsValue,
+  toGa4Item,
+  trackEcommerceEvent,
+} from "@/lib/analytics";
 
 export type ProductAttributeView = {
   id: number;
@@ -124,6 +129,7 @@ export default function ProductDetail({
     });
     return initial?.id ?? product.variants[0]?.id ?? null;
   });
+  const lastViewedVariantRef = useRef<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
   const [addedFlash, setAddedFlash] = useState(false);
@@ -361,6 +367,21 @@ export default function ProductDetail({
     try {
       setIsAdding(true);
       await addOrUpdateCartItem(selectedVariant.id, quantity);
+      const item = toGa4Item({
+        id: selectedVariant.id,
+        name: displayTitle,
+        price: getSelectedVariantPrice(),
+        quantity,
+        category: product.categoryName,
+        variant: selectedVariant.name,
+      });
+      if (item) {
+        trackEcommerceEvent("add_to_cart", {
+          currency: "INR",
+          value: ga4ItemsValue([item]),
+          items: [item],
+        });
+      }
       // @ts-expect-error Redux thunk dispatch typing is not inferred here.
       dispatch(fetchWebsiteCart());
       setAddedFlash(true);
@@ -378,6 +399,21 @@ export default function ProductDetail({
     try {
       setIsAdding(true);
       await addOrUpdateCartItem(selectedVariant.id, quantity);
+      const item = toGa4Item({
+        id: selectedVariant.id,
+        name: displayTitle,
+        price: getSelectedVariantPrice(),
+        quantity,
+        category: product.categoryName,
+        variant: selectedVariant.name,
+      });
+      if (item) {
+        trackEcommerceEvent("add_to_cart", {
+          currency: "INR",
+          value: ga4ItemsValue([item]),
+          items: [item],
+        });
+      }
       // @ts-expect-error Redux thunk dispatch typing is not inferred here.
       dispatch(fetchWebsiteCart());
       router.push("/checkout");
@@ -476,6 +512,46 @@ export default function ProductDetail({
 
     return `${productName} ${variantName}`;
   }, [product.title, selectedVariant?.name]);
+
+  const analyticsVariantId = selectedVariant?.id ?? null;
+  const analyticsVariantName = selectedVariant?.name ?? null;
+  const analyticsVariantPriceValue = Number(
+    selectedVariant?.pricing?.finalPrice ??
+      selectedVariant?.pricing?.sellingPrice ??
+      selectedVariant?.price ??
+      0,
+  );
+  const analyticsVariantPrice = Number.isFinite(analyticsVariantPriceValue)
+    ? analyticsVariantPriceValue
+    : 0;
+
+  useEffect(() => {
+    if (!analyticsVariantId) return;
+    const viewKey = `${product.id}:${analyticsVariantId}`;
+    if (lastViewedVariantRef.current === viewKey) return;
+    const item = toGa4Item({
+      id: analyticsVariantId,
+      name: displayTitle,
+      price: analyticsVariantPrice,
+      quantity: 1,
+      category: product.categoryName,
+      variant: analyticsVariantName,
+    });
+    if (!item) return;
+    lastViewedVariantRef.current = viewKey;
+    trackEcommerceEvent("view_item", {
+      currency: "INR",
+      value: ga4ItemsValue([item]),
+      items: [item],
+    });
+  }, [
+    analyticsVariantId,
+    analyticsVariantName,
+    analyticsVariantPrice,
+    displayTitle,
+    product.id,
+    product.categoryName,
+  ]);
 
   const shortCopy = product.shortDescription
     ?.replace(/<[^>]+>/g, " ")
@@ -737,6 +813,13 @@ export default function ProductDetail({
         <ProductCouponBanner
           coupons={product.availableCoupons ?? []}
           variantId={selectedVariant?.id ?? null}
+          analyticsItem={{
+            id: selectedVariant?.id,
+            name: displayTitle,
+            price: getSelectedVariantPrice(),
+            category: product.categoryName,
+            variant: selectedVariant?.name,
+          }}
         />
 
         <ul className="product-trust-row" aria-label="Purchase benefits">

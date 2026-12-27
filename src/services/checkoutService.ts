@@ -99,6 +99,9 @@ export type PlacedOrder = {
   razorpay?: RazorpayCheckoutPayload | null;
   items: Array<{
     id: number;
+    variationId?: number | null;
+    productId?: number | null;
+    sku?: string | null;
     productName: string;
     variantName?: string | null;
     quantity: number;

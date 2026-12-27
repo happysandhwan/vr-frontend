@@ -1,27 +1,38 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { WebsiteCoupon } from "@/services/couponService";
 import { addOrUpdateCartItem } from "@/services/cartService";
-import { useDispatch } from "react-redux";
 import { fetchWebsiteCart } from "@/services/redux/slices/cartSlice";
+import { useAppDispatch } from "@/services/redux/hooks";
+import {
+  ga4ItemsValue,
+  toGa4Item,
+  trackEcommerceEvent,
+  type Ga4ItemInput,
+} from "@/lib/analytics";
 
 type ProductCouponBannerProps = {
   coupons: WebsiteCoupon[];
   /** Selected product variant id — used to add to cart before applying coupon (TID pattern). */
   variantId?: number | null;
+  analyticsItem?: Ga4ItemInput;
 };
 
 function CouponBannerCard({
   coupon,
   variantId,
+  analyticsItem,
 }: {
   coupon: WebsiteCoupon;
   variantId?: number | null;
+  analyticsItem?: Ga4ItemInput;
 }) {
   const router = useRouter();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
+  const addInFlightRef = useRef(false);
   const image = coupon.image?.trim();
 
   if (!image) return null;
@@ -30,12 +41,25 @@ function CouponBannerCard({
     const target = `/cart?coupon=${encodeURIComponent(coupon.couponCode)}`;
 
     if (variantId) {
+      if (addInFlightRef.current) return;
+      addInFlightRef.current = true;
       try {
         await addOrUpdateCartItem(variantId, 1);
-        // @ts-ignore
+        const item = analyticsItem
+          ? toGa4Item({ ...analyticsItem, quantity: 1 })
+          : null;
+        if (item) {
+          trackEcommerceEvent("add_to_cart", {
+            currency: "INR",
+            value: ga4ItemsValue([item]),
+            items: [item],
+          });
+        }
         dispatch(fetchWebsiteCart());
       } catch (error) {
         console.error("Unable to add product before applying coupon", error);
+      } finally {
+        addInFlightRef.current = false;
       }
     }
 
@@ -65,6 +89,7 @@ function CouponBannerCard({
 export function ProductCouponBanner({
   coupons,
   variantId = null,
+  analyticsItem,
 }: ProductCouponBannerProps) {
   const withImages = coupons.filter((coupon) => Boolean(coupon.image?.trim()));
   if (!withImages.length) return null;
@@ -76,6 +101,7 @@ export function ProductCouponBanner({
           key={coupon.id}
           coupon={coupon}
           variantId={variantId}
+          analyticsItem={analyticsItem}
         />
       ))}
     </div>

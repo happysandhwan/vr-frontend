@@ -10,6 +10,7 @@ import { Footer } from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { MobileAppChrome } from "@/components/mobile/MobileAppChrome";
 import { CartHydrator } from "@/components/cart/CartHydrator";
+import { AnalyticsRouteTracker } from "@/components/shared/AnalyticsRouteTracker";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "@/styles/index.css";
@@ -99,13 +100,13 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtag/js?id=G-MRTSNQXFJV"
           strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             window.gtag = gtag;
             gtag('js', new Date());
-            gtag('config', 'G-MRTSNQXFJV');
+            gtag('config', 'G-MRTSNQXFJV', { send_page_view: false });
           `}
         </Script>
         <Script
@@ -116,6 +117,7 @@ export default function RootLayout({
           }}
         />
         <StoreProvider>
+          <AnalyticsRouteTracker />
           <WebsiteProgressBar />
           <CartHydrator />
           <AuthModals />
