@@ -159,7 +159,9 @@
   gap: 0.15rem;
   flex-shrink: 0;
   max-width: 20rem;
-  overflow: hidden;
+  /* Clip only while collapsing for search: a permanent overflow:hidden
+     cut off the profile dropdown that hangs below the icon. */
+  overflow: visible;
   transition:
     max-width 0.28s ease,
     opacity 0.18s ease,
@@ -168,6 +170,7 @@
 
 .header-tools.is-search-open .header-actions {
   max-width: 0;
+  overflow: hidden;
   opacity: 0;
   pointer-events: none;
   transform: translateX(8px);

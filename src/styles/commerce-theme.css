@@ -1,0 +1,616 @@
+/*
+   Cart, checkout, account and thank-you pages in the home theme.
+
+   Visual only: colours, radii, type and card surfaces. The page grids,
+   pricing, quantity, coupon and payment behaviour are untouched.
+   Loaded last so it settles the older commerce.css / account.css looks.
+*/
+
+/* ---------- Shared ---------- */
+
+:is(.place-order-flow, .thankyou-page, .account-page) {
+  background: var(--vt-ivory);
+  color: var(--vt-ink);
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) .commerce-eyebrow {
+  color: var(--vt-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+:is(.place-order-flow, .thankyou-page) :is(.vr-page-title, h1) {
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) .commerce-muted {
+  color: var(--vt-muted);
+}
+
+/* Buttons: forest pill primary, hairline pill secondary */
+:is(.place-order-flow, .thankyou-page, .account-page) :is(.cart-btn-primary, .btn-primary) {
+  border: 1px solid var(--vt-forest);
+  border-radius: 999px;
+  background: var(--vt-forest);
+  color: var(--vt-ivory);
+  box-shadow: 0 14px 26px -16px rgba(16, 44, 27, 0.75);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--vt-ease);
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) :is(.cart-btn-primary, .btn-primary):hover:not(:disabled) {
+  border-color: var(--vt-leaf);
+  background: var(--vt-leaf);
+  color: var(--vt-ivory);
+  transform: translateY(-1px);
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) :is(.cart-btn-primary, .btn-primary):disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) :is(.cart-btn-primary, .btn-primary) svg {
+  color: currentColor;
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) :is(.cart-btn-secondary, .cart-clear-btn, .btn-outline) {
+  border: 1px solid var(--vt-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vt-forest);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+:is(.place-order-flow, .thankyou-page, .account-page) :is(.cart-btn-secondary, .cart-clear-btn, .btn-outline):hover:not(:disabled) {
+  border-color: var(--vt-forest);
+  background: var(--vt-paper);
+  color: var(--vt-forest);
+}
+
+/* ---------- Cart & checkout ---------- */
+
+.place-order-flow :is(.cart-line, .checkout-step, .cart-summary, .order-summary-trust) {
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+  box-shadow: none;
+}
+
+.place-order-flow .cart-summary {
+  border-radius: var(--vt-radius-lg);
+  box-shadow: 0 30px 60px -48px rgba(16, 44, 27, 0.55);
+}
+
+.place-order-flow .cart-summary h2 {
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+  font-weight: 400;
+}
+
+.place-order-flow .commerce-summary-row.total {
+  border-top-color: var(--vt-line);
+}
+
+.place-order-flow .commerce-summary-row.total strong {
+  color: var(--vt-forest);
+}
+
+.place-order-flow .order-summary-save {
+  color: var(--vt-leaf);
+}
+
+/* Product lines */
+.place-order-flow .cart-line-media {
+  overflow: hidden;
+  border-radius: var(--vt-radius-sm);
+  background: radial-gradient(80% 70% at 50% 55%, #fff 0%, #f6efe1 100%);
+}
+
+.place-order-flow .commerce-line-title {
+  color: var(--vt-ink);
+}
+
+.place-order-flow .commerce-line-title:hover {
+  color: var(--vt-forest);
+}
+
+.place-order-flow .commerce-line-price {
+  color: var(--vt-forest);
+}
+
+.place-order-flow .cart-line-variant {
+  color: var(--vt-muted);
+}
+
+.place-order-flow .cart-line-offer {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(235, 189, 58, 0.2);
+  color: var(--vt-gold-ink);
+}
+
+.place-order-flow .cart-qty {
+  overflow: hidden;
+  border: 1px solid var(--vt-line-strong);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.place-order-flow .cart-qty button {
+  border-radius: 999px;
+  color: var(--vt-forest);
+}
+
+.place-order-flow .cart-qty button:hover:not(:disabled) {
+  background: var(--vt-paper);
+}
+
+.place-order-flow .commerce-remove {
+  border-radius: 999px;
+}
+
+/* Coupon */
+.place-order-flow .order-summary-coupon__input {
+  border: 1px solid var(--vt-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--vt-ink);
+}
+
+.place-order-flow .order-summary-coupon__input:focus {
+  border-color: var(--vt-forest);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.12);
+}
+
+.place-order-flow .order-summary-coupon__apply {
+  border: 0;
+  border-radius: 999px;
+  background: var(--vt-forest);
+  color: var(--vt-ivory);
+}
+
+.place-order-flow .order-summary-coupon__apply:disabled {
+  background: var(--vt-line-strong);
+  color: var(--vt-ivory);
+  opacity: 1;
+}
+
+.place-order-flow .order-summary-coupon__applied {
+  border-radius: var(--vt-radius-sm);
+}
+
+/* Free-shipping nudge */
+.place-order-flow .cart-shipping-banner {
+  border: 1px dashed rgba(235, 189, 58, 0.75);
+  border-radius: var(--vt-radius-sm);
+  background: rgba(235, 189, 58, 0.12);
+  color: var(--vt-ink);
+}
+
+.place-order-flow .cart-shipping-banner svg {
+  color: var(--vt-gold-ink);
+}
+
+.place-order-flow .cart-shipping-banner.is-free {
+  border-color: rgba(14, 123, 62, 0.35);
+  background: rgba(14, 123, 62, 0.08);
+}
+
+.place-order-flow .cart-shipping-banner.is-free svg {
+  color: var(--vt-leaf);
+}
+
+/* Trust list */
+.place-order-flow .order-summary-trust-item {
+  color: var(--vt-muted);
+}
+
+.place-order-flow .order-summary-trust-item svg {
+  color: var(--vt-gold-ink);
+}
+
+/* Checkout steps */
+.place-order-flow .checkout-step-num {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--vt-forest);
+  color: var(--vt-gold);
+}
+
+.place-order-flow .checkout-step--locked .checkout-step-num {
+  background: var(--vt-paper);
+  color: var(--vt-muted);
+}
+
+.place-order-flow .checkout-step-head :is(h2, h3) {
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+  font-weight: 400;
+}
+
+.place-order-flow .checkout-step-check {
+  color: var(--vt-leaf);
+}
+
+.place-order-flow .checkout-saved-address-card {
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius-sm);
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.place-order-flow .checkout-saved-address-card:hover {
+  border-color: var(--vt-forest);
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.08);
+}
+
+.place-order-flow .checkout-saved-address-card strong {
+  color: var(--vt-forest);
+}
+
+.place-order-flow .checkout-address-preview {
+  border-radius: var(--vt-radius-sm);
+}
+
+.place-order-flow .checkout-payment {
+  border-color: var(--vt-line);
+  border-radius: var(--vt-radius-sm);
+  background: #fff;
+}
+
+.place-order-flow .checkout-payment.is-selected {
+  border-color: var(--vt-forest);
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.1);
+}
+
+.place-order-flow .checkout-payment-icon {
+  border-radius: 999px;
+  background: var(--vt-paper);
+  color: var(--vt-forest);
+}
+
+.place-order-flow .commerce-form-grid :is(input, select, textarea) {
+  border: 1px solid var(--vt-line-strong);
+  border-radius: var(--vt-radius-sm);
+  background: #fff;
+  color: var(--vt-ink);
+}
+
+.place-order-flow .commerce-form-grid :is(input, select, textarea):focus {
+  border-color: var(--vt-forest);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.12);
+}
+
+.place-order-flow .commerce-alert.error {
+  border-radius: var(--vt-radius-sm);
+}
+
+/* Empty cart */
+.place-order-flow .cart-empty .cart-empty-icon {
+  border-radius: 999px;
+  background: var(--vt-paper);
+  color: var(--vt-gold-ink);
+}
+
+/* ---------- Account ---------- */
+
+.account-page .account-header h1 {
+  font-family: var(--vt-serif);
+  font-weight: 400;
+}
+
+/* Profile banner: deep forest like the home promo band */
+.account-page .account-profile-hero:not(.is-skeleton) {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 0;
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgba(235, 189, 58, 0.22), transparent 60%),
+    linear-gradient(135deg, var(--vt-forest) 0%, var(--vt-forest-deep) 100%);
+  color: var(--vt-ivory);
+}
+
+.account-page .account-profile-hero:not(.is-skeleton) .account-profile-avatar {
+  width: clamp(4rem, 8vw, 5.25rem);
+  height: clamp(4rem, 8vw, 5.25rem);
+  border: 2px solid rgba(251, 247, 238, 0.35);
+  border-radius: 999px;
+  background: var(--vt-gold);
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+}
+
+.account-page .account-profile-hero:not(.is-skeleton) h2 {
+  color: var(--vt-ivory);
+  font-family: var(--vt-serif);
+  font-weight: 400;
+}
+
+.account-page .account-profile-hero:not(.is-skeleton) .commerce-muted {
+  color: rgba(251, 247, 238, 0.78);
+}
+
+@media (max-width: 767px) {
+  .account-page .account-profile-hero:not(.is-skeleton) {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.account-page .account-profile-card-head {
+  color: var(--vt-forest);
+}
+
+.account-page .account-profile-card-head h3 {
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+  font-weight: 400;
+}
+
+.account-page .account-profile-fields dt {
+  color: var(--vt-gold-ink);
+  letter-spacing: 0.08em;
+}
+
+.account-page .account-profile-fields dd {
+  color: var(--vt-ink);
+}
+
+.account-page .account-profile-fields > div + div {
+  border-top-color: var(--vt-line);
+}
+
+.account-page .account-profile-link {
+  background: var(--vt-card);
+}
+
+.account-page .account-profile-link strong {
+  color: var(--vt-ink);
+}
+
+.account-page .account-profile-link-icon {
+  border-radius: 999px;
+}
+
+.account-page .account-logout-btn {
+  border: 1px solid rgba(235, 189, 58, 0.6);
+  background: transparent;
+  color: var(--vt-gold-ink);
+}
+
+.account-page .account-logout-btn:hover {
+  border-color: var(--vt-gold);
+  background: rgba(235, 189, 58, 0.14);
+}
+
+/* Orders list: thumbnail beside the details, not stacked above */
+.account-page .account-order-card-link {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+  padding: clamp(0.9rem, 2vw, 1.15rem) clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.account-page .account-order-thumb {
+  width: clamp(4rem, 8vw, 5rem);
+  height: clamp(4rem, 8vw, 5rem);
+  overflow: hidden;
+  background: radial-gradient(80% 70% at 50% 55%, #fff 0%, #f6efe1 100%);
+}
+
+.account-page .account-order-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.account-page .account-order-body {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.account-page .account-order-body p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--vt-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-page .account-order-meta strong {
+  color: var(--vt-ink);
+  letter-spacing: 0.02em;
+}
+
+.account-page .account-order-meta span {
+  color: var(--vt-muted);
+}
+
+.account-page .account-order-footer em {
+  color: var(--vt-forest);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.account-page .account-status {
+  padding: 0.22rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Order details: head and each panel as their own cards */
+.account-page .account-order-detail:not(.is-skeleton) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.account-page .account-order-detail-head {
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 1.35rem) clamp(1.1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+}
+
+.account-page .account-order-detail-head strong,
+.account-page .account-order-detail-head h2 {
+  color: var(--vt-ink);
+}
+
+.account-page .account-order-detail-head .commerce-muted {
+  margin: 0.2rem 0 0;
+}
+
+.account-page .account-status.is-muted {
+  background: rgba(235, 189, 58, 0.2);
+  color: var(--vt-gold-ink);
+}
+
+.account-page .account-back {
+  color: var(--vt-forest);
+}
+
+/* Addresses */
+.account-page .account-addresses-toolbar {
+  align-items: center;
+}
+
+.account-page .account-addresses-toolbar .cart-btn {
+  flex: none;
+  width: auto;
+  padding-inline: 1.5rem;
+}
+
+.account-page .account-address-card strong {
+  color: var(--vt-ink);
+}
+
+.account-page .account-address-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.account-page .account-address-actions button {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--vt-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vt-forest);
+  font-size: 0.8rem;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.account-page .account-address-actions button:hover {
+  border-color: var(--vt-forest);
+  background: var(--vt-paper);
+}
+
+.account-page .account-address-form {
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+}
+
+.account-page .account-address-form :is(input, select, textarea) {
+  border: 1px solid var(--vt-line-strong);
+  border-radius: var(--vt-radius-sm);
+  background: #fff;
+}
+
+.account-page .account-address-form :is(input, select, textarea):focus {
+  border-color: var(--vt-forest);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.12);
+}
+
+.account-page .account-empty svg {
+  color: var(--vt-gold-ink);
+}
+
+/* ---------- Thank you & order panels ---------- */
+
+:is(.thankyou-page, .account-page) .thankyou-panel {
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: var(--vt-card);
+  box-shadow: none;
+}
+
+:is(.thankyou-page, .account-page) .thankyou-panel h2 {
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+  font-weight: 400;
+}
+
+:is(.thankyou-page, .account-page) .commerce-summary-thumb {
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(80% 70% at 50% 55%, #fff 0%, #f6efe1 100%);
+}
+
+:is(.thankyou-page, .account-page) .commerce-summary-items strong {
+  color: var(--vt-ink);
+}
+
+:is(.thankyou-page, .account-page) .account-line-offer {
+  color: var(--vt-gold-ink);
+}
+
+:is(.thankyou-page, .account-page) .commerce-summary-row.total strong {
+  color: var(--vt-forest);
+}
+
+.thankyou-page .thankyou-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius-lg);
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(235, 189, 58, 0.2), transparent 70%),
+    var(--vt-card);
+}
+
+/* Only the big tick, not the icon inside the button */
+.thankyou-page .thankyou-hero > svg {
+  box-sizing: content-box;
+  padding: 0.9rem;
+  border-radius: 999px;
+  background: var(--vt-forest);
+  color: var(--vt-gold);
+}
+
+.thankyou-page .thankyou-hero strong {
+  color: var(--vt-forest);
+}
+
+@media (min-width: 1025px) {
+  .thankyou-page .thankyou-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    margin-top: 1.5rem;
+  }
+}
+
+.thankyou-page .thankyou-actions {
+  gap: 0.75rem;
+}
