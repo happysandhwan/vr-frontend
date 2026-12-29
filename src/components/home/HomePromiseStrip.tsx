@@ -8,7 +8,7 @@ const PROMISES = [
     icon: Truck,
     title: "Pan India delivery",
     copy: "Reliable shipping across India",
-    href: "/shipping-delivery-policy",
+    href: "/shipping-policy",
   },
   {
     id: "payments",
@@ -22,7 +22,7 @@ const PROMISES = [
     icon: PackageOpen,
     title: "Easy returns",
     copy: "On eligible products",
-    href: "/refund-return-policy",
+    href: "/return-refund-policy",
   },
   {
     id: "support",

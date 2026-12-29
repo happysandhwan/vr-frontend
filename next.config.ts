@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
         destination: "https://www.vrindavantattva.com/:path*",
         permanent: true,
       },
+      // Policy pages that moved to new addresses.
+      { source: "/shipping-delivery-policy", destination: "/shipping-policy", permanent: true },
+      { source: "/refund-return-policy", destination: "/return-refund-policy", permanent: true },
+      { source: "/term-and-conditions", destination: "/terms-and-conditions", permanent: true },
       { source: "/login", destination: "/", permanent: false },
       { source: "/signup", destination: "/", permanent: false },
       { source: "/account", destination: "/profile", permanent: false },
