@@ -8,7 +8,7 @@ type StoryVideoProps = {
   label: string;
 };
 
-/** Downloads the video only when the visitor is about to scroll to it. */
+/** Downloads the video and its cover only when the visitor is about to scroll to it. */
 export function StoryVideo({ src, poster, label }: StoryVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const [isNear, setIsNear] = useState(false);
@@ -45,7 +45,7 @@ export function StoryVideo({ src, poster, label }: StoryVideoProps) {
       ref={ref}
       className="vt-story__video"
       src={isNear ? src : undefined}
-      poster={poster}
+      poster={isNear ? poster : undefined}
       loop
       muted
       playsInline

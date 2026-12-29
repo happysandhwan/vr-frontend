@@ -4,7 +4,7 @@ import { FeatherEye } from "./HomeSectionHeader";
 import { StoryVideo } from "./StoryVideo";
 
 const STORY_VIDEO = "/videos/home-story-v1.mp4";
-const STORY_POSTER = "/images/Rural%20Dairy%20Farm%20Panorama.png";
+const STORY_POSTER = "/images/story-poster-v1.webp";
 
 /** The storefront's existing quality promise, kept as published. */
 const PILLARS = [
