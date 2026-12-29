@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
         hostname: "api.vrindavanrasa.com",
       },
       {
+        protocol: "https",
+        hostname: "api.vrindavantattva.com",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
       },
@@ -42,6 +46,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One address per page: send the bare domain to www.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "vrindavantattva.com" }],
+        destination: "https://www.vrindavantattva.com/:path*",
+        permanent: true,
+      },
       { source: "/login", destination: "/", permanent: false },
       { source: "/signup", destination: "/", permanent: false },
       { source: "/account", destination: "/profile", permanent: false },

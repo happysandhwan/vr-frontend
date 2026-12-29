@@ -307,6 +307,27 @@ async function loadFromLegacyEndpoints(): Promise<{
   return { products, blogs, categories };
 }
 
+/** Pages whose content lives in the admin CMS; they 404 until published there. */
+const CMS_PATHS = [
+  "/faq",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/shipping-policy",
+  "/return-refund-policy",
+  "/cancellation-policy",
+];
+
+async function findUnpublishedPaths(): Promise<Set<string>> {
+  const missing = await Promise.all(
+    CMS_PATHS.map(async (path) => {
+      const { error } = await fetchJson(`customer/cms-pages/slug${path}`);
+      // Only a definite 404 removes a page, so an API outage does not.
+      return error?.startsWith("HTTP 404") ? path : null;
+    }),
+  );
+  return new Set(missing.filter((path): path is string => path !== null));
+}
+
 /**
  * Dynamic sitemap for Google / Bing.
  * Prefers lightweight `customer/sitemap` (slugs only). Falls back to store/blog
@@ -314,7 +335,10 @@ async function loadFromLegacyEndpoints(): Promise<{
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
-  const staticRoutes = buildStaticRoutes(site);
+  const unpublished = await findUnpublishedPaths();
+  const staticRoutes = buildStaticRoutes(site).filter(
+    (route) => !unpublished.has(route.url.slice(site.length)),
+  );
 
   try {
     const fromApi = await loadFromSitemapApi();

@@ -18,12 +18,12 @@ export function getSiteName(): string {
 } 
 
 export function getApiBaseUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_API_URL?.trim() || "https://api.vrindavanrasa.com/backend/api";
+  const raw = process.env.NEXT_PUBLIC_API_URL?.trim() || "https://api.vrindavantattva.com/backend/api";
   const normalized = raw.replace(/\/+$/, "");
   try {
     new URL(normalized);
     return normalized;
   } catch {
-    return "https://api.vrindavanrasa.com/backend/api";
+    return "https://api.vrindavantattva.com/backend/api";
   }
 }
