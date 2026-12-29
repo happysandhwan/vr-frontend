@@ -1,7 +1,7 @@
 import { getOgImage, SEO_PAGES, SITE_NAME } from "@/lib/seo";
 import { getOrganizationSchema } from "@/lib/schema";
 import { getSiteUrl } from "@/lib/site";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins, Unna } from "next/font/google";
 import { StoreProvider } from "@/services/redux/provider";
 import { WebsiteProgressBar } from "@/components/shared/WebsiteProgressBar";
@@ -78,6 +78,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+};
+
+// Android: shrink the page when the keyboard opens, so bottom sheets stay visible.
+export const viewport: Viewport = {
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({

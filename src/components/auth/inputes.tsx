@@ -21,7 +21,14 @@ const PhoneInput = ({
       <div className={`auth-phone-control${error ? " has-error" : ""}`}>
         <div className="auth-phone-prefix" aria-hidden>
           <span className="auth-phone-flag" role="img" aria-label="India">
-            🇮🇳
+            {/* Drawn as SVG: Windows has no flag emoji and shows "IN" instead. */}
+            <svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true">
+              <rect width="30" height="20" fill="#fff" />
+              <rect width="30" height="6.67" fill="#FF9933" />
+              <rect y="13.33" width="30" height="6.67" fill="#138808" />
+              <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.7" />
+              <circle cx="15" cy="10" r="0.6" fill="#000080" />
+            </svg>
           </span>
           <span className="auth-phone-code">+91</span>
           <ChevronDown size={14} strokeWidth={2} className="auth-phone-chevron" />
