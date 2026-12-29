@@ -501,9 +501,12 @@ const LogInForm = ({
       className={`auth-modal-form${step === "profile" ? " is-profile-step" : ""}`}
     >
       <div className="auth-form-header">
-        <div className="auth-form-shield" aria-hidden>
-          <ShieldCheck size={step === "profile" ? 22 : 28} strokeWidth={1.75} />
-        </div>
+        {/* Shown where the brand panel is hidden (tablets and phones). */}
+        <img
+          src="/logo/site-vertical-logo.svg"
+          alt="Vrindavan Tattva"
+          className="auth-form-logo"
+        />
         <h2 className="auth-form-title">{title}</h2>
         <p className="auth-form-subtitle">{subtitle}</p>
       </div>
