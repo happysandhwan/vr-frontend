@@ -16,7 +16,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "@/styles/index.css";
 import "./globals.css";
 import Script from "next/script";
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 /* Editorial headings */
 const unna = Unna({
