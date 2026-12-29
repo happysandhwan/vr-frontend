@@ -829,7 +829,7 @@ export default function ProductDetail({
           </li>
           <li>
             <RefreshCw size={16} aria-hidden="true" />
-            <span>7 Days Return</span>
+            <span>48-Hour Damage Claims</span>
           </li>
           <li>
             <Repeat2 size={16} aria-hidden="true" />
