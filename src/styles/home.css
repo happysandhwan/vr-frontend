@@ -1798,3 +1798,11 @@
     display: none;
   }
 }
+
+/* Lower homepage sections are drawn only when the visitor gets near them.
+   The content stays in the page, so search engines can still read it. */
+.vt-home > .vt-category-products,
+.vt-home > .vt-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
