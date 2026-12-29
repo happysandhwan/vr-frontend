@@ -241,3 +241,37 @@
     display: none;
   }
 }
+
+/* Code entry: six equal boxes that always fit the screen width. */
+@media (max-width: 991px) {
+  #reg_login .auth-form-panel {
+    overflow-x: hidden;
+  }
+
+  :is(#reg_login, .checkout-login-form) .auth-otp-field .auth-otp-row {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  :is(#reg_login, .checkout-login-form) .auth-otp-row > div {
+    min-width: 0;
+  }
+
+  :is(#reg_login, .checkout-login-form) .auth-otp-row .auth-otp-sep {
+    display: none;
+  }
+
+  :is(#reg_login, .checkout-login-form) .auth-otp-row .auth-otp-box {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+/* A long email address wraps instead of widening the popup. */
+#reg_login .auth-otp-hint {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
