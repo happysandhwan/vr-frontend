@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Leaf, PackageCheck, ShieldCheck, Sprout } from "lucide-react";
 import { FeatherEye } from "./HomeSectionHeader";
+import { StoryVideo } from "./StoryVideo";
 
-const STORY_VIDEO =
-  "https://videotourl.com/videos/1795802633638-337e9696-816c-4a78-a9bf-6419b4f5615d.mp4";
+const STORY_VIDEO = "/videos/home-story-v1.mp4";
 const STORY_POSTER = "/images/Rural%20Dairy%20Farm%20Panorama.png";
 
 /** The storefront's existing quality promise, kept as published. */
@@ -45,18 +45,10 @@ export function HomeStory() {
         </div>
 
         <figure className="vt-story__film">
-          <video
-            className="vt-story__video"
+          <StoryVideo
             src={STORY_VIDEO}
             poster={STORY_POSTER}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            disablePictureInPicture
-            disableRemotePlayback
-            aria-label="Vrindavan Tattva story video"
+            label="Vrindavan Tattva story video"
           />
           <figcaption className="vt-story__caption">
             <FeatherEye className="vt-eyebrow__mark" />

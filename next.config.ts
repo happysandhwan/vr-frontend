@@ -78,6 +78,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // The file name is versioned, so browsers can keep it.
+      {
+        source: "/videos/:file*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
       {
         source: "/vrindavan-rasa-share.png",
         headers: [
