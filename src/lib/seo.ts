@@ -110,10 +110,10 @@ export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
   },
 
   returnRefund: {
-    title: "Return & Refund Policy | Vrindavan Tattva",
+    title: "Refund & Replacement Policy | Vrindavan Tattva",
     description:
-      "Understand return eligibility, replacement options and refund timelines for Vrindavan Tattva food product orders.",
-    path: "/return-refund-policy",
+      "Vrindavan Tattva does not accept food returns. See when we replace or refund damaged, wrong, expired or missing items.",
+    path: "/refund-replacement-policy",
   },
 
   cancellation: {
@@ -138,6 +138,7 @@ const CMS_SLUG_SEO: Record<string, SeoPageKey> = {
   "terms": "terms",
   "shipping-policy": "shipping",
   "shipping": "shipping",
+  "refund-replacement-policy": "returnRefund",
   "return-refund-policy": "returnRefund",
   "return-and-refund-policy": "returnRefund",
   "returns-policy": "returnRefund",

@@ -313,7 +313,7 @@ const CMS_PATHS = [
   "/privacy-policy",
   "/terms-and-conditions",
   "/shipping-policy",
-  "/return-refund-policy",
+  "/refund-replacement-policy",
   "/cancellation-policy",
 ];
 

@@ -20,9 +20,9 @@ const PROMISES = [
   {
     id: "returns",
     icon: PackageOpen,
-    title: "Easy returns",
-    copy: "On eligible products",
-    href: "/return-refund-policy",
+    title: "Damaged or wrong item?",
+    copy: "Report within 48 hours",
+    href: "/refund-replacement-policy",
   },
   {
     id: "support",
