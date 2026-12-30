@@ -5267,3 +5267,17 @@ body {
 .accordion-answer.rich-html ul, .accordion-answer.rich-html ol {
   margin-bottom: 0.65rem;
 }
+
+/* Browser autofill: keep the field's own background and text colour
+   instead of Chrome's blue/yellow fill. The huge transition delay means
+   the autofill background never actually paints. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: currentColor;
+  caret-color: currentColor;
+  transition: background-color 600000s 0s, color 600000s 0s;
+}

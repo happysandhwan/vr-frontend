@@ -614,3 +614,199 @@
 .thankyou-page .thankyou-actions {
   gap: 0.75rem;
 }
+
+/* ---------- Checkout login step (guest) ---------- */
+
+.place-order-flow .checkout-login-panel {
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  align-items: start;
+}
+
+.place-order-flow .checkout-login-form-col .checkout-step-copy {
+  margin: 0 0 0.75rem;
+  color: var(--vt-muted);
+}
+
+/* Phone field: one rounded pill, +91 as a soft segment */
+.place-order-flow .auth-phone-control {
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--vt-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.place-order-flow .auth-phone-control:focus-within {
+  border-color: var(--vt-forest);
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.12);
+}
+
+.place-order-flow .auth-phone-control.has-error {
+  border-color: var(--vt-gold-ink);
+}
+
+.place-order-flow .auth-phone-prefix {
+  height: 100%;
+  padding-inline: 1rem 0.75rem;
+  border-right: 1px solid var(--vt-line);
+  background: var(--vt-paper);
+  color: var(--vt-ink);
+}
+
+.place-order-flow .auth-phone-input {
+  color: var(--vt-ink);
+  font-size: 0.95rem;
+}
+
+.place-order-flow .auth-phone-input::placeholder {
+  color: rgba(91, 93, 79, 0.7);
+}
+
+.place-order-flow .auth-text-control {
+  border: 1px solid var(--vt-line-strong);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.place-order-flow .auth-text-control:focus-within {
+  border-color: var(--vt-forest);
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.12);
+}
+
+.place-order-flow .auth-otp-box {
+  border: 1px solid var(--vt-line-strong) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: var(--vt-ink);
+}
+
+.place-order-flow .auth-otp-box:focus {
+  border-color: var(--vt-forest) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(19, 79, 39, 0.12);
+}
+
+.place-order-flow .checkout-login-terms {
+  color: var(--vt-muted);
+}
+
+.place-order-flow .checkout-login-terms a {
+  color: var(--vt-forest);
+  text-decoration-color: rgba(19, 79, 39, 0.35);
+}
+
+.place-order-flow .checkout-login-terms a:hover {
+  text-decoration-color: var(--vt-forest);
+}
+
+/* Request OTP: same forest pill as Place Order */
+.place-order-flow .auth-btn-primary {
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vt-forest);
+  color: var(--vt-ivory);
+  box-shadow: 0 14px 26px -16px rgba(16, 44, 27, 0.75);
+  transition: background-color 0.2s ease, transform 0.25s var(--vt-ease);
+}
+
+.place-order-flow .auth-btn-primary:hover:not(:disabled) {
+  background: var(--vt-leaf);
+  transform: translateY(-1px);
+}
+
+.place-order-flow .auth-btn-primary:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.place-order-flow .auth-otp-change,
+.place-order-flow .checkout-login-switch {
+  color: var(--vt-forest);
+}
+
+/* "or" divider: hairlines either side instead of a top border */
+.place-order-flow .checkout-login-guest {
+  margin-top: 1.1rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.place-order-flow .checkout-login-guest > span {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--vt-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.place-order-flow .checkout-login-guest > span::before,
+.place-order-flow .checkout-login-guest > span::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--vt-line);
+}
+
+.place-order-flow .checkout-login-guest .cart-btn {
+  min-height: 52px;
+}
+
+/* Advantages card: warm paper panel with gold-tinted icons */
+.place-order-flow .checkout-login-advantages {
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(235, 189, 58, 0.16), transparent 65%),
+    var(--vt-paper);
+}
+
+.place-order-flow .checkout-login-advantages h4 {
+  margin-bottom: 1rem;
+  color: var(--vt-ink);
+  font-family: var(--vt-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.place-order-flow .checkout-login-advantages ul {
+  gap: 0.9rem;
+}
+
+.place-order-flow .checkout-login-advantages li {
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.place-order-flow .checkout-login-advantage-icon {
+  display: inline-grid;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vt-card);
+  color: var(--vt-gold-ink);
+  box-shadow: inset 0 0 0 1px rgba(235, 189, 58, 0.45);
+}
+
+.place-order-flow .checkout-login-advantages strong {
+  color: var(--vt-ink);
+}
+
+.place-order-flow .checkout-login-advantages p {
+  color: var(--vt-muted);
+}
+
+.place-order-flow .checkout-login-new {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(235, 189, 58, 0.6);
+  color: var(--vt-muted);
+}
